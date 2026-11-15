@@ -7,7 +7,7 @@ interface FileUploadProps {
 }
 
 // Détecte si le texte extrait est en réalité corrompu (données binaires mal
-// interprétées, échec silencieux d'OCR/parsing) plutôt qu'un vrai texte lisible.
+// interprétées, échec d'extraction) plutôt qu'un vrai texte lisible.
 function isTextGarbage(text: string): boolean {
   const trimmed = text.trim();
   if (trimmed.length === 0) return true;
@@ -23,7 +23,7 @@ function isTextGarbage(text: string): boolean {
 
 export default function FileUpload({ 
   onTextExtracted, 
-  acceptedTypes = '.pdf,.jpg,.jpeg,.png',
+  acceptedTypes = '.pdf,application/pdf',
   maxSizeMB = 10 
 }: FileUploadProps) {
   const [uploading, setUploading] = useState(false);
@@ -62,48 +62,6 @@ export default function FileUpload({
     }
   };
 
-  const extractTextFromImage = async (file: File): Promise<string> => {
-    let worker: any = null;
-    try {
-      // Utiliser Tesseract.js (API worker moderne, v5+)
-      const Tesseract = (window as any).Tesseract;
-
-      if (!Tesseract) {
-        throw new Error('Tesseract.js non chargé');
-      }
-
-      worker = await Tesseract.createWorker('fra', 1, {
-        logger: (m: any) => {
-          if (m.status === 'recognizing text') {
-            console.log(`OCR Progress: ${Math.round(m.progress * 100)}%`);
-          }
-        }
-      });
-
-      // Timeout de sécurité : sur connexion très lente, le téléchargement du
-      // moteur OCR / dictionnaire peut se corrompre silencieusement plutôt
-      // que d'échouer proprement. On préfère un échec net après 60s.
-      const recognizePromise = worker.recognize(file);
-      const timeoutPromise = new Promise((_, reject) =>
-        setTimeout(() => reject(new Error('TIMEOUT_OCR')), 60000)
-      );
-
-      const { data } = (await Promise.race([recognizePromise, timeoutPromise])) as any;
-      await worker.terminate();
-
-      return data.text.trim();
-    } catch (error: any) {
-      console.error('Erreur OCR:', error);
-      if (worker) {
-        try { await worker.terminate(); } catch { /* déjà terminé */ }
-      }
-      if (error?.message === 'TIMEOUT_OCR') {
-        throw new Error('La reconnaissance de texte a pris trop de temps (connexion internet lente). Réessayez avec une meilleure connexion.');
-      }
-      throw new Error('Impossible de lire le texte de l\'image');
-    }
-  };
-
   const handleFileUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (!file) return;
@@ -124,31 +82,29 @@ export default function FileUpload({
     try {
       let extractedText = '';
 
-      // Déterminer le type de fichier
-      if (file.type === 'application/pdf') {
-        extractedText = await extractTextFromPDF(file);
-      } else if (file.type.startsWith('image/')) {
-        extractedText = await extractTextFromImage(file);
-      } else {
-        throw new Error('Type de fichier non supporté');
+      // Seuls les PDF sont acceptés pour le moment
+      const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+      if (!isPdf) {
+        throw new Error('Seuls les fichiers PDF sont acceptés pour le moment. Tu peux aussi coller ton cours dans la zone de texte.');
       }
+      extractedText = await extractTextFromPDF(file);
 
       console.log(`[FileUpload] Texte extrait (${extractedText.length} caractères):`, extractedText.slice(0, 300));
 
-      // Seuil relevé : un texte trop court est probablement du bruit (OCR raté, PDF vide, etc.)
+      // Un texte trop court est probablement un PDF vide ou scanné
       if (!extractedText || extractedText.trim().length < 40) {
         throw new Error(
           extractedText.trim().length > 0
-            ? `Texte extrait trop court (${extractedText.trim().length} caractères) — probablement illisible. Essayez une photo plus nette ou un autre fichier.`
-            : 'Aucun texte détecté dans le fichier.'
+            ? 'Ce PDF contient très peu de texte. Utilise un PDF avec du texte sélectionnable, ou colle ton cours dans la zone de texte.'
+            : 'Aucun texte détecté. Ce PDF est peut-être un scan ou des photos : utilise un PDF avec du texte sélectionnable, ou colle ton cours dans la zone de texte.'
         );
       }
 
       // Détection de texte corrompu (données binaires mal interprétées,
-      // souvent causé par une connexion internet trop lente pendant l'OCR)
+      // polices ou encodages particuliers)
       if (isTextGarbage(extractedText)) {
         throw new Error(
-          'Le texte extrait semble corrompu (souvent dû à une connexion internet lente pendant le traitement). Réessayez avec une meilleure connexion, ou collez le texte manuellement.'
+          'Le texte de ce PDF semble illisible (police ou encodage particulier). Colle ton cours dans la zone de texte à la place.'
         );
       }
 
@@ -203,7 +159,7 @@ export default function FileUpload({
           </>
         ) : (
           <>
-            📎 Importer PDF ou Photo
+            📎 Importer un PDF
           </>
         )}
       </label>
@@ -257,7 +213,7 @@ export default function FileUpload({
         fontSize: 12,
         color: '#888'
       }}>
-        PDF, JPG, PNG acceptés • Max {maxSizeMB}MB
+        PDF accepté • Max {maxSizeMB}MB
       </p>
 
       <style>{`

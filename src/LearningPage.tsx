@@ -209,7 +209,7 @@ Règles impératives :
         ✨ Générateur de Résumés
       </h2>
       <p style={{ color: '#888', marginBottom: 24, fontSize: 15 }}>
-        Collez votre cours ou importez un PDF/photo, et obtenez un résumé clair en quelques secondes
+        Collez votre cours ou importez un PDF, et obtenez un résumé clair en quelques secondes
       </p>
 
       {/* Usage counter pour gratuit */}
@@ -295,7 +295,7 @@ Règles impératives :
           <textarea
             value={courseContent}
             onChange={(e) => setCourseContent(e.target.value)}
-            placeholder="Collez votre cours ici... ou importez un PDF/photo ci-dessus"
+            placeholder="Collez votre cours ici... ou importez un PDF ci-dessus"
             style={{
               width: '100%',
               minHeight: 200,
@@ -567,7 +567,7 @@ function QuizScreen() {
           <textarea
             value={courseContent}
             onChange={(e) => setCourseContent(e.target.value)}
-            placeholder="Collez votre cours ici... ou importez un PDF/photo ci-dessus"
+            placeholder="Collez votre cours ici... ou importez un PDF ci-dessus"
             style={{
               width: '100%',
               minHeight: 200,
