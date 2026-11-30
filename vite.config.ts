@@ -10,6 +10,10 @@ export default defineConfig({
       // Vérifie et applique les mises à jour automatiquement à chaque visite,
       // pour ne jamais rester bloqué sur une ancienne version de l'app.
       registerType: 'autoUpdate',
+      workbox: {
+        // Ne jamais remplacer une adresse /api/... par la page de l'application
+        navigateFallbackDenylist: [/^\/api\//],
+      },
       includeAssets: ['favicon.svg', 'icon-192.png', 'icon-512.png'],
       manifest: {
         name: 'StudyMind AI',

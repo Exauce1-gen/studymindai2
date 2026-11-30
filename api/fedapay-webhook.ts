@@ -1,7 +1,12 @@
-// pages/api/fedapay-webhook.ts
+// api/fedapay-webhook.ts
 // Endpoint pour recevoir les notifications FedaPay et activer automatiquement Premium
 
-import type { NextApiRequest, NextApiResponse } from 'next';
+import type { IncomingMessage, ServerResponse } from 'http';
+
+// Types minimaux (ce projet n'utilise pas Next.js) : Vercel ajoute status()/json() à la réponse.
+type Req = IncomingMessage & { body?: any };
+type Res = ServerResponse & { status(code: number): Res; json(body: unknown): void };
+
 import { createClient } from '@supabase/supabase-js';
 import { Webhook } from 'fedapay';
 
@@ -20,7 +25,7 @@ export const config = {
   },
 };
 
-function getRawBody(req: NextApiRequest): Promise<string> {
+function getRawBody(req: Req): Promise<string> {
   return new Promise((resolve, reject) => {
     let data = '';
     req.on('data', (chunk) => { data += chunk; });
@@ -30,8 +35,8 @@ function getRawBody(req: NextApiRequest): Promise<string> {
 }
 
 export default async function handler(
-  req: NextApiRequest,
-  res: NextApiResponse
+  req: Req,
+  res: Res
 ) {
   // Accepter uniquement les requêtes POST
   if (req.method !== 'POST') {

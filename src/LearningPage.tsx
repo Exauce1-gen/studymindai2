@@ -7,6 +7,7 @@ import { renderMarkdown } from './markdownUtils';
 import { useStats } from './useStats';
 import ShareScore from './Sharescore';
 import RewardedUnlock from './RewardedUnlock';
+import { callAI } from './aiClient';
 
 interface LearningPageProps {
   onBack: () => void;
@@ -139,16 +140,8 @@ function SummaryScreen() {
     setSummary('');
 
     try {
-      const groqApiKey = import.meta.env.VITE_GROQ_API_KEY;
 
-      const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${groqApiKey}`
-        },
-        body: JSON.stringify({
-          model: 'openai/gpt-oss-120b',
+      const data = await callAI('summary', {
           messages: [
             {
               role: 'system',
@@ -171,10 +164,7 @@ Règles impératives :
           temperature: 0.7,
           max_completion_tokens: 600,
           reasoning_effort: 'low'
-        })
       });
-
-      const data = await response.json();
       const generatedSummary = data.choices[0]?.message?.content?.trim()
         || 'Le résumé généré était vide. Réessaie, ou avec un texte de cours plus court.';
       
@@ -397,16 +387,8 @@ function QuizScreen() {
     setShowResults(false);
 
     try {
-      const groqApiKey = import.meta.env.VITE_GROQ_API_KEY;
 
-      const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${groqApiKey}`
-        },
-        body: JSON.stringify({
-          model: 'openai/gpt-oss-120b',
+      const data = await callAI('quiz', {
           messages: [
             {
               role: 'system',
@@ -420,10 +402,7 @@ function QuizScreen() {
           temperature: 0.8,
           max_completion_tokens: 2500,
           reasoning_effort: 'low'
-        })
       });
-
-      const data = await response.json();
       const quizText = data.choices[0]?.message?.content || '';
       
       // Extraire le JSON
@@ -808,17 +787,9 @@ function ExamScreen() {
     setShowResults(false);
 
     try {
-      const groqApiKey = import.meta.env.VITE_GROQ_API_KEY;
       const subjectName = subjects.find(s => s.id === selectedSubject)?.name || '';
 
-      const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${groqApiKey}`
-        },
-        body: JSON.stringify({
-          model: 'openai/gpt-oss-120b',
+      const data = await callAI('exam', {
           messages: [
             {
               role: 'system',
@@ -832,10 +803,7 @@ function ExamScreen() {
           temperature: 0.8,
           max_completion_tokens: 3000,
           reasoning_effort: 'low'
-        })
       });
-
-      const data = await response.json();
       const examText = data.choices[0]?.message?.content || '';
       
       const jsonMatch = examText.match(/\{[\s\S]*\}/);
@@ -1122,16 +1090,8 @@ function ChatScreen() {
     setLoading(true);
 
     try {
-      const groqApiKey = import.meta.env.VITE_GROQ_API_KEY;
 
-      const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${groqApiKey}`
-        },
-        body: JSON.stringify({
-          model: 'openai/gpt-oss-120b',
+      const data = await callAI('chat', {
           messages: [
             {
               role: 'system',
@@ -1151,10 +1111,7 @@ Sois clair et concis, va droit au but sans te répéter. ${courseContent ? `Voic
           temperature: 0.7,
           max_completion_tokens: 1500,
           reasoning_effort: 'low'
-        })
       });
-
-      const data = await response.json();
       const aiResponse = data.choices[0]?.message?.content || 'Erreur de réponse';
       
       setMessages([...messages, userMessage, { role: 'assistant', content: aiResponse }]);
