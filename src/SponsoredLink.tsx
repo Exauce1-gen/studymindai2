@@ -1,6 +1,6 @@
 import { useAuth } from './AuthContext';
 import { usePremium } from './usePremium';
-import { MONETAG_LINK, isAdult } from './adConfig';
+import { DIRECT_LINK, isAdult } from './adConfig';
 
 /**
  * Lien sponsorisé (lien direct). Le contenu de destination est choisi par le
@@ -16,7 +16,7 @@ export default function SponsoredLink() {
 
   return (
     <a
-      href={MONETAG_LINK}
+      href={DIRECT_LINK}
       target="_blank"
       rel="noopener noreferrer sponsored nofollow"
       style={{

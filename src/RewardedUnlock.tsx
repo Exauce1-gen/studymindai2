@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useAuth } from './AuthContext';
 import { supabase } from './supabase';
-import { MONETAG_LINK } from './adConfig';
+import { DIRECT_LINK } from './adConfig';
 
 const WAIT_SECONDS = 30;
 const MAX_BONUS_PER_DAY = 2; // par fonction (résumé, quiz, chat) et par jour
@@ -162,7 +162,7 @@ export default function RewardedUnlock({ label, onGrant }: Props) {
     setPhase('waiting');
     setOpen(true);
     // Doit être appelé directement dans le clic, sinon le navigateur bloque la fenêtre.
-    window.open(MONETAG_LINK, '_blank', 'noopener,noreferrer');
+    window.open(DIRECT_LINK, '_blank', 'noopener,noreferrer');
   };
 
   const cancel = () => {
@@ -269,7 +269,7 @@ export default function RewardedUnlock({ label, onGrant }: Props) {
                   ton bonus s'active automatiquement.
                 </div>
                 <a
-                  href={MONETAG_LINK}
+                  href={DIRECT_LINK}
                   target="_blank"
                   rel="noopener noreferrer sponsored nofollow"
                   style={{ display: 'inline-block', marginTop: 12, fontSize: 12, color: '#6C5CE7' }}
