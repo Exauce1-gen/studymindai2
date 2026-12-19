@@ -27,7 +27,7 @@ export default function LearningPage({ onBack }: LearningPageProps) {
   ];
 
   return (
-    <div style={{ minHeight: '100vh', background: '#07070f', padding: 20 }}>
+    <div style={{ minHeight: '100vh', background: '#0b0614', padding: 20 }}>
       {/* Header avec bouton retour */}
       <div style={{
         maxWidth: 1200,
@@ -41,10 +41,10 @@ export default function LearningPage({ onBack }: LearningPageProps) {
           onClick={onBack}
           style={{
             padding: '12px 24px',
-            background: '#1a1a2e',
+            background: '#1b0f2e',
             border: '1px solid #333',
             borderRadius: 12,
-            color: '#aaa',
+            color: '#c0c0c0',
             fontSize: 15,
             fontWeight: 600,
             cursor: 'pointer'
@@ -77,10 +77,10 @@ export default function LearningPage({ onBack }: LearningPageProps) {
             onClick={() => setActiveTab(tab.id)}
             style={{
               padding: '14px 24px',
-              background: activeTab === tab.id ? 'linear-gradient(135deg, #6C5CE7, #8b5cf6)' : '#1a1a2e',
+              background: activeTab === tab.id ? 'linear-gradient(135deg, #4B0082, #6B21A8)' : '#1b0f2e',
               border: activeTab === tab.id ? 'none' : '1px solid #333',
               borderRadius: 12,
-              color: activeTab === tab.id ? '#fff' : '#aaa',
+              color: activeTab === tab.id ? '#fff' : '#c0c0c0',
               fontSize: 15,
               fontWeight: 700,
               cursor: 'pointer',
@@ -190,7 +190,7 @@ Règles impératives :
 
   return (
     <div style={{
-      background: '#0e0e1d',
+      background: '#120a1f',
       border: '1px solid #333',
       borderRadius: 16,
       padding: 32
@@ -207,19 +207,19 @@ Règles impératives :
         <div style={{
           marginBottom: 20,
           padding: 16,
-          background: canUse ? 'rgba(0,184,148,0.1)' : 'rgba(253,121,168,0.1)',
-          border: `1px solid ${canUse ? '#00b894' : '#fd79a8'}`,
+          background: canUse ? 'rgba(0,184,148,0.1)' : 'rgba(212,175,55,0.1)',
+          border: `1px solid ${canUse ? '#00b894' : '#D4AF37'}`,
           borderRadius: 12,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between'
         }}>
           <div>
-            <div style={{ fontSize: 14, color: canUse ? '#00b894' : '#fd79a8', fontWeight: 700 }}>
+            <div style={{ fontSize: 14, color: canUse ? '#00b894' : '#D4AF37', fontWeight: 700 }}>
               {canUse ? `${usageCount}/${maxUsage} résumés utilisés aujourd'hui` : '⚠️ Limite gratuite atteinte'}
             </div>
             {!canUse && (
-              <div style={{ fontSize: 13, color: '#aaa', marginTop: 4 }}>
+              <div style={{ fontSize: 13, color: '#c0c0c0', marginTop: 4 }}>
                 Réinitialisation à {resetTime}
               </div>
             )}
@@ -228,7 +228,7 @@ Règles impératives :
             onClick={() => window.location.href = '/premium'}
             style={{
               padding: '10px 20px',
-              background: 'linear-gradient(135deg, #6C5CE7, #fd79a8)',
+              background: 'linear-gradient(135deg, #4B0082, #D4AF37)',
               border: 'none',
               borderRadius: 8,
               color: '#fff',
@@ -246,17 +246,17 @@ Règles impératives :
         /* Zone de saisie verrouillée : limite gratuite atteinte */
         <div style={{
           padding: 40,
-          background: '#1a1a2e',
-          border: '2px dashed #fd79a8',
+          background: '#1b0f2e',
+          border: '2px dashed #D4AF37',
           borderRadius: 12,
           textAlign: 'center',
           marginBottom: 20
         }}>
           <div style={{ fontSize: 40, marginBottom: 16 }}>🔒</div>
-          <div style={{ fontSize: 17, fontWeight: 700, color: '#fd79a8', marginBottom: 8 }}>
+          <div style={{ fontSize: 17, fontWeight: 700, color: '#D4AF37', marginBottom: 8 }}>
             Limite gratuite atteinte ({maxUsage}/{maxUsage} résumés aujourd'hui)
           </div>
-          <div style={{ fontSize: 14, color: '#aaa', marginBottom: 20 }}>
+          <div style={{ fontSize: 14, color: '#c0c0c0', marginBottom: 20 }}>
             Réinitialisation à {resetTime}, ou passez à Premium pour continuer maintenant.
           </div>
           <RewardedUnlock label="résumé" onGrant={grantBonus} />
@@ -264,7 +264,7 @@ Règles impératives :
             onClick={() => window.location.href = '/premium'}
             style={{
               padding: '12px 28px',
-              background: 'linear-gradient(135deg, #6C5CE7, #fd79a8)',
+              background: 'linear-gradient(135deg, #4B0082, #D4AF37)',
               border: 'none',
               borderRadius: 10,
               color: '#fff',
@@ -290,7 +290,7 @@ Règles impératives :
               width: '100%',
               minHeight: 200,
               padding: 16,
-              background: '#1a1a2e',
+              background: '#1b0f2e',
               border: '1px solid #333',
               borderRadius: 12,
               color: '#fff',
@@ -309,7 +309,7 @@ Règles impératives :
             style={{
               width: '100%',
               padding: 16,
-              background: (loading || !courseContent.trim()) ? '#444' : 'linear-gradient(135deg, #6C5CE7, #8b5cf6)',
+              background: (loading || !courseContent.trim()) ? '#444' : 'linear-gradient(135deg, #4B0082, #6B21A8)',
               border: 'none',
               borderRadius: 12,
               color: '#fff',
@@ -328,12 +328,12 @@ Règles impératives :
       {summary && (
         <div style={{
           padding: 24,
-          background: '#1a1a2e',
-          border: '1px solid #6C5CE7',
+          background: '#1b0f2e',
+          border: '1px solid #D4AF37',
           borderRadius: 12,
           marginTop: 20
         }}>
-          <h3 style={{ fontSize: 20, fontWeight: 700, color: '#6C5CE7', marginBottom: 16 }}>
+          <h3 style={{ fontSize: 20, fontWeight: 700, color: '#D4AF37', marginBottom: 16 }}>
             📄 Votre Résumé
           </h3>
           <div style={{
@@ -451,7 +451,7 @@ function QuizScreen() {
 
   return (
     <div style={{
-      background: '#0e0e1d',
+      background: '#120a1f',
       border: '1px solid #333',
       borderRadius: 16,
       padding: 32
@@ -468,19 +468,19 @@ function QuizScreen() {
         <div style={{
           marginBottom: 20,
           padding: 16,
-          background: canUse ? 'rgba(0,184,148,0.1)' : 'rgba(253,121,168,0.1)',
-          border: `1px solid ${canUse ? '#00b894' : '#fd79a8'}`,
+          background: canUse ? 'rgba(0,184,148,0.1)' : 'rgba(212,175,55,0.1)',
+          border: `1px solid ${canUse ? '#00b894' : '#D4AF37'}`,
           borderRadius: 12,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between'
         }}>
           <div>
-            <div style={{ fontSize: 14, color: canUse ? '#00b894' : '#fd79a8', fontWeight: 700 }}>
+            <div style={{ fontSize: 14, color: canUse ? '#00b894' : '#D4AF37', fontWeight: 700 }}>
               {canUse ? `${usageCount}/${maxUsage} quiz utilisés aujourd'hui` : '⚠️ Limite gratuite atteinte'}
             </div>
             {!canUse && (
-              <div style={{ fontSize: 13, color: '#aaa', marginTop: 4 }}>
+              <div style={{ fontSize: 13, color: '#c0c0c0', marginTop: 4 }}>
                 Réinitialisation à {resetTime}
               </div>
             )}
@@ -489,7 +489,7 @@ function QuizScreen() {
             onClick={() => window.location.href = '/premium'}
             style={{
               padding: '10px 20px',
-              background: 'linear-gradient(135deg, #6C5CE7, #fd79a8)',
+              background: 'linear-gradient(135deg, #4B0082, #D4AF37)',
               border: 'none',
               borderRadius: 8,
               color: '#fff',
@@ -508,16 +508,16 @@ function QuizScreen() {
           /* Zone de saisie verrouillée : limite gratuite atteinte */
           <div style={{
             padding: 40,
-            background: '#1a1a2e',
-            border: '2px dashed #fd79a8',
+            background: '#1b0f2e',
+            border: '2px dashed #D4AF37',
             borderRadius: 12,
             textAlign: 'center'
           }}>
             <div style={{ fontSize: 40, marginBottom: 16 }}>🔒</div>
-            <div style={{ fontSize: 17, fontWeight: 700, color: '#fd79a8', marginBottom: 8 }}>
+            <div style={{ fontSize: 17, fontWeight: 700, color: '#D4AF37', marginBottom: 8 }}>
               Limite gratuite atteinte ({maxUsage}/{maxUsage} quiz aujourd'hui)
             </div>
-            <div style={{ fontSize: 14, color: '#aaa', marginBottom: 20 }}>
+            <div style={{ fontSize: 14, color: '#c0c0c0', marginBottom: 20 }}>
               Réinitialisation à {resetTime}, ou passez à Premium pour continuer maintenant.
             </div>
             <RewardedUnlock label="quiz" onGrant={grantBonus} />
@@ -525,7 +525,7 @@ function QuizScreen() {
               onClick={() => window.location.href = '/premium'}
               style={{
                 padding: '12px 28px',
-                background: 'linear-gradient(135deg, #6C5CE7, #fd79a8)',
+                background: 'linear-gradient(135deg, #4B0082, #D4AF37)',
                 border: 'none',
                 borderRadius: 10,
                 color: '#fff',
@@ -551,7 +551,7 @@ function QuizScreen() {
               width: '100%',
               minHeight: 200,
               padding: 16,
-              background: '#1a1a2e',
+              background: '#1b0f2e',
               border: '1px solid #333',
               borderRadius: 12,
               color: '#fff',
@@ -570,7 +570,7 @@ function QuizScreen() {
             style={{
               width: '100%',
               padding: 16,
-              background: (loading || !courseContent.trim()) ? '#444' : 'linear-gradient(135deg, #6C5CE7, #8b5cf6)',
+              background: (loading || !courseContent.trim()) ? '#444' : 'linear-gradient(135deg, #4B0082, #6B21A8)',
               border: 'none',
               borderRadius: 12,
               color: '#fff',
@@ -590,7 +590,7 @@ function QuizScreen() {
             {quiz.questions.map((q: any, i: number) => (
               <div key={i} style={{
                 padding: 24,
-                background: '#1a1a2e',
+                background: '#1b0f2e',
                 border: '1px solid #333',
                 borderRadius: 12,
                 marginBottom: 16
@@ -613,8 +613,8 @@ function QuizScreen() {
                         alignItems: 'center',
                         gap: 12,
                         padding: 14,
-                        background: userAnswers[i] === key ? 'rgba(108,92,231,0.15)' : '#0e0e1d',
-                        border: userAnswers[i] === key ? '2px solid #6C5CE7' : '1px solid #333',
+                        background: userAnswers[i] === key ? 'rgba(75,0,130,0.33)' : '#120a1f',
+                        border: userAnswers[i] === key ? '2px solid #D4AF37' : '1px solid #333',
                         borderRadius: 8,
                         cursor: 'pointer',
                         transition: 'all 0.2s'
@@ -653,7 +653,7 @@ function QuizScreen() {
               style={{
                 width: '100%',
                 padding: 16,
-                background: Object.keys(userAnswers).length !== quiz.questions.length ? '#444' : 'linear-gradient(135deg, #6C5CE7, #8b5cf6)',
+                background: Object.keys(userAnswers).length !== quiz.questions.length ? '#444' : 'linear-gradient(135deg, #4B0082, #6B21A8)',
                 border: 'none',
                 borderRadius: 12,
                 color: '#fff',
@@ -667,15 +667,15 @@ function QuizScreen() {
           ) : (
             <div style={{
               padding: 24,
-              background: 'linear-gradient(135deg, rgba(108,92,231,0.1), rgba(0,184,148,0.1))',
-              border: '2px solid #6C5CE7',
+              background: 'linear-gradient(135deg, rgba(75,0,130,0.22), rgba(0,184,148,0.1))',
+              border: '2px solid #D4AF37',
               borderRadius: 12,
               textAlign: 'center'
             }}>
               <div style={{ fontSize: 48, marginBottom: 16 }}>
                 {calculateScore() >= 7 ? '🎉' : calculateScore() >= 5 ? '👍' : '📚'}
               </div>
-              <div style={{ fontSize: 32, fontWeight: 900, color: '#6C5CE7', marginBottom: 8 }}>
+              <div style={{ fontSize: 32, fontWeight: 900, color: '#D4AF37', marginBottom: 8 }}>
                 {calculateScore()}/{quiz.questions.length}
               </div>
               <div style={{ fontSize: 18, color: '#e8e8f8', marginBottom: 20 }}>
@@ -689,10 +689,10 @@ function QuizScreen() {
                 }}
                 style={{
                   padding: '12px 24px',
-                  background: '#1a1a2e',
+                  background: '#1b0f2e',
                   border: '1px solid #333',
                   borderRadius: 8,
-                  color: '#aaa',
+                  color: '#c0c0c0',
                   fontSize: 15,
                   fontWeight: 600,
                   cursor: 'pointer'
@@ -732,7 +732,7 @@ function ExamScreen() {
   if (!isPremium) {
     return (
       <div style={{
-        background: '#0e0e1d',
+        background: '#120a1f',
         border: '1px solid #333',
         borderRadius: 16,
         padding: 48,
@@ -750,7 +750,7 @@ function ExamScreen() {
           onClick={() => window.location.href = '/premium'}
           style={{
             padding: '14px 32px',
-            background: 'linear-gradient(135deg, #6C5CE7, #fd79a8)',
+            background: 'linear-gradient(135deg, #4B0082, #D4AF37)',
             border: 'none',
             borderRadius: 10,
             color: '#fff',
@@ -851,7 +851,7 @@ function ExamScreen() {
 
   return (
     <div style={{
-      background: '#0e0e1d',
+      background: '#120a1f',
       border: '1px solid #333',
       borderRadius: 16,
       padding: 32
@@ -877,10 +877,10 @@ function ExamScreen() {
                 onClick={() => setSelectedSubject(subject.id)}
                 style={{
                   padding: 20,
-                  background: selectedSubject === subject.id ? 'rgba(108,92,231,0.15)' : '#1a1a2e',
-                  border: selectedSubject === subject.id ? '2px solid #6C5CE7' : '1px solid #333',
+                  background: selectedSubject === subject.id ? 'rgba(75,0,130,0.33)' : '#1b0f2e',
+                  border: selectedSubject === subject.id ? '2px solid #D4AF37' : '1px solid #333',
                   borderRadius: 12,
-                  color: selectedSubject === subject.id ? '#6C5CE7' : '#e8e8f8',
+                  color: selectedSubject === subject.id ? '#D4AF37' : '#e8e8f8',
                   fontSize: 16,
                   fontWeight: 700,
                   cursor: 'pointer',
@@ -898,7 +898,7 @@ function ExamScreen() {
             style={{
               width: '100%',
               padding: 16,
-              background: (loading || !selectedSubject) ? '#444' : 'linear-gradient(135deg, #6C5CE7, #8b5cf6)',
+              background: (loading || !selectedSubject) ? '#444' : 'linear-gradient(135deg, #4B0082, #6B21A8)',
               border: 'none',
               borderRadius: 12,
               color: '#fff',
@@ -914,15 +914,15 @@ function ExamScreen() {
         <>
           <div style={{
             padding: 20,
-            background: '#1a1a2e',
-            border: '1px solid #6C5CE7',
+            background: '#1b0f2e',
+            border: '1px solid #D4AF37',
             borderRadius: 12,
             marginBottom: 24
           }}>
-            <h3 style={{ fontSize: 20, fontWeight: 700, color: '#6C5CE7', marginBottom: 8 }}>
+            <h3 style={{ fontSize: 20, fontWeight: 700, color: '#D4AF37', marginBottom: 8 }}>
               {exam.title}
             </h3>
-            <p style={{ color: '#aaa', fontSize: 14 }}>
+            <p style={{ color: '#c0c0c0', fontSize: 14 }}>
               Durée: {exam.duration} • {exam.questions.length} questions
             </p>
           </div>
@@ -930,7 +930,7 @@ function ExamScreen() {
           {exam.questions.map((q: any, i: number) => (
             <div key={i} style={{
               padding: 24,
-              background: '#1a1a2e',
+              background: '#1b0f2e',
               border: '1px solid #333',
               borderRadius: 12,
               marginBottom: 16
@@ -956,8 +956,8 @@ function ExamScreen() {
                       alignItems: 'center',
                       gap: 12,
                       padding: 14,
-                      background: userAnswers[i] === key ? 'rgba(108,92,231,0.15)' : '#0e0e1d',
-                      border: userAnswers[i] === key ? '2px solid #6C5CE7' : '1px solid #333',
+                      background: userAnswers[i] === key ? 'rgba(75,0,130,0.33)' : '#120a1f',
+                      border: userAnswers[i] === key ? '2px solid #D4AF37' : '1px solid #333',
                       borderRadius: 8,
                       cursor: 'pointer'
                     }}
@@ -993,7 +993,7 @@ function ExamScreen() {
               style={{
                 width: '100%',
                 padding: 16,
-                background: Object.keys(userAnswers).length !== exam.questions.length ? '#444' : 'linear-gradient(135deg, #6C5CE7, #8b5cf6)',
+                background: Object.keys(userAnswers).length !== exam.questions.length ? '#444' : 'linear-gradient(135deg, #4B0082, #6B21A8)',
                 border: 'none',
                 borderRadius: 12,
                 color: '#fff',
@@ -1007,8 +1007,8 @@ function ExamScreen() {
           ) : (
             <div style={{
               padding: 32,
-              background: 'linear-gradient(135deg, rgba(108,92,231,0.1), rgba(0,184,148,0.1))',
-              border: '2px solid #6C5CE7',
+              background: 'linear-gradient(135deg, rgba(75,0,130,0.22), rgba(0,184,148,0.1))',
+              border: '2px solid #D4AF37',
               borderRadius: 12,
               textAlign: 'center'
             }}>
@@ -1016,7 +1016,7 @@ function ExamScreen() {
                 {(calculateScore().earnedPoints / calculateScore().totalPoints) * 20 >= 14 ? '🎉' : 
                  (calculateScore().earnedPoints / calculateScore().totalPoints) * 20 >= 10 ? '👍' : '📚'}
               </div>
-              <div style={{ fontSize: 42, fontWeight: 900, color: '#6C5CE7', marginBottom: 8 }}>
+              <div style={{ fontSize: 42, fontWeight: 900, color: '#D4AF37', marginBottom: 8 }}>
                 {((calculateScore().earnedPoints / calculateScore().totalPoints) * 20).toFixed(1)}/20
               </div>
               <div style={{ fontSize: 18, color: '#e8e8f8', marginBottom: 24 }}>
@@ -1030,10 +1030,10 @@ function ExamScreen() {
                 }}
                 style={{
                   padding: '12px 24px',
-                  background: '#1a1a2e',
+                  background: '#1b0f2e',
                   border: '1px solid #333',
                   borderRadius: 8,
-                  color: '#aaa',
+                  color: '#c0c0c0',
                   fontSize: 15,
                   fontWeight: 600,
                   cursor: 'pointer'
@@ -1130,7 +1130,7 @@ Sois clair et concis, va droit au but sans te répéter. ${courseContent ? `Voic
 
   return (
     <div style={{
-      background: '#0e0e1d',
+      background: '#120a1f',
       border: '1px solid #333',
       borderRadius: 16,
       padding: 32
@@ -1147,19 +1147,19 @@ Sois clair et concis, va droit au but sans te répéter. ${courseContent ? `Voic
         <div style={{
           marginBottom: 20,
           padding: 16,
-          background: canUse ? 'rgba(0,184,148,0.1)' : 'rgba(253,121,168,0.1)',
-          border: `1px solid ${canUse ? '#00b894' : '#fd79a8'}`,
+          background: canUse ? 'rgba(0,184,148,0.1)' : 'rgba(212,175,55,0.1)',
+          border: `1px solid ${canUse ? '#00b894' : '#D4AF37'}`,
           borderRadius: 12,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between'
         }}>
           <div>
-            <div style={{ fontSize: 14, color: canUse ? '#00b894' : '#fd79a8', fontWeight: 700 }}>
+            <div style={{ fontSize: 14, color: canUse ? '#00b894' : '#D4AF37', fontWeight: 700 }}>
               {canUse ? `${usageCount}/${maxUsage} messages envoyés aujourd'hui` : '⚠️ Limite gratuite atteinte'}
             </div>
             {!canUse && (
-              <div style={{ fontSize: 13, color: '#aaa', marginTop: 4 }}>
+              <div style={{ fontSize: 13, color: '#c0c0c0', marginTop: 4 }}>
                 Réinitialisation à {resetTime}
               </div>
             )}
@@ -1168,7 +1168,7 @@ Sois clair et concis, va droit au but sans te répéter. ${courseContent ? `Voic
             onClick={() => window.location.href = '/premium'}
             style={{
               padding: '10px 20px',
-              background: 'linear-gradient(135deg, #6C5CE7, #fd79a8)',
+              background: 'linear-gradient(135deg, #4B0082, #D4AF37)',
               border: 'none',
               borderRadius: 8,
               color: '#fff',
@@ -1190,7 +1190,7 @@ Sois clair et concis, va droit au but sans te répéter. ${courseContent ? `Voic
         overflowY: 'auto',
         marginBottom: 20,
         padding: 16,
-        background: '#1a1a2e',
+        background: '#1b0f2e',
         borderRadius: 12
       }}>
         {messages.length === 0 ? (
@@ -1202,14 +1202,14 @@ Sois clair et concis, va droit au but sans te répéter. ${courseContent ? `Voic
             <div key={i} style={{
               marginBottom: 16,
               padding: 16,
-              background: msg.role === 'user' ? 'rgba(108,92,231,0.15)' : '#0e0e1d',
-              border: msg.role === 'user' ? '1px solid #6C5CE7' : '1px solid #333',
+              background: msg.role === 'user' ? 'rgba(75,0,130,0.33)' : '#120a1f',
+              border: msg.role === 'user' ? '1px solid #D4AF37' : '1px solid #333',
               borderRadius: 12,
               color: '#e8e8f8',
               fontSize: 15,
               whiteSpace: msg.role === 'user' ? 'pre-wrap' : 'normal'
             }}>
-              <strong style={{ color: msg.role === 'user' ? '#6C5CE7' : '#00b894', marginBottom: 8, display: 'block' }}>
+              <strong style={{ color: msg.role === 'user' ? '#D4AF37' : '#00b894', marginBottom: 8, display: 'block' }}>
                 {msg.role === 'user' ? '👤 Vous' : '🤖 IA'}
               </strong>
               {msg.role === 'assistant' ? renderMarkdown(msg.content) : msg.content}
@@ -1227,16 +1227,16 @@ Sois clair et concis, va droit au but sans te répéter. ${courseContent ? `Voic
         /* Zone de saisie verrouillée : limite gratuite atteinte */
         <div style={{
           padding: 32,
-          background: '#1a1a2e',
-          border: '2px dashed #fd79a8',
+          background: '#1b0f2e',
+          border: '2px dashed #D4AF37',
           borderRadius: 12,
           textAlign: 'center'
         }}>
           <div style={{ fontSize: 36, marginBottom: 12 }}>🔒</div>
-          <div style={{ fontSize: 16, fontWeight: 700, color: '#fd79a8', marginBottom: 6 }}>
+          <div style={{ fontSize: 16, fontWeight: 700, color: '#D4AF37', marginBottom: 6 }}>
             Limite gratuite atteinte ({maxUsage}/{maxUsage} messages aujourd'hui)
           </div>
-          <div style={{ fontSize: 14, color: '#aaa', marginBottom: 18 }}>
+          <div style={{ fontSize: 14, color: '#c0c0c0', marginBottom: 18 }}>
             Réinitialisation à {resetTime}, ou passez à Premium pour continuer maintenant.
           </div>
           <RewardedUnlock label="message" onGrant={grantBonus} />
@@ -1244,7 +1244,7 @@ Sois clair et concis, va droit au but sans te répéter. ${courseContent ? `Voic
             onClick={() => window.location.href = '/premium'}
             style={{
               padding: '12px 28px',
-              background: 'linear-gradient(135deg, #6C5CE7, #fd79a8)',
+              background: 'linear-gradient(135deg, #4B0082, #D4AF37)',
               border: 'none',
               borderRadius: 10,
               color: '#fff',
@@ -1267,7 +1267,7 @@ Sois clair et concis, va droit au but sans te répéter. ${courseContent ? `Voic
           style={{
             flex: 1,
             padding: 16,
-            background: '#1a1a2e',
+            background: '#1b0f2e',
             border: '1px solid #333',
             borderRadius: 12,
             color: '#fff',
@@ -1280,7 +1280,7 @@ Sois clair et concis, va droit au but sans te répéter. ${courseContent ? `Voic
           disabled={loading || !input.trim()}
           style={{
             padding: '16px 32px',
-            background: (loading || !input.trim()) ? '#444' : 'linear-gradient(135deg, #6C5CE7, #8b5cf6)',
+            background: (loading || !input.trim()) ? '#444' : 'linear-gradient(135deg, #4B0082, #6B21A8)',
             border: 'none',
             borderRadius: 12,
             color: '#fff',
@@ -1303,7 +1303,7 @@ Sois clair et concis, va droit au but sans te répéter. ${courseContent ? `Voic
 
 function FichesScreen() {
   return (
-    <div style={{ background: '#0e0e1d', border: '1px solid #333', borderRadius: 16, padding: 32, textAlign: 'center' }}>
+    <div style={{ background: '#120a1f', border: '1px solid #333', borderRadius: 16, padding: 32, textAlign: 'center' }}>
       <div style={{ fontSize: 64, marginBottom: 16 }}>📋</div>
       <h2 style={{ fontSize: 28, fontWeight: 800, color: '#e8e8f8', marginBottom: 8 }}>
         Fiches de Révision
@@ -1317,7 +1317,7 @@ function FichesScreen() {
 
 function PlanningScreen() {
   return (
-    <div style={{ background: '#0e0e1d', border: '1px solid #333', borderRadius: 16, padding: 32, textAlign: 'center' }}>
+    <div style={{ background: '#120a1f', border: '1px solid #333', borderRadius: 16, padding: 32, textAlign: 'center' }}>
       <div style={{ fontSize: 64, marginBottom: 16 }}>📅</div>
       <h2 style={{ fontSize: 28, fontWeight: 800, color: '#e8e8f8', marginBottom: 8 }}>
         Planning de Révision

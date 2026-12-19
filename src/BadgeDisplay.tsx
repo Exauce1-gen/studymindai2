@@ -16,7 +16,7 @@ export default function BadgeDisplay({ badges }: BadgeDisplayProps) {
 
   return (
     <div style={{
-      background: '#0e0e1d',
+      background: '#120a1f',
       border: '1px solid #333',
       borderRadius: 16,
       padding: 20,
@@ -39,7 +39,7 @@ export default function BadgeDisplay({ badges }: BadgeDisplayProps) {
         <div style={{ marginBottom: 16 }}>
           <div style={{
             fontSize: 12,
-            color: '#6C5CE7',
+            color: '#D4AF37',
             fontWeight: 700,
             marginBottom: 10,
             textTransform: 'uppercase'
@@ -55,8 +55,8 @@ export default function BadgeDisplay({ badges }: BadgeDisplayProps) {
               <div
                 key={badge.id}
                 style={{
-                  background: 'linear-gradient(135deg, rgba(108,92,231,0.2), rgba(253,121,168,0.15))',
-                  border: '1px solid rgba(108,92,231,0.5)',
+                  background: 'linear-gradient(135deg, rgba(75,0,130,0.44), rgba(212,175,55,0.15))',
+                  border: '1px solid rgba(212,175,55,0.5)',
                   borderRadius: 12,
                   padding: 12,
                   textAlign: 'center',
@@ -66,11 +66,11 @@ export default function BadgeDisplay({ badges }: BadgeDisplayProps) {
                 title={badge.description}
                 onMouseOver={e => {
                   e.currentTarget.style.transform = 'scale(1.05)';
-                  e.currentTarget.style.borderColor = '#6C5CE7';
+                  e.currentTarget.style.borderColor = '#D4AF37';
                 }}
                 onMouseOut={e => {
                   e.currentTarget.style.transform = 'scale(1)';
-                  e.currentTarget.style.borderColor = 'rgba(108,92,231,0.5)';
+                  e.currentTarget.style.borderColor = 'rgba(75,0,130,0.6)';
                 }}
               >
                 <div style={{ fontSize: 32, marginBottom: 6 }}>{badge.icon}</div>
@@ -116,7 +116,7 @@ export default function BadgeDisplay({ badges }: BadgeDisplayProps) {
               <div
                 key={badge.id}
                 style={{
-                  background: '#1a1a2e',
+                  background: '#1b0f2e',
                   border: '1px solid #333',
                   borderRadius: 12,
                   padding: 12,

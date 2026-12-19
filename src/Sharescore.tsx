@@ -42,7 +42,7 @@ export default function ShareScore({ score, total, subject, type }: ShareScorePr
     <div style={{
       marginTop: 24,
       padding: 24,
-      background: '#0e0e1d',
+      background: '#120a1f',
       border: '1px solid #333',
       borderRadius: 12
     }}>

@@ -175,7 +175,7 @@ export default function RewardedUnlock({ label, onGrant }: Props) {
       <div style={{ marginBottom: 14 }}>
         {remaining > 0 ? (
           <>
-            <div style={{ fontSize: 13, color: '#aaa', marginBottom: 10, lineHeight: 1.5 }}>
+            <div style={{ fontSize: 13, color: '#c0c0c0', marginBottom: 10, lineHeight: 1.5 }}>
               Clique sur le bouton, regarde la pub et reviens 30s après pour gagner ton bonus.
             </div>
             <button
@@ -221,7 +221,7 @@ export default function RewardedUnlock({ label, onGrant }: Props) {
             maxWidth: 380,
             maxHeight: '92vh',
             overflowY: 'auto',
-            background: '#151526',
+            background: '#170d27',
             border: '1px solid #333',
             borderRadius: 18,
             padding: '28px 20px 22px',
@@ -252,7 +252,7 @@ export default function RewardedUnlock({ label, onGrant }: Props) {
                 </div>
                 <div style={{
                   height: 6,
-                  background: '#262638',
+                  background: '#2a1a40',
                   borderRadius: 3,
                   overflow: 'hidden',
                   marginBottom: 14
@@ -260,11 +260,11 @@ export default function RewardedUnlock({ label, onGrant }: Props) {
                   <div style={{
                     width: `${((WAIT_SECONDS - secondsLeft) / WAIT_SECONDS) * 100}%`,
                     height: '100%',
-                    background: 'linear-gradient(90deg, #6C5CE7, #fd79a8)',
+                    background: 'linear-gradient(90deg, #4B0082, #D4AF37)',
                     transition: 'width 0.5s linear'
                   }} />
                 </div>
-                <div style={{ fontSize: 14, color: '#aaa', lineHeight: 1.5 }}>
+                <div style={{ fontSize: 14, color: '#c0c0c0', lineHeight: 1.5 }}>
                   Une page de pub s'est ouverte dans un nouvel onglet. Regarde-la, puis reviens ici :
                   ton bonus s'active automatiquement.
                 </div>
@@ -272,7 +272,7 @@ export default function RewardedUnlock({ label, onGrant }: Props) {
                   href={DIRECT_LINK}
                   target="_blank"
                   rel="noopener noreferrer sponsored nofollow"
-                  style={{ display: 'inline-block', marginTop: 12, fontSize: 12, color: '#6C5CE7' }}
+                  style={{ display: 'inline-block', marginTop: 12, fontSize: 12, color: '#D4AF37' }}
                 >
                   La pub ne s'est pas ouverte ? Touche ici
                 </a>
@@ -283,14 +283,14 @@ export default function RewardedUnlock({ label, onGrant }: Props) {
                 <div style={{ fontSize: 18, fontWeight: 800, color: '#fff', marginBottom: 6 }}>
                   Bonus gagné !
                 </div>
-                <div style={{ fontSize: 14, color: '#aaa', marginBottom: 18 }}>
+                <div style={{ fontSize: 14, color: '#c0c0c0', marginBottom: 18 }}>
                   +1 {label} offert. Touche la croix ou le bouton pour l'activer.
                 </div>
                 <button
                   onClick={() => grant(false)}
                   style={{
                     padding: '12px 28px',
-                    background: 'linear-gradient(135deg, #6C5CE7, #8b5cf6)',
+                    background: 'linear-gradient(135deg, #4B0082, #6B21A8)',
                     border: 'none',
                     borderRadius: 10,
                     color: '#fff',

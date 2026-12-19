@@ -113,7 +113,7 @@ export default function SettingsPage() {
   return (
     <div style={{
       minHeight: '100vh',
-      background: '#07070f',
+      background: '#0b0614',
       color: '#e8e8f8',
       fontFamily: 'system-ui',
       padding: '80px 20px 60px'
@@ -121,7 +121,7 @@ export default function SettingsPage() {
       <div style={{
         maxWidth: 600,
         margin: '0 auto',
-        background: '#0e0e1d',
+        background: '#120a1f',
         border: '1px solid #333',
         borderRadius: 20,
         padding: 40
@@ -130,7 +130,7 @@ export default function SettingsPage() {
           <div style={{
             width: 70,
             height: 70,
-            background: 'linear-gradient(135deg, #6C5CE7, #fd79a8)',
+            background: 'linear-gradient(135deg, #4B0082, #D4AF37)',
             borderRadius: 18,
             display: 'flex',
             alignItems: 'center',
@@ -153,14 +153,14 @@ export default function SettingsPage() {
           <div style={{
             padding: 20,
             borderRadius: 14,
-            background: 'linear-gradient(135deg, rgba(108,92,231,0.12), rgba(253,121,168,0.12))',
-            border: '1px solid rgba(108,92,231,0.3)',
+            background: 'linear-gradient(135deg, rgba(75,0,130,0.26), rgba(212,175,55,0.12))',
+            border: '1px solid rgba(212,175,55,0.3)',
             marginBottom: 24
           }}>
             <div style={{ fontSize: 16, fontWeight: 800, color: '#fff', marginBottom: 4 }}>
               🎁 Invite tes amis
             </div>
-            <div style={{ fontSize: 13, color: '#aaa', marginBottom: 14 }}>
+            <div style={{ fontSize: 13, color: '#c0c0c0', marginBottom: 14 }}>
               7 jours de Premium offerts pour toi et ton ami dès qu'il termine son inscription.
               {referralCount !== null && referralCount > 0 && (
                 <> &nbsp;Déjà <strong style={{ color: '#00b894' }}>{referralCount}</strong> ami{referralCount > 1 ? 's' : ''} parrainé{referralCount > 1 ? 's' : ''} !</>
@@ -170,7 +170,7 @@ export default function SettingsPage() {
               <div style={{
                 flex: 1,
                 padding: '12px 14px',
-                background: '#0e0e1d',
+                background: '#120a1f',
                 border: '1px solid #333',
                 borderRadius: 10,
                 color: '#e8e8f8',
@@ -187,7 +187,7 @@ export default function SettingsPage() {
                   padding: '12px 18px',
                   borderRadius: 10,
                   border: 'none',
-                  background: linkCopied ? '#00b894' : 'linear-gradient(135deg, #6C5CE7, #8b5cf6)',
+                  background: linkCopied ? '#00b894' : 'linear-gradient(135deg, #4B0082, #6B21A8)',
                   color: '#fff',
                   fontSize: 13,
                   fontWeight: 700,
@@ -202,7 +202,7 @@ export default function SettingsPage() {
         )}
 
         {/* Email (lecture seule) */}
-        <label style={{ display: 'block', color: '#aaa', fontSize: 14, marginBottom: 8 }}>
+        <label style={{ display: 'block', color: '#c0c0c0', fontSize: 14, marginBottom: 8 }}>
           Email
         </label>
         <div style={{
@@ -210,7 +210,7 @@ export default function SettingsPage() {
           padding: 16,
           borderRadius: 12,
           border: '1px solid #333',
-          background: '#1a1a2e',
+          background: '#1b0f2e',
           color: '#666',
           fontSize: 15,
           marginBottom: 20
@@ -219,7 +219,7 @@ export default function SettingsPage() {
         </div>
 
         {/* Prénom */}
-        <label style={{ display: 'block', color: '#aaa', fontSize: 14, marginBottom: 8 }}>
+        <label style={{ display: 'block', color: '#c0c0c0', fontSize: 14, marginBottom: 8 }}>
           Prénom
         </label>
         <input
@@ -232,7 +232,7 @@ export default function SettingsPage() {
             padding: 16,
             borderRadius: 12,
             border: '1px solid #333',
-            background: '#1a1a2e',
+            background: '#1b0f2e',
             color: '#fff',
             fontSize: 15,
             outline: 'none',
@@ -242,7 +242,7 @@ export default function SettingsPage() {
         />
 
         {/* Date de naissance */}
-        <label style={{ display: 'block', color: '#aaa', fontSize: 14, marginBottom: 8 }}>
+        <label style={{ display: 'block', color: '#c0c0c0', fontSize: 14, marginBottom: 8 }}>
           Date de naissance
         </label>
         <input
@@ -254,7 +254,7 @@ export default function SettingsPage() {
             padding: 16,
             borderRadius: 12,
             border: '1px solid #333',
-            background: '#1a1a2e',
+            background: '#1b0f2e',
             color: '#fff',
             fontSize: 15,
             outline: 'none',
@@ -264,7 +264,7 @@ export default function SettingsPage() {
         />
 
         {/* Classe */}
-        <label style={{ display: 'block', color: '#aaa', fontSize: 14, marginBottom: 8 }}>
+        <label style={{ display: 'block', color: '#c0c0c0', fontSize: 14, marginBottom: 8 }}>
           Classe
         </label>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 10, marginBottom: 24 }}>
@@ -275,9 +275,9 @@ export default function SettingsPage() {
               style={{
                 padding: 14,
                 borderRadius: 12,
-                border: grade === g.id ? '2px solid #6C5CE7' : '1px solid #333',
-                background: grade === g.id ? 'rgba(108,92,231,0.15)' : '#1a1a2e',
-                color: grade === g.id ? '#6C5CE7' : '#aaa',
+                border: grade === g.id ? '2px solid #D4AF37' : '1px solid #333',
+                background: grade === g.id ? 'rgba(75,0,130,0.33)' : '#1b0f2e',
+                color: grade === g.id ? '#D4AF37' : '#c0c0c0',
                 fontSize: 14,
                 fontWeight: grade === g.id ? 700 : 500,
                 cursor: 'pointer',
@@ -290,7 +290,7 @@ export default function SettingsPage() {
         </div>
 
         {/* Matières */}
-        <label style={{ display: 'block', color: '#aaa', fontSize: 14, marginBottom: 8 }}>
+        <label style={{ display: 'block', color: '#c0c0c0', fontSize: 14, marginBottom: 8 }}>
           Matières préférées (minimum 3)
         </label>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 10, marginBottom: 8 }}>
@@ -301,9 +301,9 @@ export default function SettingsPage() {
               style={{
                 padding: 14,
                 borderRadius: 12,
-                border: subjects.includes(subject) ? '2px solid #6C5CE7' : '1px solid #333',
-                background: subjects.includes(subject) ? 'rgba(108,92,231,0.15)' : '#1a1a2e',
-                color: subjects.includes(subject) ? '#6C5CE7' : '#aaa',
+                border: subjects.includes(subject) ? '2px solid #D4AF37' : '1px solid #333',
+                background: subjects.includes(subject) ? 'rgba(75,0,130,0.33)' : '#1b0f2e',
+                color: subjects.includes(subject) ? '#D4AF37' : '#c0c0c0',
                 fontSize: 14,
                 fontWeight: subjects.includes(subject) ? 700 : 500,
                 cursor: 'pointer',
@@ -317,7 +317,7 @@ export default function SettingsPage() {
         </div>
         <div style={{
           fontSize: 13,
-          color: subjects.length >= 3 ? '#00b894' : '#fd79a8',
+          color: subjects.length >= 3 ? '#00b894' : '#D4AF37',
           marginBottom: 24
         }}>
           {subjects.length} / 3 matières minimum
@@ -326,10 +326,10 @@ export default function SettingsPage() {
         {error && (
           <div style={{
             padding: 12,
-            background: 'rgba(253,121,168,0.1)',
-            border: '1px solid #fd79a8',
+            background: 'rgba(212,175,55,0.1)',
+            border: '1px solid #D4AF37',
             borderRadius: 8,
-            color: '#fd79a8',
+            color: '#D4AF37',
             fontSize: 14,
             marginBottom: 20
           }}>
@@ -360,7 +360,7 @@ export default function SettingsPage() {
             padding: 16,
             borderRadius: 12,
             border: 'none',
-            background: saving ? '#444' : 'linear-gradient(135deg, #6C5CE7, #8b5cf6)',
+            background: saving ? '#444' : 'linear-gradient(135deg, #4B0082, #6B21A8)',
             color: '#fff',
             fontSize: 16,
             fontWeight: 700,

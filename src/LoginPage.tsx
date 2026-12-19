@@ -39,7 +39,7 @@ export default function LoginPage() {
   return (
     <div style={{
       minHeight: '100vh',
-      background: '#07070f',
+      background: '#0b0614',
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
@@ -48,7 +48,7 @@ export default function LoginPage() {
       <div style={{
         width: '100%',
         maxWidth: 450,
-        background: '#0e0e1d',
+        background: '#120a1f',
         border: '1px solid #333',
         borderRadius: 20,
         padding: 40
@@ -58,7 +58,7 @@ export default function LoginPage() {
           <div style={{
             width: 80,
             height: 80,
-            background: 'linear-gradient(135deg, #6C5CE7, #fd79a8)',
+            background: 'linear-gradient(135deg, #4B0082, #D4AF37)',
             borderRadius: 20,
             display: 'flex',
             alignItems: 'center',
@@ -69,7 +69,7 @@ export default function LoginPage() {
             🧠
           </div>
           <h1 style={{fontSize: 28, fontWeight: 800, color: '#e8e8f8', marginBottom: 8}}>
-            Study<span style={{color: '#6C5CE7'}}>Mind</span> AI
+            Study<span style={{color: '#D4AF37'}}>Mind</span> AI
           </h1>
           <p style={{color: '#888', fontSize: 14}}>
             {isSignUp ? 'Créer votre compte' : 'Connectez-vous pour continuer'}
@@ -89,7 +89,7 @@ export default function LoginPage() {
               padding: 16,
               borderRadius: 12,
               border: '1px solid #333',
-              background: '#1a1a2e',
+              background: '#1b0f2e',
               color: '#fff',
               fontSize: 15,
               outline: 'none',
@@ -109,7 +109,7 @@ export default function LoginPage() {
               padding: 16,
               borderRadius: 12,
               border: '1px solid #333',
-              background: '#1a1a2e',
+              background: '#1b0f2e',
               color: '#fff',
               fontSize: 15,
               outline: 'none',
@@ -139,13 +139,13 @@ export default function LoginPage() {
               padding: 16,
               borderRadius: 12,
               border: 'none',
-              background: loading ? '#444' : 'linear-gradient(135deg, #6C5CE7, #8b5cf6)',
+              background: loading ? '#444' : 'linear-gradient(135deg, #4B0082, #6B21A8)',
               color: '#fff',
               fontSize: 16,
               fontWeight: 700,
               cursor: loading ? 'not-allowed' : 'pointer',
               marginBottom: 16,
-              boxShadow: loading ? 'none' : '0 8px 24px rgba(108,92,231,0.4)',
+              boxShadow: loading ? 'none' : '0 8px 24px rgba(75,0,130,0.6)',
               transition: 'all 0.2s'
             }}
           >
@@ -165,7 +165,7 @@ export default function LoginPage() {
             style={{
               background: 'none',
               border: 'none',
-              color: '#6C5CE7',
+              color: '#D4AF37',
               fontWeight: 700,
               cursor: 'pointer',
               textDecoration: 'underline',
@@ -180,14 +180,14 @@ export default function LoginPage() {
         <div style={{
           marginTop: 24,
           padding: 16,
-          background: 'rgba(108,92,231,0.1)',
-          border: '1px solid rgba(108,92,231,0.3)',
+          background: 'rgba(75,0,130,0.22)',
+          border: '1px solid rgba(212,175,55,0.3)',
           borderRadius: 12,
           fontSize: 13,
-          color: '#aaa',
+          color: '#c0c0c0',
           textAlign: 'center'
         }}>
-          ✨ <strong style={{color: '#6C5CE7'}}>100% Gratuit</strong> • Pas de carte bancaire requise
+          ✨ <strong style={{color: '#D4AF37'}}>100% Gratuit</strong> • Pas de carte bancaire requise
         </div>
       </div>
     </div>

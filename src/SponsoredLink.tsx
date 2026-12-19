@@ -24,7 +24,7 @@ export default function SponsoredLink() {
         margin: '32px auto 0',
         maxWidth: 480,
         padding: '14px 16px',
-        background: '#0e0e1d',
+        background: '#120a1f',
         border: '1px solid #333',
         borderRadius: 14,
         textDecoration: 'none'

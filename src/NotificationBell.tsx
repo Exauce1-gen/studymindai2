@@ -41,8 +41,8 @@ export default function NotificationBell() {
         onClick={() => setOpen(!open)}
         title="Notifications"
         style={{
-          background: 'rgba(108,92,231,0.12)',
-          border: '1px solid rgba(108,92,231,0.3)',
+          background: 'rgba(75,0,130,0.26)',
+          border: '1px solid rgba(212,175,55,0.3)',
           width: 36,
           height: 36,
           borderRadius: '50%',
@@ -61,7 +61,7 @@ export default function NotificationBell() {
             position: 'absolute',
             top: -4,
             right: -4,
-            background: '#fd79a8',
+            background: '#D4AF37',
             color: '#fff',
             borderRadius: '50%',
             minWidth: 18,
@@ -72,7 +72,7 @@ export default function NotificationBell() {
             alignItems: 'center',
             justifyContent: 'center',
             padding: '0 4px',
-            border: '2px solid #07070f'
+            border: '2px solid #0b0614'
           }}>
             {unreadCount > 9 ? '9+' : unreadCount}
           </span>
@@ -88,7 +88,7 @@ export default function NotificationBell() {
           maxWidth: '85vw',
           maxHeight: 420,
           overflowY: 'auto',
-          background: '#151526',
+          background: '#170d27',
           border: '1px solid #333',
           borderRadius: 14,
           boxShadow: '0 8px 24px rgba(0,0,0,0.4)',
@@ -96,13 +96,13 @@ export default function NotificationBell() {
         }}>
           <div style={{
             padding: '14px 16px',
-            borderBottom: '1px solid #262638',
+            borderBottom: '1px solid #2a1a40',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
             position: 'sticky',
             top: 0,
-            background: '#151526'
+            background: '#170d27'
           }}>
             <span style={{ fontWeight: 800, color: '#e8e8f8', fontSize: 15 }}>Notifications</span>
             {unreadCount > 0 && (
@@ -111,7 +111,7 @@ export default function NotificationBell() {
                 style={{
                   background: 'none',
                   border: 'none',
-                  color: '#6C5CE7',
+                  color: '#D4AF37',
                   fontSize: 12,
                   fontWeight: 700,
                   cursor: 'pointer'
@@ -139,7 +139,7 @@ export default function NotificationBell() {
                   padding: '14px 16px',
                   borderBottom: '1px solid #1f1f33',
                   cursor: 'pointer',
-                  background: n.read ? 'transparent' : 'rgba(108,92,231,0.08)',
+                  background: n.read ? 'transparent' : 'rgba(75,0,130,0.18)',
                   display: 'flex',
                   gap: 10
                 }}
@@ -154,7 +154,7 @@ export default function NotificationBell() {
                   }}>
                     {n.title}
                   </div>
-                  <div style={{ color: '#9a9ab0', fontSize: 13, marginBottom: 4, lineHeight: 1.4 }}>
+                  <div style={{ color: '#c0c0c0', fontSize: 13, marginBottom: 4, lineHeight: 1.4 }}>
                     {n.message}
                   </div>
                   <div style={{ color: '#5a5a75', fontSize: 11 }}>
@@ -166,7 +166,7 @@ export default function NotificationBell() {
                     width: 8,
                     height: 8,
                     borderRadius: '50%',
-                    background: '#6C5CE7',
+                    background: '#4B0082',
                     flexShrink: 0,
                     marginTop: 6
                   }} />

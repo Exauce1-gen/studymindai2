@@ -80,7 +80,7 @@ export default function InstallBanner() {
       right: 16,
       maxWidth: 480,
       margin: '0 auto',
-      background: '#151526',
+      background: '#170d27',
       border: '1px solid #333',
       borderRadius: 16,
       padding: 16,
@@ -94,7 +94,7 @@ export default function InstallBanner() {
         width: 44,
         height: 44,
         borderRadius: 12,
-        background: 'linear-gradient(135deg, #6C5CE7, #fd79a8)',
+        background: 'linear-gradient(135deg, #4B0082, #D4AF37)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -110,7 +110,7 @@ export default function InstallBanner() {
         <div style={{ fontWeight: 800, color: '#fff', fontSize: 14, marginBottom: 2 }}>
           Installer StudyMind AI
         </div>
-        <div style={{ color: '#9a9ab0', fontSize: 12.5, lineHeight: 1.4 }}>
+        <div style={{ color: '#c0c0c0', fontSize: 12.5, lineHeight: 1.4 }}>
           {platform === 'ios'
             ? <>Appuie sur <strong>Partager</strong> puis <strong>« Sur l'écran d'accueil »</strong></>
             : 'Accès plus rapide, même sur connexion lente'}
@@ -124,7 +124,7 @@ export default function InstallBanner() {
             padding: '10px 16px',
             borderRadius: 10,
             border: 'none',
-            background: 'linear-gradient(135deg, #6C5CE7, #8b5cf6)',
+            background: 'linear-gradient(135deg, #4B0082, #6B21A8)',
             color: '#fff',
             fontSize: 13,
             fontWeight: 700,

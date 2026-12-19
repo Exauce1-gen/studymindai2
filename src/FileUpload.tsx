@@ -121,7 +121,7 @@ export default function FileUpload({
     <div style={{
       marginBottom: 20,
       padding: 20,
-      background: '#1a1a2e',
+      background: '#1b0f2e',
       border: '2px dashed #333',
       borderRadius: 12,
       textAlign: 'center'
@@ -142,7 +142,7 @@ export default function FileUpload({
           alignItems: 'center',
           gap: 12,
           padding: '14px 28px',
-          background: uploading ? '#444' : 'linear-gradient(135deg, #6C5CE7, #8b5cf6)',
+          background: uploading ? '#444' : 'linear-gradient(135deg, #4B0082, #6B21A8)',
           border: 'none',
           borderRadius: 12,
           color: '#fff',
@@ -168,7 +168,7 @@ export default function FileUpload({
         <div style={{
           marginTop: 12,
           fontSize: 13,
-          color: '#6C5CE7',
+          color: '#D4AF37',
           fontWeight: 600
         }}>
           ✅ {fileName}
@@ -179,12 +179,12 @@ export default function FileUpload({
         <div style={{
           marginTop: 10,
           padding: 12,
-          background: '#0e0e1d',
+          background: '#120a1f',
           border: '1px solid #333',
           borderRadius: 8,
           textAlign: 'left',
           fontSize: 12,
-          color: '#aaa',
+          color: '#c0c0c0',
           maxHeight: 100,
           overflow: 'auto'
         }}>

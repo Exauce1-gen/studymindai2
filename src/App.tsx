@@ -29,7 +29,7 @@ function AppContent() {
     return (
       <div style={{
         minHeight: '100vh',
-        background: '#07070f',
+        background: '#0b0614',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center'
@@ -38,7 +38,7 @@ function AppContent() {
           <div style={{
             width: 80,
             height: 80,
-            background: 'linear-gradient(135deg, #6C5CE7, #fd79a8)',
+            background: 'linear-gradient(135deg, #4B0082, #D4AF37)',
             borderRadius: 20,
             display: 'flex',
             alignItems: 'center',
@@ -49,7 +49,7 @@ function AppContent() {
           }}>
             🧠
           </div>
-          <p style={{ color: '#6C5CE7', fontSize: 16, fontWeight: 600 }}>
+          <p style={{ color: '#D4AF37', fontSize: 16, fontWeight: 600 }}>
             Chargement de StudyMind AI...
           </p>
         </div>
