@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { AuthProvider, useAuth } from './AuthContext';
 import LoginPage from './LoginPage';
+import ResetPasswordPage from './ResetPasswordPage';
 import OnboardingPage from './OnboardingPage';
 import DashboardPage from './DashboardPage';
 import LearningPage from './LearningPage';
@@ -9,7 +10,7 @@ import { useDailyActivity } from './useDailyActivity';
 import { Emoji } from './Emoji'
 
 function AppContent() {
-  const { user, userProfile, loading } = useAuth();
+  const { user, userProfile, loading, passwordRecovery } = useAuth();
   const [showLearning, setShowLearning] = useState(false);
 
   // Capture le code de parrainage depuis l'URL (ex: ?ref=AB3K9F) et le garde
@@ -68,6 +69,11 @@ function AppContent() {
         `}</style>
       </div>
     );
+  }
+
+  // Lien « mot de passe oublié » ouvert : choisir un nouveau mot de passe
+  if (passwordRecovery && user) {
+    return <ResetPasswordPage />;
   }
 
   // 🔐 Non connecté

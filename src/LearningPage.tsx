@@ -27,6 +27,10 @@ export default function LearningPage({ onBack }: LearningPageProps) {
     { id: 'planning' as const, name: '📅 Planning', icon: '📅' }
   ];
 
+  // Fonctions pas encore prêtes : onglets masqués (retirer l'identifiant d'ici pour les réactiver)
+  const HIDDEN_TABS: string[] = ['fiches', 'planning'];
+  const visibleTabs = tabs.filter(t => !HIDDEN_TABS.includes(t.id));
+
   return (
     <div style={{ minHeight: '100vh', background: '#0A1A33', padding: 20 }}>
       {/* Header avec bouton retour */}
@@ -72,7 +76,7 @@ export default function LearningPage({ onBack }: LearningPageProps) {
         overflowX: 'auto',
         padding: '0 4px'
       }}>
-        {tabs.map(tab => (
+        {visibleTabs.map(tab => (
           <button
             key={tab.id}
             onClick={() => setActiveTab(tab.id)}

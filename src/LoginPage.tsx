@@ -1,37 +1,52 @@
 import { useState } from 'react';
 import { useAuth } from './AuthContext';
 import { Emoji } from './Emoji'
+import { friendlyAuthError } from './authErrors'
 
 export default function LoginPage() {
-  const { signInWithEmail, signUpWithEmail } = useAuth();
+  const { signInWithEmail, signUpWithEmail, resetPassword } = useAuth();
   const [isSignUp, setIsSignUp] = useState(false);
+  const [forgot, setForgot] = useState(false);
+  // Lien de réinitialisation expiré ou déjà utilisé : on l'explique clairement
+  const [info, setInfo] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
+  const [error, setError] = useState(() =>
+    /error_code=otp_expired|error_description=.*(expired|invalid)/i.test(window.location.hash)
+      ? 'Ce lien a expiré ou a déjà été utilisé. Demande un nouveau lien avec « Mot de passe oublié ? ».'
+      : ''
+  );
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
+    setInfo('');
     setLoading(true);
 
     try {
-      if (isSignUp) {
+      if (forgot) {
+        const { error } = await resetPassword(email.trim());
+        if (error) {
+          setError(friendlyAuthError(error.message));
+        } else {
+          setInfo("Si un compte existe avec cette adresse, un lien pour choisir un nouveau mot de passe vient d'être envoyé. Pense à vérifier tes spams.");
+        }
+      } else if (isSignUp) {
         const { error } = await signUpWithEmail(email, password);
         if (error) {
-          setError(error.message);
+          setError(friendlyAuthError(error.message));
         } else {
-          setError('');
-          alert('Compte créé ! Vérifiez votre email pour confirmer votre inscription.');
+          setInfo('Compte créé ! Vérifie ta boîte e-mail (et tes spams) pour confirmer ton inscription.');
         }
       } else {
         const { error } = await signInWithEmail(email, password);
         if (error) {
-          setError(error.message);
+          setError(friendlyAuthError(error.message));
         }
       }
     } catch (err: any) {
-      setError(err.message);
+      setError(friendlyAuthError(err.message));
     } finally {
       setLoading(false);
     }
@@ -73,7 +88,7 @@ export default function LoginPage() {
             Study<span style={{color: '#34D399'}}>Mind</span> AI
           </h1>
           <p style={{color: '#9DB2D3', fontSize: 14}}>
-            {isSignUp ? 'Créer votre compte' : 'Connectez-vous pour continuer'}
+            {forgot ? 'Réinitialiser votre mot de passe' : isSignUp ? 'Créer votre compte' : 'Connectez-vous pour continuer'}
           </p>
         </div>
 
@@ -98,6 +113,7 @@ export default function LoginPage() {
             }}
           />
 
+          {!forgot && (
           <input
             type="password"
             placeholder="Mot de passe (min. 6 caractères)"
@@ -117,6 +133,40 @@ export default function LoginPage() {
               marginBottom: 16
             }}
           />
+          )}
+
+          {!forgot && !isSignUp && (
+            <div style={{ textAlign: 'right', marginTop: -6, marginBottom: 16 }}>
+              <button
+                type="button"
+                onClick={() => { setForgot(true); setError(''); setInfo(''); }}
+                style={{
+                  background: 'none',
+                  border: 'none',
+                  color: '#34D399',
+                  cursor: 'pointer',
+                  fontSize: 14,
+                  textDecoration: 'underline'
+                }}
+              >
+                Mot de passe oublié ?
+              </button>
+            </div>
+          )}
+
+          {info && (
+            <div style={{
+              padding: 12,
+              background: 'rgba(16,185,129,0.12)',
+              border: '1px solid rgba(52,211,153,0.4)',
+              borderRadius: 8,
+              color: '#34D399',
+              fontSize: 14,
+              marginBottom: 16
+            }}>
+              {info}
+            </div>
+          )}
 
           {error && (
             <div style={{
@@ -150,18 +200,20 @@ export default function LoginPage() {
               transition: 'all 0.2s'
             }}
           >
-            {loading ? <><Emoji e="⏳" />{' Chargement...'}</> : isSignUp ? <><Emoji e="🚀" />{' Créer mon compte'}</> : <><Emoji e="✨" />{' Se connecter'}</>}
+            {loading ? <><Emoji e="⏳" />{' Chargement...'}</> : forgot ? <><Emoji e="📧" />{' Envoyer le lien'}</> : isSignUp ? <><Emoji e="🚀" />{' Créer mon compte'}</> : <><Emoji e="✨" />{' Se connecter'}</>}
           </button>
         </form>
 
         {/* Toggle Sign In / Sign Up */}
         <div style={{textAlign: 'center', fontSize: 14, color: '#9DB2D3'}}>
-          {isSignUp ? 'Vous avez déjà un compte ?' : 'Pas encore de compte ?'}
+          {forgot ? 'Tu te souviens de ton mot de passe ?' : isSignUp ? 'Vous avez déjà un compte ?' : 'Pas encore de compte ?'}
           {' '}
           <button
             onClick={() => {
-              setIsSignUp(!isSignUp);
+              if (forgot) { setForgot(false); }
+              else { setIsSignUp(!isSignUp); }
               setError('');
+              setInfo('');
             }}
             style={{
               background: 'none',
@@ -173,7 +225,7 @@ export default function LoginPage() {
               fontSize: 14
             }}
           >
-            {isSignUp ? 'Se connecter' : "S'inscrire gratuitement"}
+            {forgot || isSignUp ? 'Se connecter' : "S'inscrire gratuitement"}
           </button>
         </div>
 

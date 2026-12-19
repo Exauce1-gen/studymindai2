@@ -31,7 +31,14 @@ interface AuthContextType {
   signUpWithEmail: (email: string, password: string) => Promise<{ error: any }>;
   signOut: () => Promise<void>;
   refreshUserProfile: () => Promise<void>;
+  passwordRecovery: boolean;
+  resetPassword: (email: string) => Promise<{ error: any }>;
+  updatePassword: (newPassword: string) => Promise<{ error: any }>;
+  finishPasswordRecovery: () => void;
 }
+
+// Lien de réinitialisation ouvert : l'URL contient #...type=recovery (lu avant que Supabase ne nettoie l'URL)
+const RECOVERY_AT_LOAD = typeof window !== 'undefined' && /type=recovery/.test(window.location.hash);
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
@@ -39,6 +46,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
   const [loading, setLoading] = useState(true);
+  const [passwordRecovery, setPasswordRecovery] = useState(RECOVERY_AT_LOAD);
 
   useEffect(() => {
     // Check active session
@@ -52,7 +60,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     });
 
     // Listen for auth changes
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event === 'PASSWORD_RECOVERY') setPasswordRecovery(true);
       setUser(session?.user ?? null);
       if (session?.user) {
         fetchUserProfile(session.user.id);
@@ -109,6 +118,24 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return { error };
   };
 
+  // Envoie un e-mail contenant un lien pour choisir un nouveau mot de passe
+  const resetPassword = async (email: string) => {
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: window.location.origin
+    });
+    return { error };
+  };
+
+  const updatePassword = async (newPassword: string) => {
+    const { error } = await supabase.auth.updateUser({ password: newPassword });
+    return { error };
+  };
+
+  const finishPasswordRecovery = () => {
+    setPasswordRecovery(false);
+    window.history.replaceState(null, '', window.location.pathname);
+  };
+
   const signOut = async () => {
     // Déconnexion Supabase
     await supabase.auth.signOut();
@@ -130,7 +157,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     signInWithEmail,
     signUpWithEmail,
     signOut,
-    refreshUserProfile
+    refreshUserProfile,
+    passwordRecovery,
+    resetPassword,
+    updatePassword,
+    finishPasswordRecovery
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
