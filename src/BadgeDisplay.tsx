@@ -1,3 +1,4 @@
+import { Emoji } from './Emoji'
 interface Badge {
   id: string;
   name: string;
@@ -31,7 +32,7 @@ export default function BadgeDisplay({ badges }: BadgeDisplayProps) {
         alignItems: 'center',
         gap: 8
       }}>
-        🏆 Badges ({unlockedBadges.length}/{badges.length})
+        <Emoji e="🏆" /> Badges ({unlockedBadges.length}/{badges.length})
       </h3>
 
       {/* Badges débloqués */}
@@ -44,7 +45,7 @@ export default function BadgeDisplay({ badges }: BadgeDisplayProps) {
             marginBottom: 10,
             textTransform: 'uppercase'
           }}>
-            ✨ Débloqués
+            <Emoji e="✨" /> Débloqués
           </div>
           <div style={{
             display: 'grid',
@@ -73,7 +74,7 @@ export default function BadgeDisplay({ badges }: BadgeDisplayProps) {
                   e.currentTarget.style.borderColor = 'rgba(16,185,129,0.33)';
                 }}
               >
-                <div style={{ fontSize: 32, marginBottom: 6 }}>{badge.icon}</div>
+                <div style={{ fontSize: 32, marginBottom: 6 }}><Emoji e={badge.icon} /></div>
                 <div style={{
                   fontSize: 11,
                   fontWeight: 700,
@@ -105,7 +106,7 @@ export default function BadgeDisplay({ badges }: BadgeDisplayProps) {
             marginBottom: 10,
             textTransform: 'uppercase'
           }}>
-            🔒 À débloquer
+            <Emoji e="🔒" /> À débloquer
           </div>
           <div style={{
             display: 'grid',
@@ -127,7 +128,7 @@ export default function BadgeDisplay({ badges }: BadgeDisplayProps) {
                 title={badge.description}
               >
                 <div style={{ fontSize: 32, marginBottom: 6, filter: 'grayscale(1)' }}>
-                  {badge.icon}
+                  <Emoji e={badge.icon} />
                 </div>
                 <div style={{
                   fontSize: 11,
@@ -156,7 +157,7 @@ export default function BadgeDisplay({ badges }: BadgeDisplayProps) {
           padding: '40px 20px',
           color: '#8AA0C4'
         }}>
-          <div style={{ fontSize: 48, marginBottom: 12 }}>🎯</div>
+          <div style={{ fontSize: 48, marginBottom: 12 }}><Emoji e="🎯" /></div>
           <div style={{ fontSize: 14, marginBottom: 6 }}>
             Aucun badge débloqué pour le moment
           </div>

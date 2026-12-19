@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useAuth } from './AuthContext';
+import { Emoji } from './Emoji'
 
 export default function LoginPage() {
   const { signInWithEmail, signUpWithEmail } = useAuth();
@@ -66,7 +67,7 @@ export default function LoginPage() {
             fontSize: 40,
             margin: '0 auto 16px'
           }}>
-            🧠
+            <Emoji e="🧠" />
           </div>
           <h1 style={{fontSize: 28, fontWeight: 800, color: '#F2F7FF', marginBottom: 8}}>
             Study<span style={{color: '#34D399'}}>Mind</span> AI
@@ -149,7 +150,7 @@ export default function LoginPage() {
               transition: 'all 0.2s'
             }}
           >
-            {loading ? '⏳ Chargement...' : isSignUp ? '🚀 Créer mon compte' : '✨ Se connecter'}
+            {loading ? <><Emoji e="⏳" />{' Chargement...'}</> : isSignUp ? <><Emoji e="🚀" />{' Créer mon compte'}</> : <><Emoji e="✨" />{' Se connecter'}</>}
           </button>
         </form>
 
@@ -187,7 +188,7 @@ export default function LoginPage() {
           color: '#9DB2D3',
           textAlign: 'center'
         }}>
-          ✨ <strong style={{color: '#34D399'}}>100% Gratuit</strong> • Pas de carte bancaire requise
+          <Emoji e="✨" /> <strong style={{color: '#34D399'}}>100% Gratuit</strong> • Pas de carte bancaire requise
         </div>
       </div>
     </div>

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useAuth } from './AuthContext';
 import { usePremium } from './usePremium';
+import { Emoji, Rich } from './Emoji'
 
 // Taux de conversion approximatifs depuis le FCFA (XOF).
 // Le FCFA (XOF) est arrimé à taux fixe à l'euro : 1 EUR = 655.957 FCFA.
@@ -151,7 +152,7 @@ export default function PremiumPage() {
             boxShadow: '0 20px 60px rgba(52,211,153,0.4)',
             animation: 'float 3s ease-in-out infinite'
           }}>
-            💎
+            <Emoji e="💎" />
           </div>
 
           <h1 style={{
@@ -163,7 +164,7 @@ export default function PremiumPage() {
             WebkitBackgroundClip: 'text',
             WebkitTextFillColor: 'transparent'
           }}>
-            Vous êtes Premium ! 🎉
+            Vous êtes Premium ! <Emoji e="🎉" />
           </h1>
 
           <p style={{
@@ -187,7 +188,7 @@ export default function PremiumPage() {
             color: '#34D399',
             marginBottom: 48
           }}>
-            ✨ Membre Premium Actif
+            <Emoji e="✨" /> Membre Premium Actif
           </div>
 
           <div style={{
@@ -204,7 +205,7 @@ export default function PremiumPage() {
               marginBottom: 24,
               textAlign: 'center'
             }}>
-              ✨ Vos avantages Premium
+              <Emoji e="✨" /> Vos avantages Premium
             </h3>
 
             <div style={{
@@ -222,7 +223,7 @@ export default function PremiumPage() {
                   fontWeight: 600,
                   border: '1px solid #1D3560'
                 }}>
-                  {feature}
+                  <Rich>{feature}</Rich>
                 </div>
               ))}
             </div>
@@ -236,7 +237,7 @@ export default function PremiumPage() {
             borderRadius: 16,
             textAlign: 'center'
           }}>
-            <div style={{ fontSize: 40, marginBottom: 12 }}>🚀</div>
+            <div style={{ fontSize: 40, marginBottom: 12 }}><Emoji e="🚀" /></div>
             <h3 style={{
               fontSize: 20,
               fontWeight: 700,
@@ -265,7 +266,7 @@ export default function PremiumPage() {
               onMouseOver={(e) => e.currentTarget.style.transform = 'scale(1.05)'}
               onMouseOut={(e) => e.currentTarget.style.transform = 'scale(1)'}
             >
-              📚 Commencer à apprendre
+              <Emoji e="📚" /> Commencer à apprendre
             </button>
           </div>
         </div>
@@ -334,7 +335,7 @@ export default function PremiumPage() {
           color: '#34D399',
           marginBottom: 28
         }}>
-          💎 Passez à la vitesse supérieure
+          <Emoji e="💎" /> Passez à la vitesse supérieure
         </div>
 
         <h1 className="premium-hero-title" style={{
@@ -399,7 +400,7 @@ export default function PremiumPage() {
 
         {currency !== 'FCFA' && (
           <p style={{ fontSize: 13, color: '#9DB2D3', marginTop: 12 }}>
-            💡 Les prix en {currency} sont indicatifs. Le paiement est toujours effectué en FCFA via FedaPay.
+            <Emoji e="💡" /> Les prix en {currency} sont indicatifs. Le paiement est toujours effectué en FCFA via FedaPay.
           </p>
         )}
       </div>
@@ -417,7 +418,7 @@ export default function PremiumPage() {
           onClick={() => setSelectedPlan('weekly')}
           style={{
             background: selectedPlan === 'weekly' ? 'rgba(16,185,129,0.12)' : '#0F2444',
-            border: selectedPlan === 'weekly' ? '2px solid #34D399' : '2px solid #333',
+            border: selectedPlan === 'weekly' ? '2px solid #34D399' : '2px solid #1D3560',
             borderRadius: 24,
             padding: 36,
             cursor: 'pointer',
@@ -470,9 +471,9 @@ export default function PremiumPage() {
                 padding: '12px 0',
                 color: '#F2F7FF',
                 fontSize: 15,
-                borderBottom: i < plans.weekly.features.length - 1 ? '1px solid #222' : 'none'
+                borderBottom: i < plans.weekly.features.length - 1 ? '1px solid #1D3560' : 'none'
               }}>
-                {feature}
+                <Rich>{feature}</Rich>
               </div>
             ))}
           </div>
@@ -493,7 +494,7 @@ export default function PremiumPage() {
               color: '#fff',
               boxShadow: '0 4px 12px rgba(52,211,153,0.4)'
             }}>
-              ✓
+              <Emoji e="✓" />
             </div>
           )}
         </div>
@@ -503,7 +504,7 @@ export default function PremiumPage() {
           onClick={() => setSelectedPlan('monthly')}
           style={{
             background: selectedPlan === 'monthly' ? 'rgba(16,185,129,0.12)' : '#0F2444',
-            border: selectedPlan === 'monthly' ? '2px solid #34D399' : '2px solid #333',
+            border: selectedPlan === 'monthly' ? '2px solid #34D399' : '2px solid #1D3560',
             borderRadius: 24,
             padding: 36,
             cursor: 'pointer',
@@ -527,7 +528,7 @@ export default function PremiumPage() {
               color: '#fff',
               boxShadow: '0 8px 24px rgba(52,211,153,0.4)'
             }}>
-              ⭐ PLUS POPULAIRE
+              <Emoji e="⭐" /> PLUS POPULAIRE
             </div>
           )}
 
@@ -583,9 +584,9 @@ export default function PremiumPage() {
                 padding: '12px 0',
                 color: '#F2F7FF',
                 fontSize: 15,
-                borderBottom: i < plans.monthly.features.length - 1 ? '1px solid #222' : 'none'
+                borderBottom: i < plans.monthly.features.length - 1 ? '1px solid #1D3560' : 'none'
               }}>
-                {feature}
+                <Rich>{feature}</Rich>
               </div>
             ))}
           </div>
@@ -606,7 +607,7 @@ export default function PremiumPage() {
               color: '#fff',
               boxShadow: '0 4px 12px rgba(52,211,153,0.4)'
             }}>
-              ✓
+              <Emoji e="✓" />
             </div>
           )}
         </div>
@@ -644,7 +645,7 @@ export default function PremiumPage() {
             e.currentTarget.style.boxShadow = '0 16px 48px rgba(16,185,129,0.33)';
           }}
         >
-          🚀 Souscrire maintenant - {formatPrice(plans[selectedPlan].price, currency)}
+          <Emoji e="🚀" /> Souscrire maintenant - {formatPrice(plans[selectedPlan].price, currency)}
         </button>
 
         <p style={{
@@ -653,9 +654,9 @@ export default function PremiumPage() {
           marginTop: 20,
           lineHeight: 1.6
         }}>
-          🔒 Paiement 100% sécurisé par FedaPay<br/>
-          💳 Mobile Money (MTN, Moov) & Carte bancaire acceptés<br/>
-          ✅ Activation instantanée après paiement
+          <Emoji e="🔒" /> Paiement 100% sécurisé par FedaPay<br/>
+          <Emoji e="💳" /> Mobile Money (MTN, Moov) & Carte bancaire acceptés<br/>
+          <Emoji e="✅" /> Activation instantanée après paiement
         </p>
 
         <div style={{
@@ -665,7 +666,7 @@ export default function PremiumPage() {
           border: '1px solid rgba(16,185,129,0.3)',
           borderRadius: 12
         }}>
-          <div style={{ fontSize: 32, marginBottom: 8 }}>⚡</div>
+          <div style={{ fontSize: 32, marginBottom: 8 }}><Emoji e="⚡" /></div>
           <div style={{ fontSize: 15, color: '#10B981', fontWeight: 700 }}>
             Activation en quelques secondes !
           </div>
@@ -721,7 +722,7 @@ export default function PremiumPage() {
           marginBottom: 40,
           textAlign: 'center'
         }}>
-          Gratuit vs Premium 💎
+          Gratuit vs Premium <Emoji e="💎" />
         </h2>
 
         <div className="premium-compare-grid" style={{
@@ -754,7 +755,7 @@ export default function PremiumPage() {
             paddingLeft: 16,
             paddingRight: 16
           }}>
-            Version Premium 💎
+            Version Premium <Emoji e="💎" />
           </div>
 
           {/* Résumés */}
@@ -765,7 +766,7 @@ export default function PremiumPage() {
             textAlign: 'center',
             border: '1px solid #1D3560'
           }}>
-            <div style={{ fontSize: 28, marginBottom: 8 }}>📄</div>
+            <div style={{ fontSize: 28, marginBottom: 8 }}><Emoji e="📄" /></div>
             <div style={{ fontSize: 16, fontWeight: 700, color: '#F2F7FF', marginBottom: 4 }}>
               3 résumés/jour
             </div>
@@ -780,7 +781,7 @@ export default function PremiumPage() {
             textAlign: 'center',
             border: '1px solid #34D399'
           }}>
-            <div style={{ fontSize: 28, marginBottom: 8 }}>✨</div>
+            <div style={{ fontSize: 28, marginBottom: 8 }}><Emoji e="✨" /></div>
             <div style={{ fontSize: 16, fontWeight: 700, color: '#34D399', marginBottom: 4 }}>
               Résumés ILLIMITÉS
             </div>
@@ -797,7 +798,7 @@ export default function PremiumPage() {
             textAlign: 'center',
             border: '1px solid #1D3560'
           }}>
-            <div style={{ fontSize: 28, marginBottom: 8 }}>🎯</div>
+            <div style={{ fontSize: 28, marginBottom: 8 }}><Emoji e="🎯" /></div>
             <div style={{ fontSize: 16, fontWeight: 700, color: '#F2F7FF', marginBottom: 4 }}>
               Quiz basiques
             </div>
@@ -812,7 +813,7 @@ export default function PremiumPage() {
             textAlign: 'center',
             border: '1px solid #34D399'
           }}>
-            <div style={{ fontSize: 28, marginBottom: 8 }}>🎯</div>
+            <div style={{ fontSize: 28, marginBottom: 8 }}><Emoji e="🎯" /></div>
             <div style={{ fontSize: 16, fontWeight: 700, color: '#34D399', marginBottom: 4 }}>
               Quiz ILLIMITÉS
             </div>
@@ -829,7 +830,7 @@ export default function PremiumPage() {
             textAlign: 'center',
             border: '1px solid #1D3560'
           }}>
-            <div style={{ fontSize: 28, marginBottom: 8 }}>📝</div>
+            <div style={{ fontSize: 28, marginBottom: 8 }}><Emoji e="📝" /></div>
             <div style={{ fontSize: 16, fontWeight: 700, color: '#F2F7FF', marginBottom: 4 }}>
               1 examen basic
             </div>
@@ -844,7 +845,7 @@ export default function PremiumPage() {
             textAlign: 'center',
             border: '1px solid #34D399'
           }}>
-            <div style={{ fontSize: 28, marginBottom: 8 }}>📝</div>
+            <div style={{ fontSize: 28, marginBottom: 8 }}><Emoji e="📝" /></div>
             <div style={{ fontSize: 16, fontWeight: 700, color: '#34D399', marginBottom: 4 }}>
               Examens complets BAC/BEPC
             </div>
@@ -861,7 +862,7 @@ export default function PremiumPage() {
             textAlign: 'center',
             border: '1px solid #1D3560'
           }}>
-            <div style={{ fontSize: 28, marginBottom: 8 }}>💬</div>
+            <div style={{ fontSize: 28, marginBottom: 8 }}><Emoji e="💬" /></div>
             <div style={{ fontSize: 16, fontWeight: 700, color: '#F2F7FF', marginBottom: 4 }}>
               Chat limité
             </div>
@@ -876,7 +877,7 @@ export default function PremiumPage() {
             textAlign: 'center',
             border: '1px solid #34D399'
           }}>
-            <div style={{ fontSize: 28, marginBottom: 8 }}>💬</div>
+            <div style={{ fontSize: 28, marginBottom: 8 }}><Emoji e="💬" /></div>
             <div style={{ fontSize: 16, fontWeight: 700, color: '#34D399', marginBottom: 4 }}>
               Chat ILLIMITÉ
             </div>
@@ -893,7 +894,7 @@ export default function PremiumPage() {
             textAlign: 'center',
             border: '1px solid #1D3560'
           }}>
-            <div style={{ fontSize: 28, marginBottom: 8 }}>📺</div>
+            <div style={{ fontSize: 28, marginBottom: 8 }}><Emoji e="📺" /></div>
             <div style={{ fontSize: 16, fontWeight: 700, color: '#F2F7FF', marginBottom: 4 }}>
               Avec publicités
             </div>
@@ -908,7 +909,7 @@ export default function PremiumPage() {
             textAlign: 'center',
             border: '1px solid #34D399'
           }}>
-            <div style={{ fontSize: 28, marginBottom: 8 }}>🚫</div>
+            <div style={{ fontSize: 28, marginBottom: 8 }}><Emoji e="🚫" /></div>
             <div style={{ fontSize: 16, fontWeight: 700, color: '#34D399', marginBottom: 4 }}>
               SANS publicités
             </div>
@@ -925,7 +926,7 @@ export default function PremiumPage() {
             textAlign: 'center',
             border: '1px solid #1D3560'
           }}>
-            <div style={{ fontSize: 28, marginBottom: 8 }}>📧</div>
+            <div style={{ fontSize: 28, marginBottom: 8 }}><Emoji e="📧" /></div>
             <div style={{ fontSize: 16, fontWeight: 700, color: '#F2F7FF', marginBottom: 4 }}>
               Support standard
             </div>
@@ -940,7 +941,7 @@ export default function PremiumPage() {
             textAlign: 'center',
             border: '1px solid #34D399'
           }}>
-            <div style={{ fontSize: 28, marginBottom: 8 }}>⚡</div>
+            <div style={{ fontSize: 28, marginBottom: 8 }}><Emoji e="⚡" /></div>
             <div style={{ fontSize: 16, fontWeight: 700, color: '#34D399', marginBottom: 4 }}>
               Support PRIORITAIRE
             </div>
@@ -958,7 +959,7 @@ export default function PremiumPage() {
           borderRadius: 16
         }}>
           <div style={{ fontSize: 18, fontWeight: 700, color: '#34D399', marginBottom: 12 }}>
-            🎯 Verdict : Premium change TOUT !
+            <Emoji e="🎯" /> Verdict : Premium change TOUT !
           </div>
           <div style={{ fontSize: 15, color: '#9DB2D3' }}>
             Révisez 3x plus vite, sans limites, sans publicités.<br/>
@@ -1000,7 +1001,7 @@ export default function PremiumPage() {
           position: 'relative',
           zIndex: 1
         }}>
-          Prêt à CARTONNER ? 🔥
+          Prêt à CARTONNER ? <Emoji e="🔥" />
         </h2>
 
         <p className="premium-cta-text" style={{
@@ -1043,7 +1044,7 @@ export default function PremiumPage() {
             e.currentTarget.style.boxShadow = '0 16px 48px rgba(0,0,0,0.3)';
           }}
         >
-          🚀 Devenir Premium Maintenant
+          <Emoji e="🚀" /> Devenir Premium Maintenant
         </button>
 
         <p style={{

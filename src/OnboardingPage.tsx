@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useAuth } from './AuthContext';
 import { supabase } from './AuthContext';
+import { Emoji, Rich } from './Emoji'
 
 // Génère un code de parrainage court et lisible (évite 0/O et 1/I, ambigus)
 function generateReferralCode(): string {
@@ -197,7 +198,7 @@ export default function OnboardingPage() {
             fontSize: 40,
             margin: '0 auto 16px'
           }}>
-            🧠
+            <Emoji e="🧠" />
           </div>
           <h1 style={{fontSize: 28, fontWeight: 800, color: '#F2F7FF', marginBottom: 8}}>
             Bienvenue sur Study<span style={{color: '#34D399'}}>Mind</span> AI
@@ -224,7 +225,7 @@ export default function OnboardingPage() {
         {step === 1 && (
           <div>
             <h2 style={{fontSize: 22, fontWeight: 700, color: '#F2F7FF', marginBottom: 24}}>
-              📝 Vos informations
+              <Emoji e="📝" /> Vos informations
             </h2>
             
             <label style={{display: 'block', color: '#9DB2D3', fontSize: 14, marginBottom: 8}}>
@@ -292,7 +293,7 @@ export default function OnboardingPage() {
         {step === 2 && (
           <div>
             <h2 style={{fontSize: 22, fontWeight: 700, color: '#F2F7FF', marginBottom: 24}}>
-              🎓 Votre niveau scolaire
+              <Emoji e="🎓" /> Votre niveau scolaire
             </h2>
 
             <div style={{display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 12, marginBottom: 24}}>
@@ -303,7 +304,7 @@ export default function OnboardingPage() {
                   style={{
                     padding: 16,
                     borderRadius: 12,
-                    border: grade === g.id ? '2px solid #34D399' : '1px solid #333',
+                    border: grade === g.id ? '2px solid #34D399' : '1px solid #1D3560',
                     background: grade === g.id ? 'rgba(16,185,129,0.18)' : '#10264A',
                     color: grade === g.id ? '#34D399' : '#9DB2D3',
                     fontSize: 15,
@@ -359,7 +360,7 @@ export default function OnboardingPage() {
         {step === 3 && (
           <div>
             <h2 style={{fontSize: 22, fontWeight: 700, color: '#F2F7FF', marginBottom: 8}}>
-              📚 Vos matières
+              <Emoji e="📚" /> Vos matières
             </h2>
             <p style={{color: '#9DB2D3', fontSize: 14, marginBottom: 24}}>
               Sélectionnez au moins 3 matières
@@ -373,7 +374,7 @@ export default function OnboardingPage() {
                   style={{
                     padding: 16,
                     borderRadius: 12,
-                    border: subjects.includes(subject) ? '2px solid #34D399' : '1px solid #333',
+                    border: subjects.includes(subject) ? '2px solid #34D399' : '1px solid #1D3560',
                     background: subjects.includes(subject) ? 'rgba(16,185,129,0.18)' : '#10264A',
                     color: subjects.includes(subject) ? '#34D399' : '#9DB2D3',
                     fontSize: 15,
@@ -383,7 +384,7 @@ export default function OnboardingPage() {
                     textAlign: 'left'
                   }}
                 >
-                  {subject}
+                  <Rich>{subject}</Rich>
                 </button>
               ))}
             </div>
@@ -433,7 +434,7 @@ export default function OnboardingPage() {
                   cursor: (canFinish && !loading) ? 'pointer' : 'not-allowed'
                 }}
               >
-                {loading ? '⏳ Enregistrement...' : '🚀 Commencer à apprendre'}
+                {loading ? <><Emoji e="⏳" />{' Enregistrement...'}</> : <><Emoji e="🚀" />{' Commencer à apprendre'}</>}
               </button>
             </div>
           </div>

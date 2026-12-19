@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Emoji } from './Emoji'
 
 interface FileUploadProps {
   onTextExtracted: (text: string) => void;
@@ -154,12 +155,12 @@ export default function FileUpload({
       >
         {uploading ? (
           <>
-            <span style={{ animation: 'spin 1s linear infinite' }}>⏳</span>
+            <span style={{ animation: 'spin 1s linear infinite' }}><Emoji e="⏳" /></span>
             Traitement...
           </>
         ) : (
           <>
-            📎 Importer un PDF
+            <Emoji e="📎" /> Importer un PDF
           </>
         )}
       </label>
@@ -171,7 +172,7 @@ export default function FileUpload({
           color: '#34D399',
           fontWeight: 600
         }}>
-          ✅ {fileName}
+          <Emoji e="✅" /> {fileName}
         </div>
       )}
 
@@ -204,7 +205,7 @@ export default function FileUpload({
           color: '#ff6b6b',
           fontSize: 13
         }}>
-          ❌ {error}
+          <Emoji e="❌" /> {error}
         </div>
       )}
 

@@ -1,4 +1,5 @@
 import React from 'react';
+import { Emoji } from './Emoji'
 
 interface ShareScoreProps {
   score: number;
@@ -53,7 +54,7 @@ export default function ShareScore({ score, total, subject, type }: ShareScorePr
         marginBottom: 16,
         textAlign: 'center'
       }}>
-        📱 Partage ton score avec tes amis !
+        <Emoji e="📱" /> Partage ton score avec tes amis !
       </h3>
 
       <div style={{
@@ -147,7 +148,7 @@ export default function ShareScore({ score, total, subject, type }: ShareScorePr
         color: '#9DB2D3',
         textAlign: 'center'
       }}>
-        Aide tes amis à réussir en partageant StudyMind AI ! 💪
+        Aide tes amis à réussir en partageant StudyMind AI ! <Emoji e="💪" />
       </p>
     </div>
   );

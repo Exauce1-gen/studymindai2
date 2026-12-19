@@ -10,6 +10,7 @@ import PremiumPage from './PremiumPage';
 import SettingsPage from './SettingsPage';
 import NotificationBell from './NotificationBell';
 import InstallBanner from './InstallBanner';
+import { Emoji, Rich } from './Emoji'
 
 interface DashboardPageProps {
   onStartLearning: () => void;
@@ -82,7 +83,7 @@ export default function DashboardPage({ onStartLearning }: DashboardPageProps) {
             fontSize: 20,
             flexShrink: 0
           }}>
-            🧠
+            <Emoji e="🧠" />
           </div>
           <div style={{fontWeight: 800, fontSize: 19, letterSpacing: '-0.4px', whiteSpace: 'nowrap'}}>
             Study<span style={{color: '#34D399'}}>Mind</span> AI
@@ -126,7 +127,7 @@ export default function DashboardPage({ onStartLearning }: DashboardPageProps) {
                 zIndex: 999
               }}
             >
-              ☰
+              <Emoji e="☰" />
             </button>
 
             {showMenu && (
@@ -160,7 +161,7 @@ export default function DashboardPage({ onStartLearning }: DashboardPageProps) {
                     gap: 10
                   }}
                 >
-                  ✨ Premium
+                  <Emoji e="✨" /> Premium
                 </button>
                 <button
                   onClick={() => { setShowMenu(false); setShowSettings(true); }}
@@ -180,7 +181,7 @@ export default function DashboardPage({ onStartLearning }: DashboardPageProps) {
                     gap: 10
                   }}
                 >
-                  ⚙️ Paramètres
+                  <Emoji e="⚙" /> Paramètres
                 </button>
                 <button
                   onClick={() => { setShowMenu(false); signOut(); }}
@@ -199,7 +200,7 @@ export default function DashboardPage({ onStartLearning }: DashboardPageProps) {
                     gap: 10
                   }}
                 >
-                  🚪 Déconnexion
+                  <Emoji e="🚪" /> Déconnexion
                 </button>
               </div>
             )}
@@ -224,7 +225,7 @@ export default function DashboardPage({ onStartLearning }: DashboardPageProps) {
             WebkitTextFillColor: 'transparent',
             backgroundClip: 'text'
           }}>
-            {getGreeting()}, {userProfile.first_name} ! 👋
+            {getGreeting()}, {userProfile.first_name} ! <Emoji e="👋" />
           </h1>
           <p style={{color: '#9DB2D3', fontSize: 16}}>
             Prêt à apprendre quelque chose de nouveau aujourd'hui ?
@@ -244,7 +245,7 @@ export default function DashboardPage({ onStartLearning }: DashboardPageProps) {
             borderRadius: 16,
             padding: 20
           }}>
-            <div style={{fontSize: 32, marginBottom: 8}}>📄</div>
+            <div style={{fontSize: 32, marginBottom: 8}}><Emoji e="📄" /></div>
             <div style={{fontSize: 24, fontWeight: 800, color: '#34D399', marginBottom: 4}}>
               {stats?.summaries_count || 0}
             </div>
@@ -257,7 +258,7 @@ export default function DashboardPage({ onStartLearning }: DashboardPageProps) {
             borderRadius: 16,
             padding: 20
           }}>
-            <div style={{fontSize: 32, marginBottom: 8}}>🧩</div>
+            <div style={{fontSize: 32, marginBottom: 8}}><Emoji e="🧩" /></div>
             <div style={{fontSize: 24, fontWeight: 800, color: '#34D399', marginBottom: 4}}>
               {stats?.quizzes_completed || 0}
             </div>
@@ -270,7 +271,7 @@ export default function DashboardPage({ onStartLearning }: DashboardPageProps) {
             borderRadius: 16,
             padding: 20
           }}>
-            <div style={{fontSize: 32, marginBottom: 8}}>🔥</div>
+            <div style={{fontSize: 32, marginBottom: 8}}><Emoji e="🔥" /></div>
             <div style={{fontSize: 24, fontWeight: 800, color: '#14B8A6', marginBottom: 4}}>
               {stats?.streak_days || 0}j
             </div>
@@ -291,7 +292,7 @@ export default function DashboardPage({ onStartLearning }: DashboardPageProps) {
           boxShadow: '0 20px 60px rgba(52,211,153,0.3)'
         }}>
           <h2 style={{fontSize: 28, fontWeight: 800, marginBottom: 12}}>
-            🚀 Commence à apprendre
+            <Emoji e="🚀" /> Commence à apprendre
           </h2>
           <p style={{fontSize: 16, marginBottom: 24, opacity: 0.9}}>
             Résumés IA, Quiz personnalisés, Chat intelligent et plus encore !
@@ -313,14 +314,14 @@ export default function DashboardPage({ onStartLearning }: DashboardPageProps) {
             onMouseOver={e => e.currentTarget.style.transform = 'scale(1.05)'}
             onMouseOut={e => e.currentTarget.style.transform = 'scale(1)'}
           >
-            ✨ Commencer maintenant
+            <Emoji e="✨" /> Commencer maintenant
           </button>
         </div>
 
         {/* Subjects */}
         <div>
           <h3 style={{fontSize: 18, fontWeight: 800, marginBottom: 16, color: '#F2F7FF'}}>
-            📚 Tes matières
+            <Emoji e="📚" /> Tes matières
           </h3>
           <div style={{
             display: 'flex',
@@ -340,7 +341,7 @@ export default function DashboardPage({ onStartLearning }: DashboardPageProps) {
                   color: '#34D399'
                 }}
               >
-                {subject}
+                <Rich>{subject}</Rich>
               </div>
             ))}
           </div>
@@ -367,7 +368,7 @@ export default function DashboardPage({ onStartLearning }: DashboardPageProps) {
               alignItems: 'center',
               gap: 8
             }}>
-              📊 Vos statistiques complètes
+              <Emoji e="📊" /> Vos statistiques complètes
             </h3>
 
             <div style={{
@@ -402,7 +403,7 @@ export default function DashboardPage({ onStartLearning }: DashboardPageProps) {
                     e.currentTarget.style.borderColor = '#333';
                   }}
                 >
-                  <div style={{ fontSize: 28, marginBottom: 8 }}>{stat.icon}</div>
+                  <div style={{ fontSize: 28, marginBottom: 8 }}><Emoji e={stat.icon} /></div>
                   <div style={{
                     fontSize: 20,
                     fontWeight: 800,

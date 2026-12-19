@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useAuth } from './AuthContext';
 import { supabase } from './supabase';
 import { DIRECT_LINK } from './adConfig';
+import { Emoji } from './Emoji'
 
 const WAIT_SECONDS = 30;
 const MAX_BONUS_PER_DAY = 2; // par fonction (résumé, quiz, chat) et par jour
@@ -191,7 +192,7 @@ export default function RewardedUnlock({ label, onGrant }: Props) {
                 cursor: 'pointer'
               }}
             >
-              🎁 Gagner +1 {label}
+              <Emoji e="🎁" /> Gagner +1 {label}
             </button>
             <div style={{ fontSize: 11, color: '#8AA0C4', marginTop: 6 }}>
               {remaining} bonus restant{remaining > 1 ? 's' : ''} aujourd'hui
@@ -279,7 +280,7 @@ export default function RewardedUnlock({ label, onGrant }: Props) {
               </>
             ) : (
               <>
-                <div style={{ fontSize: 40, marginBottom: 8 }}>🎉</div>
+                <div style={{ fontSize: 40, marginBottom: 8 }}><Emoji e="🎉" /></div>
                 <div style={{ fontSize: 18, fontWeight: 800, color: '#fff', marginBottom: 6 }}>
                   Bonus gagné !
                 </div>

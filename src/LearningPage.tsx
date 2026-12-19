@@ -8,6 +8,7 @@ import { useStats } from './useStats';
 import ShareScore from './Sharescore';
 import RewardedUnlock from './RewardedUnlock';
 import { callAI } from './aiClient';
+import { Emoji, Rich } from './Emoji'
 
 interface LearningPageProps {
   onBack: () => void;
@@ -58,7 +59,7 @@ export default function LearningPage({ onBack }: LearningPageProps) {
           fontWeight: 700,
           color: '#F2F7FF'
         }}>
-          Bonjour {userProfile?.first_name || 'Étudiant'} 👋
+          Bonjour {userProfile?.first_name || 'Étudiant'} <Emoji e="👋" />
         </div>
       </div>
 
@@ -78,7 +79,7 @@ export default function LearningPage({ onBack }: LearningPageProps) {
             style={{
               padding: '14px 24px',
               background: activeTab === tab.id ? 'linear-gradient(135deg, #0B8F63, #0D9488)' : '#10264A',
-              border: activeTab === tab.id ? 'none' : '1px solid #333',
+              border: activeTab === tab.id ? 'none' : '1px solid #1D3560',
               borderRadius: 12,
               color: activeTab === tab.id ? '#fff' : '#9DB2D3',
               fontSize: 15,
@@ -88,7 +89,7 @@ export default function LearningPage({ onBack }: LearningPageProps) {
               transition: 'all 0.2s'
             }}
           >
-            {tab.name}
+            <Rich>{tab.name}</Rich>
           </button>
         ))}
       </div>
@@ -196,7 +197,7 @@ Règles impératives :
       padding: 32
     }}>
       <h2 style={{ fontSize: 28, fontWeight: 800, color: '#F2F7FF', marginBottom: 8 }}>
-        ✨ Générateur de Résumés
+        <Emoji e="✨" /> Générateur de Résumés
       </h2>
       <p style={{ color: '#9DB2D3', marginBottom: 24, fontSize: 15 }}>
         Collez votre cours ou importez un PDF, et obtenez un résumé clair en quelques secondes
@@ -216,7 +217,7 @@ Règles impératives :
         }}>
           <div>
             <div style={{ fontSize: 14, color: canUse ? '#10B981' : '#34D399', fontWeight: 700 }}>
-              {canUse ? `${usageCount}/${maxUsage} résumés utilisés aujourd'hui` : '⚠️ Limite gratuite atteinte'}
+              {canUse ? `${usageCount}/${maxUsage} résumés utilisés aujourd'hui` : <><Emoji e="⚠" />{' Limite gratuite atteinte'}</>}
             </div>
             {!canUse && (
               <div style={{ fontSize: 13, color: '#9DB2D3', marginTop: 4 }}>
@@ -237,7 +238,7 @@ Règles impératives :
               cursor: 'pointer'
             }}
           >
-            💎 Premium Illimité
+            <Emoji e="💎" /> Premium Illimité
           </button>
         </div>
       )}
@@ -252,7 +253,7 @@ Règles impératives :
           textAlign: 'center',
           marginBottom: 20
         }}>
-          <div style={{ fontSize: 40, marginBottom: 16 }}>🔒</div>
+          <div style={{ fontSize: 40, marginBottom: 16 }}><Emoji e="🔒" /></div>
           <div style={{ fontSize: 17, fontWeight: 700, color: '#34D399', marginBottom: 8 }}>
             Limite gratuite atteinte ({maxUsage}/{maxUsage} résumés aujourd'hui)
           </div>
@@ -273,7 +274,7 @@ Règles impératives :
               cursor: 'pointer'
             }}
           >
-            💎 Passer à Premium
+            <Emoji e="💎" /> Passer à Premium
           </button>
         </div>
       ) : (
@@ -319,7 +320,7 @@ Règles impératives :
               marginBottom: 20
             }}
           >
-            {loading ? '⏳ Génération en cours...' : '✨ Générer le résumé'}
+            {loading ? <><Emoji e="⏳" />{' Génération en cours...'}</> : <><Emoji e="✨" />{' Générer le résumé'}</>}
           </button>
         </>
       )}
@@ -334,7 +335,7 @@ Règles impératives :
           marginTop: 20
         }}>
           <h3 style={{ fontSize: 20, fontWeight: 700, color: '#34D399', marginBottom: 16 }}>
-            📄 Votre Résumé
+            <Emoji e="📄" /> Votre Résumé
           </h3>
           <div style={{
             color: '#F2F7FF',
@@ -457,7 +458,7 @@ function QuizScreen() {
       padding: 32
     }}>
       <h2 style={{ fontSize: 28, fontWeight: 800, color: '#F2F7FF', marginBottom: 8 }}>
-        🎯 Générateur de Quiz
+        <Emoji e="🎯" /> Générateur de Quiz
       </h2>
       <p style={{ color: '#9DB2D3', marginBottom: 24, fontSize: 15 }}>
         Créez un quiz personnalisé pour tester vos connaissances
@@ -477,7 +478,7 @@ function QuizScreen() {
         }}>
           <div>
             <div style={{ fontSize: 14, color: canUse ? '#10B981' : '#34D399', fontWeight: 700 }}>
-              {canUse ? `${usageCount}/${maxUsage} quiz utilisés aujourd'hui` : '⚠️ Limite gratuite atteinte'}
+              {canUse ? `${usageCount}/${maxUsage} quiz utilisés aujourd'hui` : <><Emoji e="⚠" />{' Limite gratuite atteinte'}</>}
             </div>
             {!canUse && (
               <div style={{ fontSize: 13, color: '#9DB2D3', marginTop: 4 }}>
@@ -498,7 +499,7 @@ function QuizScreen() {
               cursor: 'pointer'
             }}
           >
-            💎 Premium Illimité
+            <Emoji e="💎" /> Premium Illimité
           </button>
         </div>
       )}
@@ -513,7 +514,7 @@ function QuizScreen() {
             borderRadius: 12,
             textAlign: 'center'
           }}>
-            <div style={{ fontSize: 40, marginBottom: 16 }}>🔒</div>
+            <div style={{ fontSize: 40, marginBottom: 16 }}><Emoji e="🔒" /></div>
             <div style={{ fontSize: 17, fontWeight: 700, color: '#34D399', marginBottom: 8 }}>
               Limite gratuite atteinte ({maxUsage}/{maxUsage} quiz aujourd'hui)
             </div>
@@ -534,7 +535,7 @@ function QuizScreen() {
                 cursor: 'pointer'
               }}
             >
-              💎 Passer à Premium
+              <Emoji e="💎" /> Passer à Premium
             </button>
           </div>
         ) : (
@@ -579,7 +580,7 @@ function QuizScreen() {
               cursor: (loading || !courseContent.trim()) ? 'not-allowed' : 'pointer'
             }}
           >
-            {loading ? '⏳ Génération en cours...' : '🎯 Générer le quiz'}
+            {loading ? <><Emoji e="⏳" />{' Génération en cours...'}</> : <><Emoji e="🎯" />{' Générer le quiz'}</>}
           </button>
         </>
         )
@@ -614,7 +615,7 @@ function QuizScreen() {
                         gap: 12,
                         padding: 14,
                         background: userAnswers[i] === key ? 'rgba(16,185,129,0.18)' : '#0F2444',
-                        border: userAnswers[i] === key ? '2px solid #34D399' : '1px solid #333',
+                        border: userAnswers[i] === key ? '2px solid #34D399' : '1px solid #1D3560',
                         borderRadius: 8,
                         cursor: 'pointer',
                         transition: 'all 0.2s'
@@ -635,8 +636,8 @@ function QuizScreen() {
                         fontSize: 15
                       }}>
                         {key}. {value}
-                        {showResults && key === q.correct && ' ✅'}
-                        {showResults && userAnswers[i] === key && key !== q.correct && ' ❌'}
+                        {showResults && key === q.correct && <>{' '}<Emoji e="✅" /></>}
+                        {showResults && userAnswers[i] === key && key !== q.correct && <>{' '}<Emoji e="❌" /></>}
                       </span>
                     </label>
                   ))}
@@ -662,7 +663,7 @@ function QuizScreen() {
                 cursor: Object.keys(userAnswers).length !== quiz.questions.length ? 'not-allowed' : 'pointer'
               }}
             >
-              ✅ Soumettre mes réponses
+              <Emoji e="✅" /> Soumettre mes réponses
             </button>
           ) : (
             <div style={{
@@ -673,7 +674,7 @@ function QuizScreen() {
               textAlign: 'center'
             }}>
               <div style={{ fontSize: 48, marginBottom: 16 }}>
-                {calculateScore() >= 7 ? '🎉' : calculateScore() >= 5 ? '👍' : '📚'}
+                {calculateScore() >= 7 ? <Emoji e="🎉" /> : calculateScore() >= 5 ? <Emoji e="👍" /> : <Emoji e="📚" />}
               </div>
               <div style={{ fontSize: 32, fontWeight: 900, color: '#34D399', marginBottom: 8 }}>
                 {calculateScore()}/{quiz.questions.length}
@@ -698,7 +699,7 @@ function QuizScreen() {
                   cursor: 'pointer'
                 }}
               >
-                🔄 Nouveau quiz
+                <Emoji e="🔄" /> Nouveau quiz
               </button>
             </div>
           )}
@@ -738,7 +739,7 @@ function ExamScreen() {
         padding: 48,
         textAlign: 'center'
       }}>
-        <div style={{ fontSize: 56, marginBottom: 20 }}>🔒</div>
+        <div style={{ fontSize: 56, marginBottom: 20 }}><Emoji e="🔒" /></div>
         <h2 style={{ fontSize: 28, fontWeight: 800, color: '#F2F7FF', marginBottom: 12 }}>
           Examens type BAC/BEPC
         </h2>
@@ -759,7 +760,7 @@ function ExamScreen() {
             cursor: 'pointer'
           }}
         >
-          💎 Passer à Premium
+          <Emoji e="💎" /> Passer à Premium
         </button>
       </div>
     );
@@ -857,7 +858,7 @@ function ExamScreen() {
       padding: 32
     }}>
       <h2 style={{ fontSize: 28, fontWeight: 800, color: '#F2F7FF', marginBottom: 8 }}>
-        📝 Examens Type BAC/BEPC
+        <Emoji e="📝" /> Examens Type BAC/BEPC
       </h2>
       <p style={{ color: '#9DB2D3', marginBottom: 24, fontSize: 15 }}>
         Entraînez-vous avec des épreuves réalistes
@@ -878,7 +879,7 @@ function ExamScreen() {
                 style={{
                   padding: 20,
                   background: selectedSubject === subject.id ? 'rgba(16,185,129,0.18)' : '#10264A',
-                  border: selectedSubject === subject.id ? '2px solid #34D399' : '1px solid #333',
+                  border: selectedSubject === subject.id ? '2px solid #34D399' : '1px solid #1D3560',
                   borderRadius: 12,
                   color: selectedSubject === subject.id ? '#34D399' : '#F2F7FF',
                   fontSize: 16,
@@ -887,7 +888,7 @@ function ExamScreen() {
                   transition: 'all 0.2s'
                 }}
               >
-                {subject.name}
+                <Rich>{subject.name}</Rich>
               </button>
             ))}
           </div>
@@ -907,7 +908,7 @@ function ExamScreen() {
               cursor: (loading || !selectedSubject) ? 'not-allowed' : 'pointer'
             }}
           >
-            {loading ? '⏳ Génération en cours...' : '📝 Générer l\'examen'}
+            {loading ? <><Emoji e="⏳" />{' Génération en cours...'}</> : <><Emoji e="📝" />{' Générer l\'examen'}</>}
           </button>
         </>
       ) : (
@@ -957,7 +958,7 @@ function ExamScreen() {
                       gap: 12,
                       padding: 14,
                       background: userAnswers[i] === key ? 'rgba(16,185,129,0.18)' : '#0F2444',
-                      border: userAnswers[i] === key ? '2px solid #34D399' : '1px solid #333',
+                      border: userAnswers[i] === key ? '2px solid #34D399' : '1px solid #1D3560',
                       borderRadius: 8,
                       cursor: 'pointer'
                     }}
@@ -977,8 +978,8 @@ function ExamScreen() {
                       fontSize: 15
                     }}>
                       {key}. {value}
-                      {showResults && key === q.correct && ' ✅'}
-                      {showResults && userAnswers[i] === key && key !== q.correct && ' ❌'}
+                      {showResults && key === q.correct && <>{' '}<Emoji e="✅" /></>}
+                      {showResults && userAnswers[i] === key && key !== q.correct && <>{' '}<Emoji e="❌" /></>}
                     </span>
                   </label>
                 ))}
@@ -1002,7 +1003,7 @@ function ExamScreen() {
                 cursor: Object.keys(userAnswers).length !== exam.questions.length ? 'not-allowed' : 'pointer'
               }}
             >
-              ✅ Soumettre mon examen
+              <Emoji e="✅" /> Soumettre mon examen
             </button>
           ) : (
             <div style={{
@@ -1013,8 +1014,8 @@ function ExamScreen() {
               textAlign: 'center'
             }}>
               <div style={{ fontSize: 56, marginBottom: 16 }}>
-                {(calculateScore().earnedPoints / calculateScore().totalPoints) * 20 >= 14 ? '🎉' : 
-                 (calculateScore().earnedPoints / calculateScore().totalPoints) * 20 >= 10 ? '👍' : '📚'}
+                {(calculateScore().earnedPoints / calculateScore().totalPoints) * 20 >= 14 ? <Emoji e="🎉" /> : 
+                 (calculateScore().earnedPoints / calculateScore().totalPoints) * 20 >= 10 ? <Emoji e="👍" /> : <Emoji e="📚" />}
               </div>
               <div style={{ fontSize: 42, fontWeight: 900, color: '#34D399', marginBottom: 8 }}>
                 {((calculateScore().earnedPoints / calculateScore().totalPoints) * 20).toFixed(1)}/20
@@ -1039,7 +1040,7 @@ function ExamScreen() {
                   cursor: 'pointer'
                 }}
               >
-                🔄 Nouvel examen
+                <Emoji e="🔄" /> Nouvel examen
               </button>
             </div>
           )}
@@ -1136,7 +1137,7 @@ Sois clair et concis, va droit au but sans te répéter. ${courseContent ? `Voic
       padding: 32
     }}>
       <h2 style={{ fontSize: 28, fontWeight: 800, color: '#F2F7FF', marginBottom: 8 }}>
-        💬 Chat avec l'IA
+        <Emoji e="💬" /> Chat avec l'IA
       </h2>
       <p style={{ color: '#9DB2D3', marginBottom: 24, fontSize: 15 }}>
         Posez vos questions, l'IA vous aide à comprendre
@@ -1156,7 +1157,7 @@ Sois clair et concis, va droit au but sans te répéter. ${courseContent ? `Voic
         }}>
           <div>
             <div style={{ fontSize: 14, color: canUse ? '#10B981' : '#34D399', fontWeight: 700 }}>
-              {canUse ? `${usageCount}/${maxUsage} messages envoyés aujourd'hui` : '⚠️ Limite gratuite atteinte'}
+              {canUse ? `${usageCount}/${maxUsage} messages envoyés aujourd'hui` : <><Emoji e="⚠" />{' Limite gratuite atteinte'}</>}
             </div>
             {!canUse && (
               <div style={{ fontSize: 13, color: '#9DB2D3', marginTop: 4 }}>
@@ -1177,7 +1178,7 @@ Sois clair et concis, va droit au but sans te répéter. ${courseContent ? `Voic
               cursor: 'pointer'
             }}
           >
-            💎 Premium Illimité
+            <Emoji e="💎" /> Premium Illimité
           </button>
         </div>
       )}
@@ -1195,7 +1196,7 @@ Sois clair et concis, va droit au but sans te répéter. ${courseContent ? `Voic
       }}>
         {messages.length === 0 ? (
           <div style={{ textAlign: 'center', color: '#9DB2D3', padding: 40 }}>
-            💬 Posez votre première question...
+            <Emoji e="💬" /> Posez votre première question...
           </div>
         ) : (
           messages.map((msg, i) => (
@@ -1203,14 +1204,14 @@ Sois clair et concis, va droit au but sans te répéter. ${courseContent ? `Voic
               marginBottom: 16,
               padding: 16,
               background: msg.role === 'user' ? 'rgba(16,185,129,0.18)' : '#0F2444',
-              border: msg.role === 'user' ? '1px solid #34D399' : '1px solid #333',
+              border: msg.role === 'user' ? '1px solid #34D399' : '1px solid #1D3560',
               borderRadius: 12,
               color: '#F2F7FF',
               fontSize: 15,
               whiteSpace: msg.role === 'user' ? 'pre-wrap' : 'normal'
             }}>
               <strong style={{ color: msg.role === 'user' ? '#34D399' : '#10B981', marginBottom: 8, display: 'block' }}>
-                {msg.role === 'user' ? '👤 Vous' : '🤖 IA'}
+                {msg.role === 'user' ? <><Emoji e="👤" />{' Vous'}</> : <><Emoji e="🤖" />{' IA'}</>}
               </strong>
               {msg.role === 'assistant' ? renderMarkdown(msg.content) : msg.content}
             </div>
@@ -1218,7 +1219,7 @@ Sois clair et concis, va droit au but sans te répéter. ${courseContent ? `Voic
         )}
         {loading && (
           <div style={{ textAlign: 'center', color: '#9DB2D3' }}>
-            ⏳ L'IA réfléchit...
+            <Emoji e="⏳" /> L'IA réfléchit...
           </div>
         )}
       </div>
@@ -1232,7 +1233,7 @@ Sois clair et concis, va droit au but sans te répéter. ${courseContent ? `Voic
           borderRadius: 12,
           textAlign: 'center'
         }}>
-          <div style={{ fontSize: 36, marginBottom: 12 }}>🔒</div>
+          <div style={{ fontSize: 36, marginBottom: 12 }}><Emoji e="🔒" /></div>
           <div style={{ fontSize: 16, fontWeight: 700, color: '#34D399', marginBottom: 6 }}>
             Limite gratuite atteinte ({maxUsage}/{maxUsage} messages aujourd'hui)
           </div>
@@ -1253,7 +1254,7 @@ Sois clair et concis, va droit au but sans te répéter. ${courseContent ? `Voic
               cursor: 'pointer'
             }}
           >
-            💎 Passer à Premium
+            <Emoji e="💎" /> Passer à Premium
           </button>
         </div>
       ) : (
@@ -1289,7 +1290,7 @@ Sois clair et concis, va droit au but sans te répéter. ${courseContent ? `Voic
             cursor: (loading || !input.trim()) ? 'not-allowed' : 'pointer'
           }}
         >
-          ➤
+          <Emoji e="➤" />
         </button>
       </div>
       )}
@@ -1304,7 +1305,7 @@ Sois clair et concis, va droit au but sans te répéter. ${courseContent ? `Voic
 function FichesScreen() {
   return (
     <div style={{ background: '#0F2444', border: '1px solid #1D3560', borderRadius: 16, padding: 32, textAlign: 'center' }}>
-      <div style={{ fontSize: 64, marginBottom: 16 }}>📋</div>
+      <div style={{ fontSize: 64, marginBottom: 16 }}><Emoji e="📋" /></div>
       <h2 style={{ fontSize: 28, fontWeight: 800, color: '#F2F7FF', marginBottom: 8 }}>
         Fiches de Révision
       </h2>
@@ -1318,7 +1319,7 @@ function FichesScreen() {
 function PlanningScreen() {
   return (
     <div style={{ background: '#0F2444', border: '1px solid #1D3560', borderRadius: 16, padding: 32, textAlign: 'center' }}>
-      <div style={{ fontSize: 64, marginBottom: 16 }}>📅</div>
+      <div style={{ fontSize: 64, marginBottom: 16 }}><Emoji e="📅" /></div>
       <h2 style={{ fontSize: 28, fontWeight: 800, color: '#F2F7FF', marginBottom: 8 }}>
         Planning de Révision
       </h2>

@@ -6,6 +6,7 @@ import DashboardPage from './DashboardPage';
 import LearningPage from './LearningPage';
 import PremiumPage from './PremiumPage';
 import { useDailyActivity } from './useDailyActivity';
+import { Emoji } from './Emoji'
 
 function AppContent() {
   const { user, userProfile, loading } = useAuth();
@@ -47,7 +48,7 @@ function AppContent() {
             margin: '0 auto 20px',
             animation: 'pulse 1.5s infinite'
           }}>
-            🧠
+            <Emoji e="🧠" />
           </div>
           <p style={{ color: '#34D399', fontSize: 16, fontWeight: 600 }}>
             Chargement de StudyMind AI...

@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { useNotifications, notificationIcon, AppNotification } from './useNotifications';
+import { Emoji, Rich } from './Emoji'
 
 function timeAgo(dateStr: string): string {
   const diffMs = Date.now() - new Date(dateStr).getTime();
@@ -55,7 +56,7 @@ export default function NotificationBell() {
           position: 'relative'
         }}
       >
-        🔔
+        <Emoji e="🔔" />
         {unreadCount > 0 && (
           <span style={{
             position: 'absolute',
@@ -128,7 +129,7 @@ export default function NotificationBell() {
             </div>
           ) : notifications.length === 0 ? (
             <div style={{ padding: 28, textAlign: 'center', color: '#8AA0C4', fontSize: 14 }}>
-              🔕 Aucune notification pour l'instant
+              <Emoji e="🔕" /> Aucune notification pour l'instant
             </div>
           ) : (
             notifications.map(n => (
@@ -137,14 +138,14 @@ export default function NotificationBell() {
                 onClick={() => handleNotifClick(n)}
                 style={{
                   padding: '14px 16px',
-                  borderBottom: '1px solid #1f1f33',
+                  borderBottom: '1px solid #1D3560',
                   cursor: 'pointer',
                   background: n.read ? 'transparent' : 'rgba(16,185,129,0.1)',
                   display: 'flex',
                   gap: 10
                 }}
               >
-                <div style={{ fontSize: 20, flexShrink: 0 }}>{notificationIcon(n.type)}</div>
+                <div style={{ fontSize: 20, flexShrink: 0 }}><Emoji e={notificationIcon(n.type)} /></div>
                 <div style={{ minWidth: 0 }}>
                   <div style={{
                     fontWeight: n.read ? 600 : 800,
@@ -152,12 +153,12 @@ export default function NotificationBell() {
                     fontSize: 14,
                     marginBottom: 2
                   }}>
-                    {n.title}
+                    <Rich>{n.title}</Rich>
                   </div>
                   <div style={{ color: '#9DB2D3', fontSize: 13, marginBottom: 4, lineHeight: 1.4 }}>
-                    {n.message}
+                    <Rich>{n.message}</Rich>
                   </div>
-                  <div style={{ color: '#5a5a75', fontSize: 11 }}>
+                  <div style={{ color: '#7F95B8', fontSize: 11 }}>
                     {timeAgo(n.created_at)}
                   </div>
                 </div>

@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useAuth } from './AuthContext';
 import { supabase } from './AuthContext';
+import { Emoji, Rich } from './Emoji'
 
 const grades = [
   { id: '6eme', name: '6ème' },
@@ -138,7 +139,7 @@ export default function SettingsPage() {
             fontSize: 34,
             margin: '0 auto 14px'
           }}>
-            ⚙️
+            <Emoji e="⚙" />
           </div>
           <h1 style={{ fontSize: 26, fontWeight: 800, color: '#F2F7FF', marginBottom: 6 }}>
             Paramètres du compte
@@ -158,7 +159,7 @@ export default function SettingsPage() {
             marginBottom: 24
           }}>
             <div style={{ fontSize: 16, fontWeight: 800, color: '#fff', marginBottom: 4 }}>
-              🎁 Invite tes amis
+              <Emoji e="🎁" /> Invite tes amis
             </div>
             <div style={{ fontSize: 13, color: '#9DB2D3', marginBottom: 14 }}>
               7 jours de Premium offerts pour toi et ton ami dès qu'il termine son inscription.
@@ -195,7 +196,7 @@ export default function SettingsPage() {
                   whiteSpace: 'nowrap'
                 }}
               >
-                {linkCopied ? '✅ Copié' : '📋 Copier'}
+                {linkCopied ? <><Emoji e="✅" />{' Copié'}</> : <><Emoji e="📋" />{' Copier'}</>}
               </button>
             </div>
           </div>
@@ -275,7 +276,7 @@ export default function SettingsPage() {
               style={{
                 padding: 14,
                 borderRadius: 12,
-                border: grade === g.id ? '2px solid #34D399' : '1px solid #333',
+                border: grade === g.id ? '2px solid #34D399' : '1px solid #1D3560',
                 background: grade === g.id ? 'rgba(16,185,129,0.18)' : '#10264A',
                 color: grade === g.id ? '#34D399' : '#9DB2D3',
                 fontSize: 14,
@@ -301,7 +302,7 @@ export default function SettingsPage() {
               style={{
                 padding: 14,
                 borderRadius: 12,
-                border: subjects.includes(subject) ? '2px solid #34D399' : '1px solid #333',
+                border: subjects.includes(subject) ? '2px solid #34D399' : '1px solid #1D3560',
                 background: subjects.includes(subject) ? 'rgba(16,185,129,0.18)' : '#10264A',
                 color: subjects.includes(subject) ? '#34D399' : '#9DB2D3',
                 fontSize: 14,
@@ -311,7 +312,7 @@ export default function SettingsPage() {
                 textAlign: 'left'
               }}
             >
-              {subject}
+              <Rich>{subject}</Rich>
             </button>
           ))}
         </div>
@@ -348,7 +349,7 @@ export default function SettingsPage() {
             marginBottom: 20,
             textAlign: 'center'
           }}>
-            ✅ Modifications enregistrées !
+            <Emoji e="✅" /> Modifications enregistrées !
           </div>
         )}
 
@@ -367,7 +368,7 @@ export default function SettingsPage() {
             cursor: saving ? 'not-allowed' : 'pointer'
           }}
         >
-          {saving ? '⏳ Enregistrement...' : '💾 Enregistrer les modifications'}
+          {saving ? <><Emoji e="⏳" />{' Enregistrement...'}</> : <><Emoji e="💾" />{' Enregistrer les modifications'}</>}
         </button>
       </div>
     </div>
