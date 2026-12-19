@@ -113,10 +113,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     // Déconnexion Supabase
     await supabase.auth.signOut();
     
-    // IMPORTANT: Effacer le localStorage pour montrer la landing page
-    localStorage.removeItem('hasSeenLanding');
-    
-    // Rediriger vers la page d'accueil (landing)
+    // Rediriger vers la page d'accueil : la landing s'affiche car il n'y a plus de session
     window.location.href = '/';
   };
 

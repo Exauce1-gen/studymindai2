@@ -377,14 +377,43 @@
 
   <!-- Scripts -->
   <script>
-    function hideLanding() {
-      document.body.classList.remove('show-landing');
-      localStorage.setItem('hasSeenLanding', 'true');
+    // Session Supabase présente ? (clé sb-xxxx-auth-token dans le localStorage)
+    function hasSession() {
+      try {
+        for (var i = 0; i < localStorage.length; i++) {
+          var k = localStorage.key(i);
+          if (/^sb-.+-auth-token$/.test(k) && localStorage.getItem(k)) return true;
+        }
+      } catch (e) {}
+      return false;
     }
 
-    window.addEventListener('DOMContentLoaded', function() {
-      if (!localStorage.getItem('hasSeenLanding')) {
+    function landingAllowed() {
+      var p = location.pathname, h = location.hash, q = location.search;
+      var onHome = (p === '/' || p === '/index.html');
+      var installed = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone;
+      // retour d'un lien de confirmation e-mail / de connexion : on va directement dans l'app
+      var authReturn = /access_token|refresh_token|error_description|type=(signup|recovery|magiclink|invite|email_change)/.test(h)
+                    || /[?&](code|token_hash)=/.test(q);
+      return onHome && !installed && !authReturn && !hasSession();
+    }
+
+    function hideLanding() {
+      document.body.classList.remove('show-landing');
+      window.scrollTo(0, 0);
+      // permet au bouton « retour » du navigateur de revenir sur la landing
+      try { history.pushState({ app: true }, '', location.href); } catch (e) {}
+    }
+
+    // La landing s'affiche à chaque visite tant que la personne n'est pas connectée
+    window.addEventListener('DOMContentLoaded', function () {
+      if (landingAllowed()) document.body.classList.add('show-landing');
+    });
+
+    window.addEventListener('popstate', function (e) {
+      if (!(e.state && e.state.app) && landingAllowed()) {
         document.body.classList.add('show-landing');
+        window.scrollTo(0, 0);
       }
     });
   </script>

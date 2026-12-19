@@ -22,6 +22,11 @@ function AppContent() {
     }
   }, []);
 
+  // Dès qu'une session existe, on masque la landing (ex : retour d'un lien de confirmation)
+  useEffect(() => {
+    if (user) document.body.classList.remove('show-landing');
+  }, [user]);
+
   // Suivi des utilisateurs actifs par jour (une ligne par utilisateur et par jour)
   useDailyActivity(user?.id, userProfile?.onboarding_completed, userProfile?.is_premium);
 
