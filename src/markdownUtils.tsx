@@ -117,7 +117,7 @@ export function renderMarkdown(text: string): React.ReactNode {
           style={{
             fontSize: headingSizes[level] || 16,
             fontWeight: 800,
-            color: '#e8e8f8',
+            color: '#F2F7FF',
             marginTop: elements.length === 0 ? 0 : 18,
             marginBottom: 8
           }}

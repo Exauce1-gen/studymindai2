@@ -42,14 +42,14 @@ export default function ShareScore({ score, total, subject, type }: ShareScorePr
     <div style={{
       marginTop: 24,
       padding: 24,
-      background: '#120a1f',
-      border: '1px solid #333',
+      background: '#0F2444',
+      border: '1px solid #1D3560',
       borderRadius: 12
     }}>
       <h3 style={{
         fontSize: 18,
         fontWeight: 700,
-        color: '#e8e8f8',
+        color: '#F2F7FF',
         marginBottom: 16,
         textAlign: 'center'
       }}>

@@ -121,8 +121,8 @@ export default function FileUpload({
     <div style={{
       marginBottom: 20,
       padding: 20,
-      background: '#1b0f2e',
-      border: '2px dashed #333',
+      background: '#10264A',
+      border: '2px dashed #1D3560',
       borderRadius: 12,
       textAlign: 'center'
     }}>
@@ -142,7 +142,7 @@ export default function FileUpload({
           alignItems: 'center',
           gap: 12,
           padding: '14px 28px',
-          background: uploading ? '#444' : 'linear-gradient(135deg, #4B0082, #6B21A8)',
+          background: uploading ? '#444' : 'linear-gradient(135deg, #0B8F63, #0D9488)',
           border: 'none',
           borderRadius: 12,
           color: '#fff',
@@ -168,7 +168,7 @@ export default function FileUpload({
         <div style={{
           marginTop: 12,
           fontSize: 13,
-          color: '#D4AF37',
+          color: '#34D399',
           fontWeight: 600
         }}>
           ✅ {fileName}
@@ -179,16 +179,16 @@ export default function FileUpload({
         <div style={{
           marginTop: 10,
           padding: 12,
-          background: '#120a1f',
-          border: '1px solid #333',
+          background: '#0F2444',
+          border: '1px solid #1D3560',
           borderRadius: 8,
           textAlign: 'left',
           fontSize: 12,
-          color: '#c0c0c0',
+          color: '#9DB2D3',
           maxHeight: 100,
           overflow: 'auto'
         }}>
-          <strong style={{ color: '#00b894' }}>Aperçu du texte capturé :</strong>
+          <strong style={{ color: '#10B981' }}>Aperçu du texte capturé :</strong>
           <br />
           {extractedPreview}...
         </div>

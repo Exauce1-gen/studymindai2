@@ -19,8 +19,8 @@ export default defineConfig({
         name: 'StudyMind AI',
         short_name: 'StudyMind',
         description: "Révise 2x plus vite avec l'IA : résumés, quiz, chat et examens type BAC/BEPC.",
-        theme_color: '#4B0082',
-        background_color: '#0b0614',
+        theme_color: '#0A1A33',
+        background_color: '#0A1A33',
         display: 'standalone',
         start_url: '/',
         icons: [

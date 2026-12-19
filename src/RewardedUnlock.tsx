@@ -175,17 +175,17 @@ export default function RewardedUnlock({ label, onGrant }: Props) {
       <div style={{ marginBottom: 14 }}>
         {remaining > 0 ? (
           <>
-            <div style={{ fontSize: 13, color: '#c0c0c0', marginBottom: 10, lineHeight: 1.5 }}>
+            <div style={{ fontSize: 13, color: '#9DB2D3', marginBottom: 10, lineHeight: 1.5 }}>
               Clique sur le bouton, regarde la pub et reviens 30s après pour gagner ton bonus.
             </div>
             <button
               onClick={start}
               style={{
                 padding: '12px 24px',
-                background: 'rgba(0,184,148,0.15)',
-                border: '1px solid #00b894',
+                background: 'rgba(16,185,129,0.15)',
+                border: '1px solid #10B981',
                 borderRadius: 10,
-                color: '#00b894',
+                color: '#10B981',
                 fontSize: 14,
                 fontWeight: 700,
                 cursor: 'pointer'
@@ -221,8 +221,8 @@ export default function RewardedUnlock({ label, onGrant }: Props) {
             maxWidth: 380,
             maxHeight: '92vh',
             overflowY: 'auto',
-            background: '#170d27',
-            border: '1px solid #333',
+            background: '#0E2142',
+            border: '1px solid #1D3560',
             borderRadius: 18,
             padding: '28px 20px 22px',
             textAlign: 'center'
@@ -252,7 +252,7 @@ export default function RewardedUnlock({ label, onGrant }: Props) {
                 </div>
                 <div style={{
                   height: 6,
-                  background: '#2a1a40',
+                  background: '#1D3560',
                   borderRadius: 3,
                   overflow: 'hidden',
                   marginBottom: 14
@@ -260,11 +260,11 @@ export default function RewardedUnlock({ label, onGrant }: Props) {
                   <div style={{
                     width: `${((WAIT_SECONDS - secondsLeft) / WAIT_SECONDS) * 100}%`,
                     height: '100%',
-                    background: 'linear-gradient(90deg, #4B0082, #D4AF37)',
+                    background: 'linear-gradient(90deg, #10B981, #3B82F6)',
                     transition: 'width 0.5s linear'
                   }} />
                 </div>
-                <div style={{ fontSize: 14, color: '#c0c0c0', lineHeight: 1.5 }}>
+                <div style={{ fontSize: 14, color: '#9DB2D3', lineHeight: 1.5 }}>
                   Une page de pub s'est ouverte dans un nouvel onglet. Regarde-la, puis reviens ici :
                   ton bonus s'active automatiquement.
                 </div>
@@ -272,7 +272,7 @@ export default function RewardedUnlock({ label, onGrant }: Props) {
                   href={DIRECT_LINK}
                   target="_blank"
                   rel="noopener noreferrer sponsored nofollow"
-                  style={{ display: 'inline-block', marginTop: 12, fontSize: 12, color: '#D4AF37' }}
+                  style={{ display: 'inline-block', marginTop: 12, fontSize: 12, color: '#34D399' }}
                 >
                   La pub ne s'est pas ouverte ? Touche ici
                 </a>
@@ -283,14 +283,14 @@ export default function RewardedUnlock({ label, onGrant }: Props) {
                 <div style={{ fontSize: 18, fontWeight: 800, color: '#fff', marginBottom: 6 }}>
                   Bonus gagné !
                 </div>
-                <div style={{ fontSize: 14, color: '#c0c0c0', marginBottom: 18 }}>
+                <div style={{ fontSize: 14, color: '#9DB2D3', marginBottom: 18 }}>
                   +1 {label} offert. Touche la croix ou le bouton pour l'activer.
                 </div>
                 <button
                   onClick={() => grant(false)}
                   style={{
                     padding: '12px 28px',
-                    background: 'linear-gradient(135deg, #4B0082, #6B21A8)',
+                    background: 'linear-gradient(135deg, #0B8F63, #0D9488)',
                     border: 'none',
                     borderRadius: 10,
                     color: '#fff',

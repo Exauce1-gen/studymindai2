@@ -24,8 +24,8 @@ export default function SponsoredLink() {
         margin: '32px auto 0',
         maxWidth: 480,
         padding: '14px 16px',
-        background: '#120a1f',
-        border: '1px solid #333',
+        background: '#0F2444',
+        border: '1px solid #1D3560',
         borderRadius: 14,
         textDecoration: 'none'
       }}
@@ -33,7 +33,7 @@ export default function SponsoredLink() {
       <div style={{ fontSize: 11, color: '#666', letterSpacing: 1, marginBottom: 4 }}>
         SPONSORISÉ
       </div>
-      <div style={{ fontSize: 14, color: '#e8e8f8', fontWeight: 600 }}>
+      <div style={{ fontSize: 14, color: '#F2F7FF', fontWeight: 600 }}>
         Découvrir un contenu sponsorisé
       </div>
       <div style={{ fontSize: 12, color: '#888', marginTop: 2 }}>

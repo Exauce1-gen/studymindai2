@@ -41,13 +41,13 @@ export default function NotificationBell() {
         onClick={() => setOpen(!open)}
         title="Notifications"
         style={{
-          background: 'rgba(75,0,130,0.26)',
-          border: '1px solid rgba(212,175,55,0.3)',
+          background: 'rgba(16,185,129,0.14)',
+          border: '1px solid rgba(52,211,153,0.3)',
           width: 36,
           height: 36,
           borderRadius: '50%',
           fontSize: 16,
-          color: '#e8e8f8',
+          color: '#F2F7FF',
           cursor: 'pointer',
           display: 'flex',
           alignItems: 'center',
@@ -61,7 +61,7 @@ export default function NotificationBell() {
             position: 'absolute',
             top: -4,
             right: -4,
-            background: '#D4AF37',
+            background: '#F6C945',
             color: '#fff',
             borderRadius: '50%',
             minWidth: 18,
@@ -72,7 +72,7 @@ export default function NotificationBell() {
             alignItems: 'center',
             justifyContent: 'center',
             padding: '0 4px',
-            border: '2px solid #0b0614'
+            border: '2px solid #0A1A33'
           }}>
             {unreadCount > 9 ? '9+' : unreadCount}
           </span>
@@ -88,30 +88,30 @@ export default function NotificationBell() {
           maxWidth: '85vw',
           maxHeight: 420,
           overflowY: 'auto',
-          background: '#170d27',
-          border: '1px solid #333',
+          background: '#0E2142',
+          border: '1px solid #1D3560',
           borderRadius: 14,
           boxShadow: '0 8px 24px rgba(0,0,0,0.4)',
           zIndex: 999
         }}>
           <div style={{
             padding: '14px 16px',
-            borderBottom: '1px solid #2a1a40',
+            borderBottom: '1px solid #1D3560',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
             position: 'sticky',
             top: 0,
-            background: '#170d27'
+            background: '#0E2142'
           }}>
-            <span style={{ fontWeight: 800, color: '#e8e8f8', fontSize: 15 }}>Notifications</span>
+            <span style={{ fontWeight: 800, color: '#F2F7FF', fontSize: 15 }}>Notifications</span>
             {unreadCount > 0 && (
               <button
                 onClick={markAllAsRead}
                 style={{
                   background: 'none',
                   border: 'none',
-                  color: '#D4AF37',
+                  color: '#34D399',
                   fontSize: 12,
                   fontWeight: 700,
                   cursor: 'pointer'
@@ -139,7 +139,7 @@ export default function NotificationBell() {
                   padding: '14px 16px',
                   borderBottom: '1px solid #1f1f33',
                   cursor: 'pointer',
-                  background: n.read ? 'transparent' : 'rgba(75,0,130,0.18)',
+                  background: n.read ? 'transparent' : 'rgba(16,185,129,0.1)',
                   display: 'flex',
                   gap: 10
                 }}
@@ -148,13 +148,13 @@ export default function NotificationBell() {
                 <div style={{ minWidth: 0 }}>
                   <div style={{
                     fontWeight: n.read ? 600 : 800,
-                    color: '#e8e8f8',
+                    color: '#F2F7FF',
                     fontSize: 14,
                     marginBottom: 2
                   }}>
                     {n.title}
                   </div>
-                  <div style={{ color: '#c0c0c0', fontSize: 13, marginBottom: 4, lineHeight: 1.4 }}>
+                  <div style={{ color: '#9DB2D3', fontSize: 13, marginBottom: 4, lineHeight: 1.4 }}>
                     {n.message}
                   </div>
                   <div style={{ color: '#5a5a75', fontSize: 11 }}>
@@ -166,7 +166,7 @@ export default function NotificationBell() {
                     width: 8,
                     height: 8,
                     borderRadius: '50%',
-                    background: '#4B0082',
+                    background: '#0B8F63',
                     flexShrink: 0,
                     marginTop: 6
                   }} />

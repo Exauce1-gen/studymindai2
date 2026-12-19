@@ -39,7 +39,7 @@ export default function LoginPage() {
   return (
     <div style={{
       minHeight: '100vh',
-      background: '#0b0614',
+      background: '#0A1A33',
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
@@ -48,8 +48,8 @@ export default function LoginPage() {
       <div style={{
         width: '100%',
         maxWidth: 450,
-        background: '#120a1f',
-        border: '1px solid #333',
+        background: '#0F2444',
+        border: '1px solid #1D3560',
         borderRadius: 20,
         padding: 40
       }}>
@@ -58,7 +58,7 @@ export default function LoginPage() {
           <div style={{
             width: 80,
             height: 80,
-            background: 'linear-gradient(135deg, #4B0082, #D4AF37)',
+            background: 'linear-gradient(135deg, #10B981, #3B82F6)',
             borderRadius: 20,
             display: 'flex',
             alignItems: 'center',
@@ -68,8 +68,8 @@ export default function LoginPage() {
           }}>
             🧠
           </div>
-          <h1 style={{fontSize: 28, fontWeight: 800, color: '#e8e8f8', marginBottom: 8}}>
-            Study<span style={{color: '#D4AF37'}}>Mind</span> AI
+          <h1 style={{fontSize: 28, fontWeight: 800, color: '#F2F7FF', marginBottom: 8}}>
+            Study<span style={{color: '#34D399'}}>Mind</span> AI
           </h1>
           <p style={{color: '#888', fontSize: 14}}>
             {isSignUp ? 'Créer votre compte' : 'Connectez-vous pour continuer'}
@@ -88,8 +88,8 @@ export default function LoginPage() {
               width: '100%',
               padding: 16,
               borderRadius: 12,
-              border: '1px solid #333',
-              background: '#1b0f2e',
+              border: '1px solid #1D3560',
+              background: '#10264A',
               color: '#fff',
               fontSize: 15,
               outline: 'none',
@@ -108,8 +108,8 @@ export default function LoginPage() {
               width: '100%',
               padding: 16,
               borderRadius: 12,
-              border: '1px solid #333',
-              background: '#1b0f2e',
+              border: '1px solid #1D3560',
+              background: '#10264A',
               color: '#fff',
               fontSize: 15,
               outline: 'none',
@@ -139,13 +139,13 @@ export default function LoginPage() {
               padding: 16,
               borderRadius: 12,
               border: 'none',
-              background: loading ? '#444' : 'linear-gradient(135deg, #4B0082, #6B21A8)',
+              background: loading ? '#444' : 'linear-gradient(135deg, #0B8F63, #0D9488)',
               color: '#fff',
               fontSize: 16,
               fontWeight: 700,
               cursor: loading ? 'not-allowed' : 'pointer',
               marginBottom: 16,
-              boxShadow: loading ? 'none' : '0 8px 24px rgba(75,0,130,0.6)',
+              boxShadow: loading ? 'none' : '0 8px 24px rgba(16,185,129,0.33)',
               transition: 'all 0.2s'
             }}
           >
@@ -165,7 +165,7 @@ export default function LoginPage() {
             style={{
               background: 'none',
               border: 'none',
-              color: '#D4AF37',
+              color: '#34D399',
               fontWeight: 700,
               cursor: 'pointer',
               textDecoration: 'underline',
@@ -180,14 +180,14 @@ export default function LoginPage() {
         <div style={{
           marginTop: 24,
           padding: 16,
-          background: 'rgba(75,0,130,0.22)',
-          border: '1px solid rgba(212,175,55,0.3)',
+          background: 'rgba(16,185,129,0.12)',
+          border: '1px solid rgba(52,211,153,0.3)',
           borderRadius: 12,
           fontSize: 13,
-          color: '#c0c0c0',
+          color: '#9DB2D3',
           textAlign: 'center'
         }}>
-          ✨ <strong style={{color: '#D4AF37'}}>100% Gratuit</strong> • Pas de carte bancaire requise
+          ✨ <strong style={{color: '#34D399'}}>100% Gratuit</strong> • Pas de carte bancaire requise
         </div>
       </div>
     </div>

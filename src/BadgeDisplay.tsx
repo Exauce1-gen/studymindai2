@@ -16,8 +16,8 @@ export default function BadgeDisplay({ badges }: BadgeDisplayProps) {
 
   return (
     <div style={{
-      background: '#120a1f',
-      border: '1px solid #333',
+      background: '#0F2444',
+      border: '1px solid #1D3560',
       borderRadius: 16,
       padding: 20,
       marginTop: 24
@@ -25,7 +25,7 @@ export default function BadgeDisplay({ badges }: BadgeDisplayProps) {
       <h3 style={{
         fontSize: 18,
         fontWeight: 800,
-        color: '#e8e8f8',
+        color: '#F2F7FF',
         marginBottom: 16,
         display: 'flex',
         alignItems: 'center',
@@ -39,7 +39,7 @@ export default function BadgeDisplay({ badges }: BadgeDisplayProps) {
         <div style={{ marginBottom: 16 }}>
           <div style={{
             fontSize: 12,
-            color: '#D4AF37',
+            color: '#34D399',
             fontWeight: 700,
             marginBottom: 10,
             textTransform: 'uppercase'
@@ -55,8 +55,8 @@ export default function BadgeDisplay({ badges }: BadgeDisplayProps) {
               <div
                 key={badge.id}
                 style={{
-                  background: 'linear-gradient(135deg, rgba(75,0,130,0.44), rgba(212,175,55,0.15))',
-                  border: '1px solid rgba(212,175,55,0.5)',
+                  background: 'linear-gradient(135deg, rgba(16,185,129,0.24), rgba(59,130,246,0.15))',
+                  border: '1px solid rgba(52,211,153,0.5)',
                   borderRadius: 12,
                   padding: 12,
                   textAlign: 'center',
@@ -66,18 +66,18 @@ export default function BadgeDisplay({ badges }: BadgeDisplayProps) {
                 title={badge.description}
                 onMouseOver={e => {
                   e.currentTarget.style.transform = 'scale(1.05)';
-                  e.currentTarget.style.borderColor = '#D4AF37';
+                  e.currentTarget.style.borderColor = '#34D399';
                 }}
                 onMouseOut={e => {
                   e.currentTarget.style.transform = 'scale(1)';
-                  e.currentTarget.style.borderColor = 'rgba(75,0,130,0.6)';
+                  e.currentTarget.style.borderColor = 'rgba(16,185,129,0.33)';
                 }}
               >
                 <div style={{ fontSize: 32, marginBottom: 6 }}>{badge.icon}</div>
                 <div style={{
                   fontSize: 11,
                   fontWeight: 700,
-                  color: '#e8e8f8',
+                  color: '#F2F7FF',
                   marginBottom: 2
                 }}>
                   {badge.name}
@@ -116,8 +116,8 @@ export default function BadgeDisplay({ badges }: BadgeDisplayProps) {
               <div
                 key={badge.id}
                 style={{
-                  background: '#1b0f2e',
-                  border: '1px solid #333',
+                  background: '#10264A',
+                  border: '1px solid #1D3560',
                   borderRadius: 12,
                   padding: 12,
                   textAlign: 'center',
