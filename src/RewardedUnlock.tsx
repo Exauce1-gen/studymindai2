@@ -19,6 +19,13 @@ function bonusUsed(userId: string | undefined, label: string): number {
     return 0;
   }
 }
+function removeBonusUsed(userId: string | undefined, label: string) {
+  try {
+    localStorage.setItem(countKey(userId, label), String(Math.max(0, bonusUsed(userId, label) - 1)));
+  } catch {
+    /* ignoré */
+  }
+}
 function addBonusUsed(userId: string | undefined, label: string) {
   try {
     localStorage.setItem(countKey(userId, label), String(bonusUsed(userId, label) + 1));
@@ -58,7 +65,8 @@ function clearPending(userId?: string) {
 
 interface Props {
   label: string; // ex: "résumé", "quiz", "message"
-  onGrant: () => Promise<void>;
+  // Renvoie false si le bonus n'a pas pu être enregistré (on pourra alors réessayer)
+  onGrant: () => Promise<void | boolean>;
 }
 
 /**
@@ -76,6 +84,7 @@ export default function RewardedUnlock({ label, onGrant }: Props) {
   const [phase, setPhase] = useState<'waiting' | 'done'>('waiting');
   const [secondsLeft, setSecondsLeft] = useState(WAIT_SECONDS);
   const [used, setUsed] = useState(0);
+  const [error, setError] = useState('');
   const startRef = useRef(0);
   const claimingRef = useRef(false);
 
@@ -98,7 +107,21 @@ export default function RewardedUnlock({ label, onGrant }: Props) {
     addBonusUsed(uid, label);
     setUsed(bonusUsed(uid, label));
     setOpen(false);
-    await onGrant();
+    const ok = await onGrant();
+
+    if (ok === false) {
+      // Le bonus n'a pas pu être enregistré (réseau instable au retour de la pub) :
+      // on ne le "consomme" pas, on garde la demande pour réessayer.
+      removeBonusUsed(uid, label);
+      setUsed(bonusUsed(uid, label));
+      writePending(uid, pending);
+      claimingRef.current = false;
+      setError("Connexion instable : ton bonus n'a pas pu être activé. Touche « Réessayer ».");
+      setPhase('done');
+      setOpen(true);
+      return;
+    }
+    setError('');
 
     if (announce) {
       try {
@@ -159,6 +182,7 @@ export default function RewardedUnlock({ label, onGrant }: Props) {
     startRef.current = Date.now();
     claimingRef.current = false;
     writePending(uid, { startedAt: startRef.current, label });
+    setError('');
     setSecondsLeft(WAIT_SECONDS);
     setPhase('waiting');
     setOpen(true);
@@ -284,8 +308,8 @@ export default function RewardedUnlock({ label, onGrant }: Props) {
                 <div style={{ fontSize: 18, fontWeight: 800, color: '#fff', marginBottom: 6 }}>
                   Bonus gagné !
                 </div>
-                <div style={{ fontSize: 14, color: '#9DB2D3', marginBottom: 18 }}>
-                  +1 {label} offert. Touche la croix ou le bouton pour l'activer.
+                <div style={{ fontSize: 14, color: error ? '#ff6b6b' : '#9DB2D3', marginBottom: 18 }}>
+                  {error || `+1 ${label} offert. Touche la croix ou le bouton pour l'activer.`}
                 </div>
                 <button
                   onClick={() => grant(false)}
@@ -300,7 +324,7 @@ export default function RewardedUnlock({ label, onGrant }: Props) {
                     cursor: 'pointer'
                   }}
                 >
-                  Récupérer mon bonus
+                  {error ? 'Réessayer' : 'Récupérer mon bonus'}
                 </button>
               </>
             )}
