@@ -398,7 +398,7 @@ export default function PremiumPage() {
         </div>
 
         {currency !== 'FCFA' && (
-          <p style={{ fontSize: 13, color: '#888', marginTop: 12 }}>
+          <p style={{ fontSize: 13, color: '#9DB2D3', marginTop: 12 }}>
             💡 Les prix en {currency} sont indicatifs. Le paiement est toujours effectué en FCFA via FedaPay.
           </p>
         )}
@@ -452,7 +452,7 @@ export default function PremiumPage() {
 
           <div style={{
             fontSize: 15,
-            color: '#888',
+            color: '#9DB2D3',
             marginBottom: 28
           }}>
             {currency === 'FCFA'
@@ -556,7 +556,7 @@ export default function PremiumPage() {
 
           <div style={{
             fontSize: 15,
-            color: '#888',
+            color: '#9DB2D3',
             marginBottom: 8
           }}>
             {currency === 'FCFA'
@@ -649,7 +649,7 @@ export default function PremiumPage() {
 
         <p style={{
           fontSize: 14,
-          color: '#888',
+          color: '#9DB2D3',
           marginTop: 20,
           lineHeight: 1.6
         }}>
@@ -769,7 +769,7 @@ export default function PremiumPage() {
             <div style={{ fontSize: 16, fontWeight: 700, color: '#F2F7FF', marginBottom: 4 }}>
               3 résumés/jour
             </div>
-            <div style={{ fontSize: 13, color: '#888' }}>
+            <div style={{ fontSize: 13, color: '#9DB2D3' }}>
               Limite quotidienne
             </div>
           </div>
@@ -801,7 +801,7 @@ export default function PremiumPage() {
             <div style={{ fontSize: 16, fontWeight: 700, color: '#F2F7FF', marginBottom: 4 }}>
               Quiz basiques
             </div>
-            <div style={{ fontSize: 13, color: '#888' }}>
+            <div style={{ fontSize: 13, color: '#9DB2D3' }}>
               Fonctionnalités limitées
             </div>
           </div>
@@ -833,7 +833,7 @@ export default function PremiumPage() {
             <div style={{ fontSize: 16, fontWeight: 700, color: '#F2F7FF', marginBottom: 4 }}>
               1 examen basic
             </div>
-            <div style={{ fontSize: 13, color: '#888' }}>
+            <div style={{ fontSize: 13, color: '#9DB2D3' }}>
               Format simplifié
             </div>
           </div>
@@ -865,7 +865,7 @@ export default function PremiumPage() {
             <div style={{ fontSize: 16, fontWeight: 700, color: '#F2F7FF', marginBottom: 4 }}>
               Chat limité
             </div>
-            <div style={{ fontSize: 13, color: '#888' }}>
+            <div style={{ fontSize: 13, color: '#9DB2D3' }}>
               Quelques messages/jour
             </div>
           </div>
@@ -897,7 +897,7 @@ export default function PremiumPage() {
             <div style={{ fontSize: 16, fontWeight: 700, color: '#F2F7FF', marginBottom: 4 }}>
               Avec publicités
             </div>
-            <div style={{ fontSize: 13, color: '#888' }}>
+            <div style={{ fontSize: 13, color: '#9DB2D3' }}>
               Pubs affichées
             </div>
           </div>
@@ -929,7 +929,7 @@ export default function PremiumPage() {
             <div style={{ fontSize: 16, fontWeight: 700, color: '#F2F7FF', marginBottom: 4 }}>
               Support standard
             </div>
-            <div style={{ fontSize: 13, color: '#888' }}>
+            <div style={{ fontSize: 13, color: '#9DB2D3' }}>
               Réponse sous 48h
             </div>
           </div>
@@ -1022,7 +1022,7 @@ export default function PremiumPage() {
           style={{
             padding: '20px 48px',
             background: '#fff',
-            color: '#34D399',
+            color: '#087F5B',
             border: 'none',
             borderRadius: 16,
             fontSize: 19,

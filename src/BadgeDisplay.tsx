@@ -84,7 +84,7 @@ export default function BadgeDisplay({ badges }: BadgeDisplayProps) {
                 </div>
                 <div style={{
                   fontSize: 9,
-                  color: '#888',
+                  color: '#9DB2D3',
                   lineHeight: 1.3
                 }}>
                   {badge.description}
@@ -100,7 +100,7 @@ export default function BadgeDisplay({ badges }: BadgeDisplayProps) {
         <div>
           <div style={{
             fontSize: 12,
-            color: '#666',
+            color: '#8AA0C4',
             fontWeight: 700,
             marginBottom: 10,
             textTransform: 'uppercase'
@@ -132,14 +132,14 @@ export default function BadgeDisplay({ badges }: BadgeDisplayProps) {
                 <div style={{
                   fontSize: 11,
                   fontWeight: 700,
-                  color: '#666',
+                  color: '#8AA0C4',
                   marginBottom: 2
                 }}>
                   {badge.name}
                 </div>
                 <div style={{
                   fontSize: 9,
-                  color: '#555',
+                  color: '#8AA0C4',
                   lineHeight: 1.3
                 }}>
                   {badge.description}
@@ -154,13 +154,13 @@ export default function BadgeDisplay({ badges }: BadgeDisplayProps) {
         <div style={{
           textAlign: 'center',
           padding: '40px 20px',
-          color: '#666'
+          color: '#8AA0C4'
         }}>
           <div style={{ fontSize: 48, marginBottom: 12 }}>🎯</div>
           <div style={{ fontSize: 14, marginBottom: 6 }}>
             Aucun badge débloqué pour le moment
           </div>
-          <div style={{ fontSize: 12, color: '#555' }}>
+          <div style={{ fontSize: 12, color: '#8AA0C4' }}>
             Continuez à apprendre pour débloquer des badges !
           </div>
         </div>

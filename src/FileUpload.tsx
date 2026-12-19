@@ -211,7 +211,7 @@ export default function FileUpload({
       <p style={{
         marginTop: 12,
         fontSize: 12,
-        color: '#888'
+        color: '#9DB2D3'
       }}>
         PDF accepté • Max {maxSizeMB}MB
       </p>

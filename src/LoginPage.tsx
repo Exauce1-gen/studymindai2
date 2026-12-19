@@ -71,7 +71,7 @@ export default function LoginPage() {
           <h1 style={{fontSize: 28, fontWeight: 800, color: '#F2F7FF', marginBottom: 8}}>
             Study<span style={{color: '#34D399'}}>Mind</span> AI
           </h1>
-          <p style={{color: '#888', fontSize: 14}}>
+          <p style={{color: '#9DB2D3', fontSize: 14}}>
             {isSignUp ? 'Créer votre compte' : 'Connectez-vous pour continuer'}
           </p>
         </div>
@@ -154,7 +154,7 @@ export default function LoginPage() {
         </form>
 
         {/* Toggle Sign In / Sign Up */}
-        <div style={{textAlign: 'center', fontSize: 14, color: '#888'}}>
+        <div style={{textAlign: 'center', fontSize: 14, color: '#9DB2D3'}}>
           {isSignUp ? 'Vous avez déjà un compte ?' : 'Pas encore de compte ?'}
           {' '}
           <button

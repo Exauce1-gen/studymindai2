@@ -123,11 +123,11 @@ export default function NotificationBell() {
           </div>
 
           {loading ? (
-            <div style={{ padding: 24, textAlign: 'center', color: '#888', fontSize: 14 }}>
+            <div style={{ padding: 24, textAlign: 'center', color: '#9DB2D3', fontSize: 14 }}>
               Chargement...
             </div>
           ) : notifications.length === 0 ? (
-            <div style={{ padding: 28, textAlign: 'center', color: '#666', fontSize: 14 }}>
+            <div style={{ padding: 28, textAlign: 'center', color: '#8AA0C4', fontSize: 14 }}>
               🔕 Aucune notification pour l'instant
             </div>
           ) : (

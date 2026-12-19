@@ -202,7 +202,7 @@ export default function OnboardingPage() {
           <h1 style={{fontSize: 28, fontWeight: 800, color: '#F2F7FF', marginBottom: 8}}>
             Bienvenue sur Study<span style={{color: '#34D399'}}>Mind</span> AI
           </h1>
-          <p style={{color: '#888', fontSize: 14}}>
+          <p style={{color: '#9DB2D3', fontSize: 14}}>
             Personnalisons votre expérience
           </p>
         </div>
@@ -361,7 +361,7 @@ export default function OnboardingPage() {
             <h2 style={{fontSize: 22, fontWeight: 700, color: '#F2F7FF', marginBottom: 8}}>
               📚 Vos matières
             </h2>
-            <p style={{color: '#888', fontSize: 14, marginBottom: 24}}>
+            <p style={{color: '#9DB2D3', fontSize: 14, marginBottom: 24}}>
               Sélectionnez au moins 3 matières
             </p>
 

@@ -143,7 +143,7 @@ export default function InstallBanner() {
         style={{
           background: 'none',
           border: 'none',
-          color: '#666',
+          color: '#8AA0C4',
           fontSize: 20,
           cursor: 'pointer',
           padding: 4,

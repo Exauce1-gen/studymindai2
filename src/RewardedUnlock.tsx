@@ -193,12 +193,12 @@ export default function RewardedUnlock({ label, onGrant }: Props) {
             >
               🎁 Gagner +1 {label}
             </button>
-            <div style={{ fontSize: 11, color: '#666', marginTop: 6 }}>
+            <div style={{ fontSize: 11, color: '#8AA0C4', marginTop: 6 }}>
               {remaining} bonus restant{remaining > 1 ? 's' : ''} aujourd'hui
             </div>
           </>
         ) : (
-          <div style={{ fontSize: 13, color: '#888' }}>
+          <div style={{ fontSize: 13, color: '#9DB2D3' }}>
             Tu as utilisé tes {MAX_BONUS_PER_DAY} bonus {label === 'quiz' ? 'quiz' : label + 's'} du jour. Reviens demain ou passe à Premium.
           </div>
         )}
@@ -236,7 +236,7 @@ export default function RewardedUnlock({ label, onGrant }: Props) {
                 right: 12,
                 background: 'none',
                 border: 'none',
-                color: '#888',
+                color: '#9DB2D3',
                 fontSize: 26,
                 cursor: 'pointer',
                 lineHeight: 1

@@ -144,7 +144,7 @@ export default function ShareScore({ score, total, subject, type }: ShareScorePr
       <p style={{
         marginTop: 16,
         fontSize: 12,
-        color: '#888',
+        color: '#9DB2D3',
         textAlign: 'center'
       }}>
         Aide tes amis à réussir en partageant StudyMind AI ! 💪

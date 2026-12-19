@@ -143,7 +143,7 @@ export default function SettingsPage() {
           <h1 style={{ fontSize: 26, fontWeight: 800, color: '#F2F7FF', marginBottom: 6 }}>
             Paramètres du compte
           </h1>
-          <p style={{ color: '#888', fontSize: 14 }}>
+          <p style={{ color: '#9DB2D3', fontSize: 14 }}>
             Modifiez vos informations personnelles
           </p>
         </div>
@@ -211,7 +211,7 @@ export default function SettingsPage() {
           borderRadius: 12,
           border: '1px solid #1D3560',
           background: '#10264A',
-          color: '#666',
+          color: '#8AA0C4',
           fontSize: 15,
           marginBottom: 20
         }}>

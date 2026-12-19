@@ -226,7 +226,7 @@ export default function DashboardPage({ onStartLearning }: DashboardPageProps) {
           }}>
             {getGreeting()}, {userProfile.first_name} ! 👋
           </h1>
-          <p style={{color: '#888', fontSize: 16}}>
+          <p style={{color: '#9DB2D3', fontSize: 16}}>
             Prêt à apprendre quelque chose de nouveau aujourd'hui ?
           </p>
         </div>
@@ -248,7 +248,7 @@ export default function DashboardPage({ onStartLearning }: DashboardPageProps) {
             <div style={{fontSize: 24, fontWeight: 800, color: '#34D399', marginBottom: 4}}>
               {stats?.summaries_count || 0}
             </div>
-            <div style={{fontSize: 13, color: '#888'}}>Résumés créés</div>
+            <div style={{fontSize: 13, color: '#9DB2D3'}}>Résumés créés</div>
           </div>
 
           <div style={{
@@ -261,7 +261,7 @@ export default function DashboardPage({ onStartLearning }: DashboardPageProps) {
             <div style={{fontSize: 24, fontWeight: 800, color: '#34D399', marginBottom: 4}}>
               {stats?.quizzes_completed || 0}
             </div>
-            <div style={{fontSize: 13, color: '#888'}}>Quiz complétés</div>
+            <div style={{fontSize: 13, color: '#9DB2D3'}}>Quiz complétés</div>
           </div>
 
           <div style={{
@@ -274,7 +274,7 @@ export default function DashboardPage({ onStartLearning }: DashboardPageProps) {
             <div style={{fontSize: 24, fontWeight: 800, color: '#14B8A6', marginBottom: 4}}>
               {stats?.streak_days || 0}j
             </div>
-            <div style={{fontSize: 13, color: '#888'}}>Série active</div>
+            <div style={{fontSize: 13, color: '#9DB2D3'}}>Série active</div>
           </div>
         </div>
 
@@ -303,7 +303,7 @@ export default function DashboardPage({ onStartLearning }: DashboardPageProps) {
               border: 'none',
               borderRadius: 14,
               background: '#fff',
-              color: '#34D399',
+              color: '#087F5B',
               fontSize: 17,
               fontWeight: 800,
               cursor: 'pointer',
@@ -411,7 +411,7 @@ export default function DashboardPage({ onStartLearning }: DashboardPageProps) {
                   }}>
                     {stat.value}
                   </div>
-                  <div style={{ fontSize: 11, color: '#888', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+                  <div style={{ fontSize: 11, color: '#9DB2D3', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                     {stat.label}
                   </div>
                 </div>

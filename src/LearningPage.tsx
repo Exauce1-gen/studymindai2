@@ -198,7 +198,7 @@ Règles impératives :
       <h2 style={{ fontSize: 28, fontWeight: 800, color: '#F2F7FF', marginBottom: 8 }}>
         ✨ Générateur de Résumés
       </h2>
-      <p style={{ color: '#888', marginBottom: 24, fontSize: 15 }}>
+      <p style={{ color: '#9DB2D3', marginBottom: 24, fontSize: 15 }}>
         Collez votre cours ou importez un PDF, et obtenez un résumé clair en quelques secondes
       </p>
 
@@ -459,7 +459,7 @@ function QuizScreen() {
       <h2 style={{ fontSize: 28, fontWeight: 800, color: '#F2F7FF', marginBottom: 8 }}>
         🎯 Générateur de Quiz
       </h2>
-      <p style={{ color: '#888', marginBottom: 24, fontSize: 15 }}>
+      <p style={{ color: '#9DB2D3', marginBottom: 24, fontSize: 15 }}>
         Créez un quiz personnalisé pour tester vos connaissances
       </p>
 
@@ -742,7 +742,7 @@ function ExamScreen() {
         <h2 style={{ fontSize: 28, fontWeight: 800, color: '#F2F7FF', marginBottom: 12 }}>
           Examens type BAC/BEPC
         </h2>
-        <p style={{ color: '#888', marginBottom: 28, fontSize: 15, maxWidth: 480, margin: '0 auto 28px' }}>
+        <p style={{ color: '#9DB2D3', marginBottom: 28, fontSize: 15, maxWidth: 480, margin: '0 auto 28px' }}>
           Les examens complets sont une fonctionnalité exclusive à l'abonnement Premium.
           Passez à Premium pour générer des examens illimités dans toutes les matières.
         </p>
@@ -859,7 +859,7 @@ function ExamScreen() {
       <h2 style={{ fontSize: 28, fontWeight: 800, color: '#F2F7FF', marginBottom: 8 }}>
         📝 Examens Type BAC/BEPC
       </h2>
-      <p style={{ color: '#888', marginBottom: 24, fontSize: 15 }}>
+      <p style={{ color: '#9DB2D3', marginBottom: 24, fontSize: 15 }}>
         Entraînez-vous avec des épreuves réalistes
       </p>
 
@@ -1138,7 +1138,7 @@ Sois clair et concis, va droit au but sans te répéter. ${courseContent ? `Voic
       <h2 style={{ fontSize: 28, fontWeight: 800, color: '#F2F7FF', marginBottom: 8 }}>
         💬 Chat avec l'IA
       </h2>
-      <p style={{ color: '#888', marginBottom: 24, fontSize: 15 }}>
+      <p style={{ color: '#9DB2D3', marginBottom: 24, fontSize: 15 }}>
         Posez vos questions, l'IA vous aide à comprendre
       </p>
 
@@ -1194,7 +1194,7 @@ Sois clair et concis, va droit au but sans te répéter. ${courseContent ? `Voic
         borderRadius: 12
       }}>
         {messages.length === 0 ? (
-          <div style={{ textAlign: 'center', color: '#888', padding: 40 }}>
+          <div style={{ textAlign: 'center', color: '#9DB2D3', padding: 40 }}>
             💬 Posez votre première question...
           </div>
         ) : (
@@ -1217,7 +1217,7 @@ Sois clair et concis, va droit au but sans te répéter. ${courseContent ? `Voic
           ))
         )}
         {loading && (
-          <div style={{ textAlign: 'center', color: '#888' }}>
+          <div style={{ textAlign: 'center', color: '#9DB2D3' }}>
             ⏳ L'IA réfléchit...
           </div>
         )}
@@ -1308,7 +1308,7 @@ function FichesScreen() {
       <h2 style={{ fontSize: 28, fontWeight: 800, color: '#F2F7FF', marginBottom: 8 }}>
         Fiches de Révision
       </h2>
-      <p style={{ color: '#888', fontSize: 15 }}>
+      <p style={{ color: '#9DB2D3', fontSize: 15 }}>
         Fonctionnalité en cours de développement
       </p>
     </div>
@@ -1322,7 +1322,7 @@ function PlanningScreen() {
       <h2 style={{ fontSize: 28, fontWeight: 800, color: '#F2F7FF', marginBottom: 8 }}>
         Planning de Révision
       </h2>
-      <p style={{ color: '#888', fontSize: 15 }}>
+      <p style={{ color: '#9DB2D3', fontSize: 15 }}>
         Fonctionnalité en cours de développement
       </p>
     </div>

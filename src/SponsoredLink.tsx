@@ -30,13 +30,13 @@ export default function SponsoredLink() {
         textDecoration: 'none'
       }}
     >
-      <div style={{ fontSize: 11, color: '#666', letterSpacing: 1, marginBottom: 4 }}>
+      <div style={{ fontSize: 11, color: '#8AA0C4', letterSpacing: 1, marginBottom: 4 }}>
         SPONSORISÉ
       </div>
       <div style={{ fontSize: 14, color: '#F2F7FF', fontWeight: 600 }}>
         Découvrir un contenu sponsorisé
       </div>
-      <div style={{ fontSize: 12, color: '#888', marginTop: 2 }}>
+      <div style={{ fontSize: 12, color: '#9DB2D3', marginTop: 2 }}>
         S'ouvre dans un nouvel onglet
       </div>
     </a>

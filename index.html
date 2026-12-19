@@ -156,6 +156,23 @@
     #landing .step h3 { font-size: 20px; margin-bottom: 8px; }
     #landing .step p { color: var(--silver); font-size: 15px; }
 
+
+    /* Aperçu de l'app */
+    #landing .shots {
+      display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory;
+      padding: 8px 24px 28px; margin: 0 -24px; -webkit-overflow-scrolling: touch;
+    }
+    #landing .shot { flex: 0 0 min(74%, 270px); scroll-snap-align: center; margin: 0; }
+    #landing .phone {
+      border: 6px solid #1D3560; border-radius: 30px; overflow: hidden;
+      background: #0A1A33; box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+    }
+    #landing .phone img { display: block; width: 100%; height: auto; }
+    #landing .shot figcaption { text-align: center; margin-top: 14px; color: var(--silver); font-size: 14px; font-weight: 600; }
+    @media (min-width: 900px) {
+      #landing .shots { justify-content: center; overflow: visible; margin: 0; padding: 8px 0 28px; }
+    }
+
     /* Fonctionnalités (compactes) */
     #landing .features { background: rgba(59, 130, 246, 0.07); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
     #landing .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 28px 32px; }
@@ -250,6 +267,28 @@
             <h3>Entraîne-toi</h3>
             <p>Quiz corrigés et examens notés sur 20.</p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- APERÇU -->
+    <section class="preview">
+      <div class="wrap">
+        <h2>Voici l'application</h2>
+        <p class="lead">Simple à prendre en main, même sur un petit écran.</p>
+        <div class="shots">
+          <figure class="shot">
+            <div class="phone"><img src="/screens/resume.jpg" width="480" height="884" loading="lazy" alt="Écran Générateur de résumés de StudyMind AI"></div>
+            <figcaption>Résumés</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="phone"><img src="/screens/quiz.jpg" width="480" height="884" loading="lazy" alt="Écran Générateur de quiz de StudyMind AI"></div>
+            <figcaption>Quiz</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="phone"><img src="/screens/chat.jpg" width="480" height="884" loading="lazy" alt="Écran Chat avec l'IA de StudyMind AI"></div>
+            <figcaption>Prof IA</figcaption>
+          </figure>
         </div>
       </div>
     </section>
