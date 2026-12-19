@@ -1,9 +1,17 @@
 {
-  "rewrites": [
+  "redirects": [
     {
       "source": "/landing",
-      "destination": "/landing.html"
+      "destination": "/",
+      "permanent": true
     },
+    {
+      "source": "/landing.html",
+      "destination": "/",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
     {
       "source": "/app",
       "destination": "/index.html"
