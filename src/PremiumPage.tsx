@@ -56,9 +56,6 @@ export default function PremiumPage() {
         '📝 Examens complets type BAC/BEPC',
         '💬 Chat IA illimité',
         '🚫 Sans publicité',
-        '📋 Fiches de révision illimitées (bientôt)',
-        '📅 Planning personnalisé (bientôt)',
-        '🚀 Accès prioritaire (bientôt)'
       ]
     },
     monthly: {
@@ -74,10 +71,6 @@ export default function PremiumPage() {
         '📝 Examens complets type BAC/BEPC',
         '💬 Chat IA illimité',
         '🚫 Sans publicité',
-        '📋 Fiches de révision illimitées (bientôt)',
-        '📅 Planning personnalisé (bientôt)',
-        '🚀 Accès prioritaire (bientôt)',
-        '💎 Badge Premium (bientôt)',
         '🎁 Nouvelles fonctionnalités en avant-première',
         '⚡ Support prioritaire'
       ]
