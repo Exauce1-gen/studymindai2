@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useAuth } from './AuthContext';
 import FileUpload from './FileUpload';
 import { useUsageLimit } from './useUsageLimit';
@@ -9,14 +9,21 @@ import ShareScore from './Sharescore';
 import RewardedUnlock from './RewardedUnlock';
 import { callAI } from './aiClient';
 import { Emoji, Rich } from './Emoji'
+import ChallengeShare from './ChallengeShare';
+import {
+  SharedQuiz, RankRow, fetchChallenge, createChallenge, saveAttempt, fetchRanking,
+  cleanLabel, formatScore
+} from './challenge';
 
 interface LearningPageProps {
   onBack: () => void;
+  challengeCode?: string | null; // défi ouvert depuis un lien
+  onChallengeLoaded?: () => void;
 }
 
-export default function LearningPage({ onBack }: LearningPageProps) {
+export default function LearningPage({ onBack, challengeCode, onChallengeLoaded }: LearningPageProps) {
   const { user, userProfile } = useAuth();
-  const [activeTab, setActiveTab] = useState<'summary' | 'quiz' | 'exam' | 'chat' | 'fiches' | 'planning'>('summary');
+  const [activeTab, setActiveTab] = useState<'summary' | 'quiz' | 'exam' | 'chat' | 'fiches' | 'planning'>(challengeCode ? 'quiz' : 'summary');
 
   const tabs = [
     { id: 'summary' as const, name: '✨ Résumé', icon: '✨' },
@@ -101,7 +108,7 @@ export default function LearningPage({ onBack }: LearningPageProps) {
       {/* Content */}
       <div style={{ maxWidth: 1200, margin: '0 auto' }}>
         {activeTab === 'summary' && <SummaryScreen />}
-        {activeTab === 'quiz' && <QuizScreen />}
+        {activeTab === 'quiz' && <QuizScreen challengeCode={challengeCode} onChallengeLoaded={onChallengeLoaded} />}
         {activeTab === 'exam' && <ExamScreen />}
         {activeTab === 'chat' && <ChatScreen />}
         {activeTab === 'fiches' && <FichesScreen />}
@@ -358,13 +365,53 @@ Règles impératives :
 // QUIZ SCREEN
 // ════════════════════════════════════════════════════════════════════
 
-function QuizScreen() {
-  const { user } = useAuth();
+function QuizScreen({ challengeCode, onChallengeLoaded }: { challengeCode?: string | null; onChallengeLoaded?: () => void }) {
+  const { user, userProfile } = useAuth();
   const [courseContent, setCourseContent] = useState('');
   const [quiz, setQuiz] = useState<any>(null);
   const [loading, setLoading] = useState(false);
   const [userAnswers, setUserAnswers] = useState<{ [key: number]: string }>({});
   const [showResults, setShowResults] = useState(false);
+
+  // ── Défi un camarade ──
+  const [challenge, setChallenge] = useState<SharedQuiz | null>(null);
+  const [challengeError, setChallengeError] = useState('');
+  const [shareCode, setShareCode] = useState<string | null>(null);
+  const [shareState, setShareState] = useState<'idle' | 'creating' | 'ready' | 'failed'>('idle');
+  const [ranking, setRanking] = useState<RankRow[]>([]);
+  const [finalScore, setFinalScore] = useState(0);
+  const playerName = userProfile?.first_name || 'Un camarade';
+
+  const resetChallengeState = () => {
+    setChallenge(null);
+    setShareCode(null);
+    setShareState('idle');
+    setRanking([]);
+  };
+
+  // Ouverture du défi envoyé par un camarade : même quiz, sans consommer ta limite gratuite
+  useEffect(() => {
+    if (!challengeCode) return;
+    let cancelled = false;
+    (async () => {
+      const c = await fetchChallenge(challengeCode);
+      if (cancelled) return;
+      if (c) {
+        setChallenge(c);
+        setChallengeError('');
+        setQuiz({ title: c.title, subject: c.subject, questions: c.questions });
+        setUserAnswers({});
+        setShowResults(false);
+        setShareCode(null);
+        setShareState('idle');
+        setRanking([]);
+      } else {
+        setChallengeError("Ce défi est introuvable ou a expiré. Tu peux générer ton propre quiz ci-dessous.");
+      }
+      onChallengeLoaded?.();
+    })();
+    return () => { cancelled = true; };
+  }, [challengeCode]);
 
   const { canUse, usageCount, maxUsage, resetTime, incrementUsage, grantBonus } = useUsageLimit('quiz');
   const { addQuizScore } = useStats();
@@ -390,6 +437,8 @@ function QuizScreen() {
     setQuiz(null);
     setUserAnswers({});
     setShowResults(false);
+    resetChallengeState();
+    setChallengeError('');
 
     try {
 
@@ -401,7 +450,7 @@ function QuizScreen() {
             },
             {
               role: 'user',
-              content: `Crée un quiz de 10 questions QCM sur ce cours. Format JSON strict:\n\n{"questions": [{"question": "...", "choices": {"A": "...", "B": "...", "C": "...", "D": "..."}, "correct": "A"}]}\n\nCours:\n${courseContent}`
+              content: `Crée un quiz de 10 questions QCM sur ce cours. Format JSON strict (title = nom court du chapitre, 6 mots maximum ; subject = matière scolaire en 1 à 3 mots, par exemple SVT, Mathématiques, Histoire) :\n\n{"title": "...", "subject": "...", "questions": [{"question": "...", "choices": {"A": "...", "B": "...", "C": "...", "D": "..."}, "correct": "A"}]}\n\nCours:\n${courseContent}`
             }
           ],
           temperature: 0.8,
@@ -414,6 +463,10 @@ function QuizScreen() {
       const jsonMatch = quizText.match(/\{[\s\S]*\}/);
       if (jsonMatch) {
         const quizData = JSON.parse(jsonMatch[0]);
+        // Nom du chapitre et matière (pour le message de défi) ; à défaut, première ligne du cours
+        const firstLine = courseContent.trim().split('\n')[0].replace(/\s+/g, ' ').slice(0, 50);
+        quizData.title = cleanLabel(quizData.title) || cleanLabel(firstLine);
+        quizData.subject = cleanLabel(quizData.subject, 30);
         setQuiz(quizData);
 
         // Incrémenter l'utilisation si gratuit
@@ -452,6 +505,40 @@ function QuizScreen() {
     const total = quiz.questions.length || 1;
     const score20 = Math.round((correct / total) * 20 * 10) / 10;
     addQuizScore(score20, 20);
+    void shareAfterSubmit(score20);
+  };
+
+  // Enregistre le quiz (ou ton score sur le défi) pour pouvoir défier un camarade
+  const shareAfterSubmit = async (score20: number) => {
+    if (!user) return;
+    setFinalScore(score20);
+    setShareState('creating');
+    try {
+      let code: string | null = null;
+      if (challenge) {
+        await saveAttempt(challenge.code, user.id, playerName, score20);
+        code = challenge.code;
+      } else {
+        code = await createChallenge({
+          userId: user.id,
+          name: playerName,
+          subject: quiz.subject || undefined,
+          title: quiz.title || undefined,
+          questions: quiz.questions,
+          score: score20,
+        });
+      }
+      if (!code) {
+        setShareState('failed');
+        return;
+      }
+      setShareCode(code);
+      setShareState('ready');
+      setRanking(await fetchRanking(code));
+    } catch (e) {
+      console.error('Défi:', e);
+      setShareState('failed');
+    }
   };
 
   return (
@@ -467,6 +554,20 @@ function QuizScreen() {
       <p style={{ color: '#9DB2D3', marginBottom: 24, fontSize: 15 }}>
         Créez un quiz personnalisé pour tester vos connaissances
       </p>
+
+      {challengeError && (
+        <div style={{
+          padding: 12,
+          marginBottom: 20,
+          background: 'rgba(255,107,107,0.1)',
+          border: '1px solid #ff6b6b',
+          borderRadius: 8,
+          color: '#ff6b6b',
+          fontSize: 14
+        }}>
+          {challengeError}
+        </div>
+      )}
 
       {/* Usage counter pour gratuit */}
       {!isPremium && (
@@ -590,6 +691,27 @@ function QuizScreen() {
         )
       ) : (
         <>
+          {challenge && (
+            <div style={{
+              padding: 16,
+              marginBottom: 20,
+              background: 'rgba(59,130,246,0.12)',
+              border: '1px solid rgba(96,165,250,0.5)',
+              borderRadius: 12,
+              color: '#F2F7FF'
+            }}>
+              <div style={{ fontWeight: 800, fontSize: 16, marginBottom: 4 }}>
+                <Emoji e="🎯" /> Défi de {challenge.creator_name}
+              </div>
+              <div style={{ fontSize: 14, color: '#9DB2D3' }}>
+                {challenge.title || 'Quiz'}{challenge.subject ? ` · ${challenge.subject}` : ''}
+                {challenge.creator_score !== null && (
+                  <> {' — score à battre : '}<strong style={{ color: '#F6C945' }}>{formatScore(challenge.creator_score)}/20</strong></>
+                )}
+              </div>
+            </div>
+          )}
+
           {/* Quiz Questions */}
           <div style={{ marginBottom: 24 }}>
             {quiz.questions.map((q: any, i: number) => (
@@ -691,6 +813,7 @@ function QuizScreen() {
                   setQuiz(null);
                   setUserAnswers({});
                   setShowResults(false);
+                  resetChallengeState();
                 }}
                 style={{
                   padding: '12px 24px',
@@ -708,10 +831,16 @@ function QuizScreen() {
             </div>
           )}
           {showResults && (
-            <ShareScore
-              score={calculateScore()}
-              total={quiz.questions.length}
-              type="quiz"
+            <ChallengeShare
+              score={finalScore}
+              title={quiz.title || undefined}
+              subject={quiz.subject || undefined}
+              code={shareCode}
+              state={shareState}
+              ranking={ranking}
+              myUserId={user?.id}
+              referralCode={userProfile?.referral_code}
+              versus={challenge ? { name: challenge.creator_name, score: challenge.creator_score } : null}
             />
           )}
         </>

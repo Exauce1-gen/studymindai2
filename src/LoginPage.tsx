@@ -1,11 +1,18 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useAuth } from './AuthContext';
 import { Emoji } from './Emoji'
 import { friendlyAuthError } from './authErrors'
+import { SharedQuiz, fetchChallenge, getPendingChallenge, formatScore } from './challenge'
 
 export default function LoginPage() {
   const { signInWithEmail, signUpWithEmail, resetPassword } = useAuth();
-  const [isSignUp, setIsSignUp] = useState(false);
+  // Arrivée par le lien de défi d'un camarade : on propose l'inscription et on affiche le défi
+  const [isSignUp, setIsSignUp] = useState(() => !!getPendingChallenge());
+  const [pendingChallenge, setPendingChallenge] = useState<SharedQuiz | null>(null);
+  useEffect(() => {
+    const code = getPendingChallenge();
+    if (code) fetchChallenge(code).then(setPendingChallenge);
+  }, []);
   const [forgot, setForgot] = useState(false);
   // Lien de réinitialisation expiré ou déjà utilisé : on l'explique clairement
   const [info, setInfo] = useState('');
@@ -91,6 +98,30 @@ export default function LoginPage() {
             {forgot ? 'Réinitialiser votre mot de passe' : isSignUp ? 'Créer votre compte' : 'Connectez-vous pour continuer'}
           </p>
         </div>
+
+        {pendingChallenge && !forgot && (
+          <div style={{
+            padding: 16,
+            marginBottom: 24,
+            background: 'rgba(59,130,246,0.12)',
+            border: '1px solid rgba(96,165,250,0.5)',
+            borderRadius: 12,
+            textAlign: 'center'
+          }}>
+            <div style={{ fontSize: 16, fontWeight: 800, color: '#F2F7FF', marginBottom: 4 }}>
+              <Emoji e="🎯" /> {pendingChallenge.creator_name} te défie !
+            </div>
+            <div style={{ fontSize: 14, color: '#9DB2D3' }}>
+              {pendingChallenge.title || 'Un quiz'}{pendingChallenge.subject ? ` · ${pendingChallenge.subject}` : ''}
+              {pendingChallenge.creator_score !== null && (
+                <> {'— score à battre : '}<strong style={{ color: '#F6C945' }}>{formatScore(pendingChallenge.creator_score)}/20</strong></>
+              )}
+            </div>
+            <div style={{ fontSize: 13, color: '#34D399', marginTop: 6 }}>
+              Crée ton compte gratuit ou connecte-toi pour relever le défi.
+            </div>
+          </div>
+        )}
 
         {/* Formulaire Email */}
         <form onSubmit={handleSubmit}>

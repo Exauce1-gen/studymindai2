@@ -8,10 +8,20 @@ import LearningPage from './LearningPage';
 import PremiumPage from './PremiumPage';
 import { useDailyActivity } from './useDailyActivity';
 import { Emoji } from './Emoji'
+import {
+  captureChallengeFromUrl,
+  getPendingChallenge,
+  clearPendingChallenge,
+  removeChallengeFromUrl
+} from './challenge';
+
+// Lien de défi ouvert (?defi=CODE) : on le garde en mémoire jusqu'à la connexion
+captureChallengeFromUrl();
 
 function AppContent() {
   const { user, userProfile, loading, passwordRecovery } = useAuth();
   const [showLearning, setShowLearning] = useState(false);
+  const [challengeCode, setChallengeCode] = useState<string | null>(() => getPendingChallenge());
 
   // Capture le code de parrainage depuis l'URL (ex: ?ref=AB3K9F) et le garde
   // en mémoire jusqu'à ce qu'une inscription se termine (voir OnboardingPage.tsx)
@@ -91,9 +101,23 @@ function AppContent() {
     return <PremiumPage />;
   }
 
-  // 📚 Mode apprentissage
-  if (showLearning) {
-    return <LearningPage onBack={() => setShowLearning(false)} />;
+  // 📚 Mode apprentissage (ou défi d'un camarade ouvert depuis un lien)
+  if (showLearning || challengeCode) {
+    return (
+      <LearningPage
+        onBack={() => {
+          setShowLearning(false);
+          setChallengeCode(null);
+        }}
+        challengeCode={challengeCode}
+        onChallengeLoaded={() => {
+          clearPendingChallenge();
+          removeChallengeFromUrl();
+          setShowLearning(true);
+          setChallengeCode(null);
+        }}
+      />
+    );
   }
 
   // 🏠 Dashboard principal
