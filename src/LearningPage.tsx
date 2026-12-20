@@ -128,7 +128,7 @@ function SummaryScreen() {
   const [summary, setSummary] = useState('');
   const [loading, setLoading] = useState(false);
   
-  const { canUse, usageCount, maxUsage, resetTime, incrementUsage, grantBonus } = useUsageLimit('summary');
+  const { canUse, usageCount, maxUsage, resetTime, incrementUsage, grantBonus, mode, bonusLeft, refreshUsage } = useUsageLimit('summary');
   const { incrementStat } = useStats();
   const { isPremium } = usePremium();
 
@@ -195,7 +195,8 @@ Règles impératives :
       setLoading(false);
     } catch (error) {
       console.error('Erreur:', error);
-      alert('Erreur lors de la génération. Réessayez.');
+      alert((error as any)?.status === 429 ? (error as Error).message : 'Erreur lors de la génération. Réessayez.');
+      refreshUsage();
       setLoading(false);
     }
   };
@@ -271,7 +272,7 @@ Règles impératives :
           <div style={{ fontSize: 14, color: '#9DB2D3', marginBottom: 20 }}>
             Réinitialisation à {resetTime}, ou passez à Premium pour continuer maintenant.
           </div>
-          <RewardedUnlock label="résumé" onGrant={grantBonus} />
+          <RewardedUnlock label="résumé" feature="summary" mode={mode} bonusLeft={bonusLeft} onGrant={grantBonus} onRefresh={refreshUsage} />
           <button
             onClick={() => window.location.href = '/premium'}
             style={{
@@ -413,7 +414,7 @@ function QuizScreen({ challengeCode, onChallengeLoaded }: { challengeCode?: stri
     return () => { cancelled = true; };
   }, [challengeCode]);
 
-  const { canUse, usageCount, maxUsage, resetTime, incrementUsage, grantBonus } = useUsageLimit('quiz');
+  const { canUse, usageCount, maxUsage, resetTime, incrementUsage, grantBonus, mode, bonusLeft, refreshUsage } = useUsageLimit('quiz');
   const { addQuizScore } = useStats();
   const { isPremium } = usePremium();
 
@@ -480,7 +481,8 @@ function QuizScreen({ challengeCode, onChallengeLoaded }: { challengeCode?: stri
       setLoading(false);
     } catch (error) {
       console.error('Erreur:', error);
-      alert('Erreur lors de la génération. Réessayez.');
+      alert((error as any)?.status === 429 ? (error as Error).message : 'Erreur lors de la génération. Réessayez.');
+      refreshUsage();
       setLoading(false);
     }
   };
@@ -626,7 +628,7 @@ function QuizScreen({ challengeCode, onChallengeLoaded }: { challengeCode?: stri
             <div style={{ fontSize: 14, color: '#9DB2D3', marginBottom: 20 }}>
               Réinitialisation à {resetTime}, ou passez à Premium pour continuer maintenant.
             </div>
-            <RewardedUnlock label="quiz" onGrant={grantBonus} />
+            <RewardedUnlock label="quiz" feature="quiz" mode={mode} bonusLeft={bonusLeft} onGrant={grantBonus} onRefresh={refreshUsage} />
             <button
               onClick={() => window.location.href = '/premium'}
               style={{
@@ -1202,7 +1204,7 @@ function ChatScreen() {
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const { canUse, usageCount, maxUsage, resetTime, incrementUsage, grantBonus } = useUsageLimit('chat');
+  const { canUse, usageCount, maxUsage, resetTime, incrementUsage, grantBonus, mode, bonusLeft, refreshUsage } = useUsageLimit('chat');
   const { isPremium } = usePremium();
 
   const handleFileUpload = (extractedText: string) => {
@@ -1258,6 +1260,8 @@ Sois clair et concis, va droit au but sans te répéter. ${courseContent ? `Voic
       setLoading(false);
     } catch (error) {
       console.error('Erreur:', error);
+      if ((error as any)?.status === 429) alert((error as Error).message);
+      refreshUsage();
       setLoading(false);
     }
   };
@@ -1373,7 +1377,7 @@ Sois clair et concis, va droit au but sans te répéter. ${courseContent ? `Voic
           <div style={{ fontSize: 14, color: '#9DB2D3', marginBottom: 18 }}>
             Réinitialisation à {resetTime}, ou passez à Premium pour continuer maintenant.
           </div>
-          <RewardedUnlock label="message" onGrant={grantBonus} />
+          <RewardedUnlock label="message" feature="chat" mode={mode} bonusLeft={bonusLeft} onGrant={grantBonus} onRefresh={refreshUsage} />
           <button
             onClick={() => window.location.href = '/premium'}
             style={{

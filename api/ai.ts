@@ -18,6 +18,21 @@ const MAX_TOKENS: Record<Feature, number> = { summary: 600, quiz: 2500, exam: 30
 const DAILY_CEILING_FREE = 30;
 const DAILY_CEILING_PREMIUM = 300;
 
+// Quota gratuit par fonction et par jour, compté par le serveur (voir supabase/quota_serveur.sql).
+// Les bonus pub (+2 par jour et par fonction) s'ajoutent à cette limite.
+const FREE_DAILY_LIMIT = 3;
+const QUOTA_FEATURES: Feature[] = ['summary', 'quiz', 'chat'];
+
+// La fonction SQL n'est pas encore installée : on garde l'ancien comportement (plafond seul)
+function isMissingFunction(error: { code?: string; message?: string } | null) {
+  if (!error) return false;
+  return (
+    error.code === 'PGRST202' ||
+    error.code === '42883' ||
+    /could not find the function|function .* does not exist/i.test(error.message || '')
+  );
+}
+
 const MAX_MESSAGES = 40;
 const MAX_TOTAL_CHARS = 60000;
 const ROLES = ['system', 'user', 'assistant'];
@@ -99,7 +114,39 @@ export default async function handler(req: Req, res: Res) {
     return res.status(429).json({ error: 'Limite quotidienne atteinte' });
   }
 
-  // 5) Appel à Groq avec la clé secrète du serveur
+  // 5) Quota gratuit du jour (3 + bonus), réservé AVANT l'appel et rendu si l'IA échoue
+  let quotaCharged = false;
+  if (!isPremium && QUOTA_FEATURES.includes(feature)) {
+    const { data: quotaOk, error: quotaError } = await supabase.rpc('consume_quota', {
+      p_user: userId,
+      p_day: today,
+      p_feature: feature,
+      p_free_limit: FREE_DAILY_LIMIT,
+    });
+    if (quotaError) {
+      if (!isMissingFunction(quotaError)) {
+        console.error('consume_quota:', quotaError.message);
+        return res.status(503).json({ error: 'Compteur indisponible, réessaie dans un instant' });
+      }
+      // SQL pas encore installé : le contrôle reste côté navigateur pour l'instant
+    } else if (!quotaOk) {
+      return res.status(429).json({
+        error: "Limite gratuite atteinte pour aujourd'hui. Regarde une pub pour un bonus ou passe à Premium.",
+        code: 'QUOTA',
+      });
+    } else {
+      quotaCharged = true;
+    }
+  }
+
+  const refund = async () => {
+    if (!quotaCharged) return;
+    quotaCharged = false;
+    const { error } = await supabase.rpc('refund_quota', { p_user: userId, p_day: today, p_feature: feature });
+    if (error) console.error('refund_quota:', error.message);
+  };
+
+  // 6) Appel à Groq avec la clé secrète du serveur
   try {
     const groqResponse = await fetch(GROQ_URL, {
       method: 'POST',
@@ -116,9 +163,11 @@ export default async function handler(req: Req, res: Res) {
       }),
     });
     const data = await groqResponse.json();
+    if (!groqResponse.ok) await refund();
     return res.status(groqResponse.status).json(data);
   } catch (error: any) {
     console.error('Groq:', error?.message);
+    await refund();
     return res.status(502).json({ error: 'Service IA injoignable' });
   }
 }

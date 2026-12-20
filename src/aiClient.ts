@@ -48,7 +48,9 @@ export async function callAI(feature: AIFeature, payload: AIPayload): Promise<an
 
   // Refus voulus du serveur (non connecté, Premium requis, limite atteinte) : on ne contourne pas.
   if (proxyResponse && [401, 403, 429].includes(proxyResponse.status)) {
-    throw new Error(await readError(proxyResponse));
+    const err: any = new Error(await readError(proxyResponse));
+    err.status = proxyResponse.status;
+    throw err;
   }
 
   // ─────────────────────────────────────────────────────────────────────────

@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { useAuth } from './AuthContext';
 import { supabase } from './supabase';
 import { DIRECT_LINK } from './adConfig';
+import { QuotaFeature, startServerBonus, claimServerBonus } from './quotaApi';
+import type { UsageMode } from './useUsageLimit';
 import { Emoji } from './Emoji'
 
 const WAIT_SECONDS = 30;
@@ -38,6 +40,7 @@ function addBonusUsed(userId: string | undefined, label: string) {
 interface Pending {
   startedAt: number;
   label: string;
+  requestId?: string; // mode serveur : identifiant de la demande de bonus
 }
 const pendingKey = (userId?: string) => `bonus_pending_${userId}`;
 function readPending(userId?: string): Pending | null {
@@ -65,8 +68,13 @@ function clearPending(userId?: string) {
 
 interface Props {
   label: string; // ex: "résumé", "quiz", "message"
-  // Renvoie false si le bonus n'a pas pu être enregistré (on pourra alors réessayer)
+  feature: QuotaFeature;
+  mode: UsageMode;
+  bonusLeft?: number; // mode serveur : bonus encore disponibles aujourd'hui
+  // Ancien mode : renvoie false si le bonus n'a pas pu être enregistré (on pourra alors réessayer)
   onGrant: () => Promise<void | boolean>;
+  // Mode serveur : relit le compteur après un bonus accordé
+  onRefresh: () => Promise<void>;
 }
 
 /**
@@ -76,7 +84,7 @@ interface Props {
  * s'active automatiquement à son retour une fois les 30 s écoulées.
  * Le temps écoulé est mesuré, mais on ne peut pas prouver que la pub a été regardée.
  */
-export default function RewardedUnlock({ label, onGrant }: Props) {
+export default function RewardedUnlock({ label, feature, mode, bonusLeft, onGrant, onRefresh }: Props) {
   const { user } = useAuth();
   const uid = user?.id;
 
@@ -88,7 +96,8 @@ export default function RewardedUnlock({ label, onGrant }: Props) {
   const startRef = useRef(0);
   const claimingRef = useRef(false);
 
-  const remaining = Math.max(0, MAX_BONUS_PER_DAY - used);
+  const serverMode = mode === 'server';
+  const remaining = serverMode ? Math.max(0, bonusLeft ?? 0) : Math.max(0, MAX_BONUS_PER_DAY - used);
 
   useEffect(() => {
     setUsed(bonusUsed(uid, label));
@@ -100,8 +109,61 @@ export default function RewardedUnlock({ label, onGrant }: Props) {
     claimingRef.current = true;
 
     const pending = readPending(uid);
-    clearPending(uid);
     if (!pending) return; // déjà crédité
+
+    // ── Mode serveur : c'est le serveur qui vérifie le délai et le maximum du jour ──
+    if (pending.requestId) {
+      const r = await claimServerBonus(pending.requestId);
+
+      if (r.result === 'ok') {
+        clearPending(uid);
+        setError('');
+        setOpen(false);
+        await onRefresh();
+        if (announce) {
+          try {
+            await supabase.from('notifications').insert({
+              user_id: uid,
+              type: 'info',
+              title: '🎁 Bonus activé',
+              message: `+1 ${label} offert grâce à la pub.`,
+            });
+          } catch {
+            /* notification facultative */
+          }
+        }
+        return;
+      }
+      if (r.result === 'too_early') {
+        // Le serveur n'a pas encore atteint 30 s : on reprend le compte à rebours là où il en est
+        claimingRef.current = false;
+        startRef.current = Date.now() - (WAIT_SECONDS - r.secondsLeft) * 1000;
+        setPhase('waiting');
+        setOpen(true);
+        return;
+      }
+      if (r.result === 'error') {
+        // Connexion instable : on garde la demande pour réessayer
+        claimingRef.current = false;
+        setError("Connexion instable : ton bonus n'a pas pu être activé. Touche « Réessayer ».");
+        setPhase('done');
+        setOpen(true);
+        return;
+      }
+      // used / expired / unknown / limit : définitif
+      clearPending(uid);
+      setOpen(false);
+      setError(
+        r.result === 'limit'
+          ? 'Tu as déjà utilisé tous tes bonus du jour.'
+          : 'Ce bonus a expiré. Relance une pub pour en gagner un.'
+      );
+      await onRefresh();
+      return;
+    }
+
+    // ── Ancien mode (compteur dans le navigateur) ──
+    clearPending(uid);
     if (bonusUsed(uid, label) >= MAX_BONUS_PER_DAY) return;
 
     addBonusUsed(uid, label);
@@ -139,9 +201,14 @@ export default function RewardedUnlock({ label, onGrant }: Props) {
 
   // Retour dans l'app (après un départ ou un rechargement) avec une demande en cours.
   useEffect(() => {
-    if (!uid) return;
+    if (!uid || mode === 'unknown') return;
     const pending = readPending(uid);
     if (!pending || pending.label !== label) return;
+    // Une demande sans identifiant serveur n'a plus de sens en mode serveur
+    if (serverMode && !pending.requestId) {
+      clearPending(uid);
+      return;
+    }
 
     const elapsed = Date.now() - pending.startedAt;
     if (elapsed > PENDING_MAX_AGE_MS) {
@@ -155,7 +222,7 @@ export default function RewardedUnlock({ label, onGrant }: Props) {
       setPhase('waiting');
       setOpen(true);
     }
-  }, [uid]);
+  }, [uid, mode]);
 
   // Compte à rebours basé sur l'heure réelle (robuste quand l'onglet est en pause).
   useEffect(() => {
@@ -181,13 +248,34 @@ export default function RewardedUnlock({ label, onGrant }: Props) {
     if (!uid) return;
     startRef.current = Date.now();
     claimingRef.current = false;
-    writePending(uid, { startedAt: startRef.current, label });
+    if (!serverMode) writePending(uid, { startedAt: startRef.current, label });
     setError('');
     setSecondsLeft(WAIT_SECONDS);
     setPhase('waiting');
     setOpen(true);
     // Doit être appelé directement dans le clic, sinon le navigateur bloque la fenêtre.
     window.open(DIRECT_LINK, '_blank', 'noopener,noreferrer');
+
+    if (serverMode) {
+      // Le serveur note l'heure de départ ; le compte à rebours repart de cet instant
+      startServerBonus(feature).then(async (r) => {
+        if (r.kind === 'ok') {
+          startRef.current = Date.now();
+          writePending(uid, { startedAt: startRef.current, label, requestId: r.id });
+        } else if (r.kind === 'legacy') {
+          writePending(uid, { startedAt: startRef.current, label });
+        } else if (r.kind === 'limit') {
+          clearPending(uid);
+          setOpen(false);
+          setError('Tu as déjà utilisé tous tes bonus du jour.');
+          await onRefresh();
+        } else {
+          clearPending(uid);
+          setOpen(false);
+          setError('Connexion impossible pour le moment. Réessaie dans un instant.');
+        }
+      });
+    }
   };
 
   const cancel = () => {
@@ -221,6 +309,9 @@ export default function RewardedUnlock({ label, onGrant }: Props) {
             <div style={{ fontSize: 11, color: '#8AA0C4', marginTop: 6 }}>
               {remaining} bonus restant{remaining > 1 ? 's' : ''} aujourd'hui
             </div>
+            {error && !open && (
+              <div style={{ fontSize: 12, color: '#ff6b6b', marginTop: 8 }}>{error}</div>
+            )}
           </>
         ) : (
           <div style={{ fontSize: 13, color: '#9DB2D3' }}>
