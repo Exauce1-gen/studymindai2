@@ -62,7 +62,7 @@ export default function AdSlot({ maxWidth, minHeight, mount }: AdSlotProps) {
     <div ref={wrapperRef} style={{ margin: '32px auto 0', maxWidth }}>
       <div style={{
         fontSize: 11,
-        color: '#8AA0C4',
+        color: 'var(--sm-text-3)',
         textAlign: 'center',
         letterSpacing: 1,
         marginBottom: 6

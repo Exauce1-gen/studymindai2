@@ -122,8 +122,8 @@ export default function FileUpload({
     <div style={{
       marginBottom: 20,
       padding: 20,
-      background: '#10264A',
-      border: '2px dashed #1D3560',
+      background: 'var(--sm-inner)',
+      border: '2px dashed var(--sm-border)',
       borderRadius: 12,
       textAlign: 'center'
     }}>
@@ -143,7 +143,7 @@ export default function FileUpload({
           alignItems: 'center',
           gap: 12,
           padding: '14px 28px',
-          background: uploading ? '#444' : 'linear-gradient(135deg, #0B8F63, #0D9488)',
+          background: uploading ? 'var(--sm-disabled)' : 'linear-gradient(135deg, #0B8F63, #0D9488)',
           border: 'none',
           borderRadius: 12,
           color: '#fff',
@@ -169,7 +169,7 @@ export default function FileUpload({
         <div style={{
           marginTop: 12,
           fontSize: 13,
-          color: '#34D399',
+          color: 'var(--sm-accent)',
           fontWeight: 600
         }}>
           <Emoji e="✅" /> {fileName}
@@ -180,16 +180,16 @@ export default function FileUpload({
         <div style={{
           marginTop: 10,
           padding: 12,
-          background: '#0F2444',
-          border: '1px solid #1D3560',
+          background: 'var(--sm-card)',
+          border: '1px solid var(--sm-border)',
           borderRadius: 8,
           textAlign: 'left',
           fontSize: 12,
-          color: '#9DB2D3',
+          color: 'var(--sm-text-2)',
           maxHeight: 100,
           overflow: 'auto'
         }}>
-          <strong style={{ color: '#10B981' }}>Aperçu du texte capturé :</strong>
+          <strong style={{ color: 'var(--sm-accent)' }}>Aperçu du texte capturé :</strong>
           <br />
           {extractedPreview}...
         </div>
@@ -200,9 +200,9 @@ export default function FileUpload({
           marginTop: 12,
           padding: 12,
           background: 'rgba(255,107,107,0.1)',
-          border: '1px solid #ff6b6b',
+          border: '1px solid var(--sm-danger)',
           borderRadius: 8,
-          color: '#ff6b6b',
+          color: 'var(--sm-danger)',
           fontSize: 13
         }}>
           <Emoji e="❌" /> {error}
@@ -212,7 +212,7 @@ export default function FileUpload({
       <p style={{
         marginTop: 12,
         fontSize: 12,
-        color: '#9DB2D3'
+        color: 'var(--sm-text-2)'
       }}>
         PDF accepté • Max {maxSizeMB}MB
       </p>

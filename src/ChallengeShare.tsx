@@ -46,9 +46,9 @@ export default function ChallengeShare({
   let verdict: { text: string; color: string } | null = null;
   if (versus && versus.score !== null) {
     const diff = Math.round((score - versus.score) * 10) / 10;
-    if (diff > 0) verdict = { text: `Tu as battu ${versus.name} de ${formatScore(diff)} point${diff > 1 ? 's' : ''} !`, color: '#34D399' };
-    else if (diff === 0) verdict = { text: `Égalité parfaite avec ${versus.name} !`, color: '#F6C945' };
-    else verdict = { text: `Il te manque ${formatScore(-diff)} point${-diff > 1 ? 's' : ''} pour battre ${versus.name}. Retente ta chance !`, color: '#ff6b6b' };
+    if (diff > 0) verdict = { text: `Tu as battu ${versus.name} de ${formatScore(diff)} point${diff > 1 ? 's' : ''} !`, color: 'var(--sm-accent)' };
+    else if (diff === 0) verdict = { text: `Égalité parfaite avec ${versus.name} !`, color: 'var(--sm-yellow-text)' };
+    else verdict = { text: `Il te manque ${formatScore(-diff)} point${-diff > 1 ? 's' : ''} pour battre ${versus.name}. Retente ta chance !`, color: 'var(--sm-danger)' };
   }
 
   // Classement : les 5 premiers, plus ta place si tu es plus bas
@@ -68,16 +68,16 @@ export default function ChallengeShare({
           padding: '8px 12px',
           borderRadius: 8,
           background: me ? 'rgba(16,185,129,0.15)' : 'transparent',
-          border: me ? '1px solid rgba(52,211,153,0.5)' : '1px solid transparent',
-          color: '#F2F7FF',
+          border: me ? '1px solid rgba(var(--sm-accent-rgb), 0.5)' : '1px solid transparent',
+          color: 'var(--sm-text)',
           fontSize: 14,
         }}
       >
-        <span style={{ width: 26, fontWeight: 800, color: i === 0 ? '#F6C945' : '#9DB2D3' }}>
+        <span style={{ width: 26, fontWeight: 800, color: i === 0 ? 'var(--sm-yellow-text)' : 'var(--sm-text-2)' }}>
           {i === 0 ? <Emoji e="🏆" /> : `${i + 1}.`}
         </span>
         <span style={{ flex: 1, fontWeight: me ? 800 : 500 }}>{me ? 'Toi' : r.player_name}</span>
-        <span style={{ fontWeight: 800, color: '#34D399' }}>{formatScore(r.score)}/20</span>
+        <span style={{ fontWeight: 800, color: 'var(--sm-accent)' }}>{formatScore(r.score)}/20</span>
       </div>
     );
   };
@@ -87,8 +87,8 @@ export default function ChallengeShare({
       style={{
         marginTop: 24,
         padding: 24,
-        background: '#0F2444',
-        border: '1px solid #1D3560',
+        background: 'var(--sm-card)',
+        border: '1px solid var(--sm-border)',
         borderRadius: 12,
       }}
     >
@@ -100,23 +100,23 @@ export default function ChallengeShare({
 
       {ranking.length >= 2 && (
         <div style={{ marginBottom: 22 }}>
-          <div style={{ fontSize: 15, fontWeight: 800, color: '#F2F7FF', marginBottom: 8 }}>
+          <div style={{ fontSize: 15, fontWeight: 800, color: 'var(--sm-text)', marginBottom: 8 }}>
             <Emoji e="🏆" /> Classement du défi
           </div>
           {top.map((r, i) => row(r, i))}
           {showMyRow && (
             <>
-              <div style={{ textAlign: 'center', color: '#9DB2D3', fontSize: 12 }}>…</div>
+              <div style={{ textAlign: 'center', color: 'var(--sm-text-2)', fontSize: 12 }}>…</div>
               {row(ranking[myIndex], myIndex)}
             </>
           )}
         </div>
       )}
 
-      <h3 style={{ fontSize: 18, fontWeight: 800, color: '#F2F7FF', marginBottom: 6, textAlign: 'center' }}>
+      <h3 style={{ fontSize: 18, fontWeight: 800, color: 'var(--sm-text)', marginBottom: 6, textAlign: 'center' }}>
         <Emoji e="🎯" /> Défie un camarade !
       </h3>
-      <p style={{ fontSize: 13, color: '#9DB2D3', textAlign: 'center', marginBottom: 16 }}>
+      <p style={{ fontSize: 13, color: 'var(--sm-text-2)', textAlign: 'center', marginBottom: 16 }}>
         Il joue le même quiz que toi. Qui aura la meilleure note ?
       </p>
 
@@ -124,9 +124,9 @@ export default function ChallengeShare({
         <div
           style={{
             padding: '14px 24px',
-            background: '#1D3560',
+            background: 'var(--sm-border)',
             borderRadius: 10,
-            color: '#9DB2D3',
+            color: 'var(--sm-text-2)',
             fontSize: 15,
             fontWeight: 700,
             textAlign: 'center',
@@ -161,7 +161,7 @@ export default function ChallengeShare({
       )}
 
       {state === 'failed' && (
-        <p style={{ fontSize: 12, color: '#9DB2D3', textAlign: 'center', marginTop: 10 }}>
+        <p style={{ fontSize: 12, color: 'var(--sm-text-2)', textAlign: 'center', marginTop: 10 }}>
           Le lien direct vers ce quiz n'a pas pu être créé : le message invite ton ami à essayer StudyMind AI.
         </p>
       )}
@@ -173,7 +173,7 @@ export default function ChallengeShare({
             style={{
               background: 'none',
               border: 'none',
-              color: copied ? '#34D399' : '#9DB2D3',
+              color: copied ? 'var(--sm-accent)' : 'var(--sm-text-2)',
               cursor: 'pointer',
               fontSize: 13,
               textDecoration: 'underline',

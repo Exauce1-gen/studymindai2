@@ -10,6 +10,7 @@ import RewardedUnlock from './RewardedUnlock';
 import { callAI } from './aiClient';
 import { Emoji, Rich } from './Emoji'
 import ChallengeShare from './ChallengeShare';
+import ThemeToggle from './ThemeToggle';
 import {
   SharedQuiz, RankRow, fetchChallenge, createChallenge, saveAttempt, fetchRanking,
   cleanLabel, formatScore
@@ -39,7 +40,7 @@ export default function LearningPage({ onBack, challengeCode, onChallengeLoaded 
   const visibleTabs = tabs.filter(t => !HIDDEN_TABS.includes(t.id));
 
   return (
-    <div style={{ minHeight: '100vh', background: '#0A1A33', padding: 20 }}>
+    <div style={{ minHeight: '100vh', background: 'var(--sm-bg)', padding: 20 }}>
       {/* Header avec bouton retour */}
       <div style={{
         maxWidth: 1200,
@@ -53,10 +54,10 @@ export default function LearningPage({ onBack, challengeCode, onChallengeLoaded 
           onClick={onBack}
           style={{
             padding: '12px 24px',
-            background: '#10264A',
-            border: '1px solid #1D3560',
+            background: 'var(--sm-inner)',
+            border: '1px solid var(--sm-border)',
             borderRadius: 12,
-            color: '#9DB2D3',
+            color: 'var(--sm-text-2)',
             fontSize: 15,
             fontWeight: 600,
             cursor: 'pointer'
@@ -68,10 +69,12 @@ export default function LearningPage({ onBack, challengeCode, onChallengeLoaded 
         <div style={{
           fontSize: 18,
           fontWeight: 700,
-          color: '#F2F7FF'
+          color: 'var(--sm-text)'
         }}>
           Bonjour {userProfile?.first_name || 'Étudiant'} <Emoji e="👋" />
         </div>
+
+        <ThemeToggle />
       </div>
 
       {/* Tabs */}
@@ -89,10 +92,10 @@ export default function LearningPage({ onBack, challengeCode, onChallengeLoaded 
             onClick={() => setActiveTab(tab.id)}
             style={{
               padding: '14px 24px',
-              background: activeTab === tab.id ? 'linear-gradient(135deg, #0B8F63, #0D9488)' : '#10264A',
-              border: activeTab === tab.id ? 'none' : '1px solid #1D3560',
+              background: activeTab === tab.id ? 'linear-gradient(135deg, #0B8F63, #0D9488)' : 'var(--sm-inner)',
+              border: activeTab === tab.id ? 'none' : '1px solid var(--sm-border)',
               borderRadius: 12,
-              color: activeTab === tab.id ? '#fff' : '#9DB2D3',
+              color: activeTab === tab.id ? '#fff' : 'var(--sm-text-2)',
               fontSize: 15,
               fontWeight: 700,
               cursor: 'pointer',
@@ -203,15 +206,15 @@ Règles impératives :
 
   return (
     <div style={{
-      background: '#0F2444',
-      border: '1px solid #1D3560',
+      background: 'var(--sm-card)',
+      border: '1px solid var(--sm-border)',
       borderRadius: 16,
       padding: 32
     }}>
-      <h2 style={{ fontSize: 28, fontWeight: 800, color: '#F2F7FF', marginBottom: 8 }}>
+      <h2 style={{ fontSize: 28, fontWeight: 800, color: 'var(--sm-text)', marginBottom: 8 }}>
         <Emoji e="✨" /> Générateur de Résumés
       </h2>
-      <p style={{ color: '#9DB2D3', marginBottom: 24, fontSize: 15 }}>
+      <p style={{ color: 'var(--sm-text-2)', marginBottom: 24, fontSize: 15 }}>
         Collez votre cours ou importez un PDF, et obtenez un résumé clair en quelques secondes
       </p>
 
@@ -221,18 +224,18 @@ Règles impératives :
           marginBottom: 20,
           padding: 16,
           background: canUse ? 'rgba(16,185,129,0.1)' : 'rgba(59,130,246,0.1)',
-          border: `1px solid ${canUse ? '#10B981' : '#34D399'}`,
+          border: `1px solid ${canUse ? '#10B981' : 'var(--sm-accent)'}`,
           borderRadius: 12,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between'
         }}>
           <div>
-            <div style={{ fontSize: 14, color: canUse ? '#10B981' : '#34D399', fontWeight: 700 }}>
+            <div style={{ fontSize: 14, color: canUse ? 'var(--sm-accent)' : 'var(--sm-accent)', fontWeight: 700 }}>
               {canUse ? `${usageCount}/${maxUsage} résumés utilisés aujourd'hui` : <><Emoji e="⚠" />{' Limite gratuite atteinte'}</>}
             </div>
             {!canUse && (
-              <div style={{ fontSize: 13, color: '#9DB2D3', marginTop: 4 }}>
+              <div style={{ fontSize: 13, color: 'var(--sm-text-2)', marginTop: 4 }}>
                 Réinitialisation à {resetTime}
               </div>
             )}
@@ -259,17 +262,17 @@ Règles impératives :
         /* Zone de saisie verrouillée : limite gratuite atteinte */
         <div style={{
           padding: 40,
-          background: '#10264A',
-          border: '2px dashed #34D399',
+          background: 'var(--sm-inner)',
+          border: '2px dashed var(--sm-accent)',
           borderRadius: 12,
           textAlign: 'center',
           marginBottom: 20
         }}>
           <div style={{ fontSize: 40, marginBottom: 16 }}><Emoji e="🔒" /></div>
-          <div style={{ fontSize: 17, fontWeight: 700, color: '#34D399', marginBottom: 8 }}>
+          <div style={{ fontSize: 17, fontWeight: 700, color: 'var(--sm-accent)', marginBottom: 8 }}>
             Limite gratuite atteinte ({maxUsage}/{maxUsage} résumés aujourd'hui)
           </div>
-          <div style={{ fontSize: 14, color: '#9DB2D3', marginBottom: 20 }}>
+          <div style={{ fontSize: 14, color: 'var(--sm-text-2)', marginBottom: 20 }}>
             Réinitialisation à {resetTime}, ou passez à Premium pour continuer maintenant.
           </div>
           <RewardedUnlock label="résumé" feature="summary" mode={mode} bonusLeft={bonusLeft} onGrant={grantBonus} onRefresh={refreshUsage} />
@@ -303,10 +306,10 @@ Règles impératives :
               width: '100%',
               minHeight: 200,
               padding: 16,
-              background: '#10264A',
-              border: '1px solid #1D3560',
+              background: 'var(--sm-inner)',
+              border: '1px solid var(--sm-border)',
               borderRadius: 12,
-              color: '#fff',
+              color: 'var(--sm-text)',
               fontSize: 15,
               fontFamily: 'inherit',
               resize: 'vertical',
@@ -322,7 +325,7 @@ Règles impératives :
             style={{
               width: '100%',
               padding: 16,
-              background: (loading || !courseContent.trim()) ? '#444' : 'linear-gradient(135deg, #0B8F63, #0D9488)',
+              background: (loading || !courseContent.trim()) ? 'var(--sm-disabled)' : 'linear-gradient(135deg, #0B8F63, #0D9488)',
               border: 'none',
               borderRadius: 12,
               color: '#fff',
@@ -341,16 +344,16 @@ Règles impératives :
       {summary && (
         <div style={{
           padding: 24,
-          background: '#10264A',
-          border: '1px solid #34D399',
+          background: 'var(--sm-inner)',
+          border: '1px solid var(--sm-accent)',
           borderRadius: 12,
           marginTop: 20
         }}>
-          <h3 style={{ fontSize: 20, fontWeight: 700, color: '#34D399', marginBottom: 16 }}>
+          <h3 style={{ fontSize: 20, fontWeight: 700, color: 'var(--sm-accent)', marginBottom: 16 }}>
             <Emoji e="📄" /> Votre Résumé
           </h3>
           <div style={{
-            color: '#F2F7FF',
+            color: 'var(--sm-text)',
             fontSize: 15,
             lineHeight: 1.8
           }}>
@@ -545,15 +548,15 @@ function QuizScreen({ challengeCode, onChallengeLoaded }: { challengeCode?: stri
 
   return (
     <div style={{
-      background: '#0F2444',
-      border: '1px solid #1D3560',
+      background: 'var(--sm-card)',
+      border: '1px solid var(--sm-border)',
       borderRadius: 16,
       padding: 32
     }}>
-      <h2 style={{ fontSize: 28, fontWeight: 800, color: '#F2F7FF', marginBottom: 8 }}>
+      <h2 style={{ fontSize: 28, fontWeight: 800, color: 'var(--sm-text)', marginBottom: 8 }}>
         <Emoji e="🎯" /> Générateur de Quiz
       </h2>
-      <p style={{ color: '#9DB2D3', marginBottom: 24, fontSize: 15 }}>
+      <p style={{ color: 'var(--sm-text-2)', marginBottom: 24, fontSize: 15 }}>
         Créez un quiz personnalisé pour tester vos connaissances
       </p>
 
@@ -562,9 +565,9 @@ function QuizScreen({ challengeCode, onChallengeLoaded }: { challengeCode?: stri
           padding: 12,
           marginBottom: 20,
           background: 'rgba(255,107,107,0.1)',
-          border: '1px solid #ff6b6b',
+          border: '1px solid var(--sm-danger)',
           borderRadius: 8,
-          color: '#ff6b6b',
+          color: 'var(--sm-danger)',
           fontSize: 14
         }}>
           {challengeError}
@@ -577,18 +580,18 @@ function QuizScreen({ challengeCode, onChallengeLoaded }: { challengeCode?: stri
           marginBottom: 20,
           padding: 16,
           background: canUse ? 'rgba(16,185,129,0.1)' : 'rgba(59,130,246,0.1)',
-          border: `1px solid ${canUse ? '#10B981' : '#34D399'}`,
+          border: `1px solid ${canUse ? '#10B981' : 'var(--sm-accent)'}`,
           borderRadius: 12,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between'
         }}>
           <div>
-            <div style={{ fontSize: 14, color: canUse ? '#10B981' : '#34D399', fontWeight: 700 }}>
+            <div style={{ fontSize: 14, color: canUse ? 'var(--sm-accent)' : 'var(--sm-accent)', fontWeight: 700 }}>
               {canUse ? `${usageCount}/${maxUsage} quiz utilisés aujourd'hui` : <><Emoji e="⚠" />{' Limite gratuite atteinte'}</>}
             </div>
             {!canUse && (
-              <div style={{ fontSize: 13, color: '#9DB2D3', marginTop: 4 }}>
+              <div style={{ fontSize: 13, color: 'var(--sm-text-2)', marginTop: 4 }}>
                 Réinitialisation à {resetTime}
               </div>
             )}
@@ -616,16 +619,16 @@ function QuizScreen({ challengeCode, onChallengeLoaded }: { challengeCode?: stri
           /* Zone de saisie verrouillée : limite gratuite atteinte */
           <div style={{
             padding: 40,
-            background: '#10264A',
-            border: '2px dashed #34D399',
+            background: 'var(--sm-inner)',
+            border: '2px dashed var(--sm-accent)',
             borderRadius: 12,
             textAlign: 'center'
           }}>
             <div style={{ fontSize: 40, marginBottom: 16 }}><Emoji e="🔒" /></div>
-            <div style={{ fontSize: 17, fontWeight: 700, color: '#34D399', marginBottom: 8 }}>
+            <div style={{ fontSize: 17, fontWeight: 700, color: 'var(--sm-accent)', marginBottom: 8 }}>
               Limite gratuite atteinte ({maxUsage}/{maxUsage} quiz aujourd'hui)
             </div>
-            <div style={{ fontSize: 14, color: '#9DB2D3', marginBottom: 20 }}>
+            <div style={{ fontSize: 14, color: 'var(--sm-text-2)', marginBottom: 20 }}>
               Réinitialisation à {resetTime}, ou passez à Premium pour continuer maintenant.
             </div>
             <RewardedUnlock label="quiz" feature="quiz" mode={mode} bonusLeft={bonusLeft} onGrant={grantBonus} onRefresh={refreshUsage} />
@@ -659,10 +662,10 @@ function QuizScreen({ challengeCode, onChallengeLoaded }: { challengeCode?: stri
               width: '100%',
               minHeight: 200,
               padding: 16,
-              background: '#10264A',
-              border: '1px solid #1D3560',
+              background: 'var(--sm-inner)',
+              border: '1px solid var(--sm-border)',
               borderRadius: 12,
-              color: '#fff',
+              color: 'var(--sm-text)',
               fontSize: 15,
               fontFamily: 'inherit',
               resize: 'vertical',
@@ -678,7 +681,7 @@ function QuizScreen({ challengeCode, onChallengeLoaded }: { challengeCode?: stri
             style={{
               width: '100%',
               padding: 16,
-              background: (loading || !courseContent.trim()) ? '#444' : 'linear-gradient(135deg, #0B8F63, #0D9488)',
+              background: (loading || !courseContent.trim()) ? 'var(--sm-disabled)' : 'linear-gradient(135deg, #0B8F63, #0D9488)',
               border: 'none',
               borderRadius: 12,
               color: '#fff',
@@ -700,15 +703,15 @@ function QuizScreen({ challengeCode, onChallengeLoaded }: { challengeCode?: stri
               background: 'rgba(59,130,246,0.12)',
               border: '1px solid rgba(96,165,250,0.5)',
               borderRadius: 12,
-              color: '#F2F7FF'
+              color: 'var(--sm-text)'
             }}>
               <div style={{ fontWeight: 800, fontSize: 16, marginBottom: 4 }}>
                 <Emoji e="🎯" /> Défi de {challenge.creator_name}
               </div>
-              <div style={{ fontSize: 14, color: '#9DB2D3' }}>
+              <div style={{ fontSize: 14, color: 'var(--sm-text-2)' }}>
                 {challenge.title || 'Quiz'}{challenge.subject ? ` · ${challenge.subject}` : ''}
                 {challenge.creator_score !== null && (
-                  <> {' — score à battre : '}<strong style={{ color: '#F6C945' }}>{formatScore(challenge.creator_score)}/20</strong></>
+                  <> {' — score à battre : '}<strong style={{ color: 'var(--sm-yellow-text)' }}>{formatScore(challenge.creator_score)}/20</strong></>
                 )}
               </div>
             </div>
@@ -719,15 +722,15 @@ function QuizScreen({ challengeCode, onChallengeLoaded }: { challengeCode?: stri
             {quiz.questions.map((q: any, i: number) => (
               <div key={i} style={{
                 padding: 24,
-                background: '#10264A',
-                border: '1px solid #1D3560',
+                background: 'var(--sm-inner)',
+                border: '1px solid var(--sm-border)',
                 borderRadius: 12,
                 marginBottom: 16
               }}>
                 <div style={{
                   fontSize: 16,
                   fontWeight: 700,
-                  color: '#F2F7FF',
+                  color: 'var(--sm-text)',
                   marginBottom: 16
                 }}>
                   {i + 1}. {q.question}
@@ -742,8 +745,8 @@ function QuizScreen({ challengeCode, onChallengeLoaded }: { challengeCode?: stri
                         alignItems: 'center',
                         gap: 12,
                         padding: 14,
-                        background: userAnswers[i] === key ? 'rgba(16,185,129,0.18)' : '#0F2444',
-                        border: userAnswers[i] === key ? '2px solid #34D399' : '1px solid #1D3560',
+                        background: userAnswers[i] === key ? 'rgba(16,185,129,0.18)' : 'var(--sm-card)',
+                        border: userAnswers[i] === key ? '2px solid var(--sm-accent)' : '1px solid var(--sm-border)',
                         borderRadius: 8,
                         cursor: 'pointer',
                         transition: 'all 0.2s'
@@ -759,8 +762,8 @@ function QuizScreen({ challengeCode, onChallengeLoaded }: { challengeCode?: stri
                         style={{ cursor: 'pointer' }}
                       />
                       <span style={{
-                        color: showResults && key === q.correct ? '#10B981' : 
-                               showResults && userAnswers[i] === key && key !== q.correct ? '#ff6b6b' : '#F2F7FF',
+                        color: showResults && key === q.correct ? 'var(--sm-accent)' : 
+                               showResults && userAnswers[i] === key && key !== q.correct ? 'var(--sm-danger)' : 'var(--sm-text)',
                         fontSize: 15
                       }}>
                         {key}. {value}
@@ -782,7 +785,7 @@ function QuizScreen({ challengeCode, onChallengeLoaded }: { challengeCode?: stri
               style={{
                 width: '100%',
                 padding: 16,
-                background: Object.keys(userAnswers).length !== quiz.questions.length ? '#444' : 'linear-gradient(135deg, #0B8F63, #0D9488)',
+                background: Object.keys(userAnswers).length !== quiz.questions.length ? 'var(--sm-disabled)' : 'linear-gradient(135deg, #0B8F63, #0D9488)',
                 border: 'none',
                 borderRadius: 12,
                 color: '#fff',
@@ -797,17 +800,17 @@ function QuizScreen({ challengeCode, onChallengeLoaded }: { challengeCode?: stri
             <div style={{
               padding: 24,
               background: 'linear-gradient(135deg, rgba(16,185,129,0.12), rgba(16,185,129,0.1))',
-              border: '2px solid #34D399',
+              border: '2px solid var(--sm-accent)',
               borderRadius: 12,
               textAlign: 'center'
             }}>
               <div style={{ fontSize: 48, marginBottom: 16 }}>
                 {calculateScore() >= 7 ? <Emoji e="🎉" /> : calculateScore() >= 5 ? <Emoji e="👍" /> : <Emoji e="📚" />}
               </div>
-              <div style={{ fontSize: 32, fontWeight: 900, color: '#34D399', marginBottom: 8 }}>
+              <div style={{ fontSize: 32, fontWeight: 900, color: 'var(--sm-accent)', marginBottom: 8 }}>
                 {calculateScore()}/{quiz.questions.length}
               </div>
-              <div style={{ fontSize: 18, color: '#F2F7FF', marginBottom: 20 }}>
+              <div style={{ fontSize: 18, color: 'var(--sm-text)', marginBottom: 20 }}>
                 {calculateScore() >= 7 ? 'Excellent !' : calculateScore() >= 5 ? 'Bien !' : 'Continue à réviser !'}
               </div>
               <button
@@ -819,10 +822,10 @@ function QuizScreen({ challengeCode, onChallengeLoaded }: { challengeCode?: stri
                 }}
                 style={{
                   padding: '12px 24px',
-                  background: '#10264A',
-                  border: '1px solid #1D3560',
+                  background: 'var(--sm-inner)',
+                  border: '1px solid var(--sm-border)',
                   borderRadius: 8,
-                  color: '#9DB2D3',
+                  color: 'var(--sm-text-2)',
                   fontSize: 15,
                   fontWeight: 600,
                   cursor: 'pointer'
@@ -868,17 +871,17 @@ function ExamScreen() {
   if (!isPremium) {
     return (
       <div style={{
-        background: '#0F2444',
-        border: '1px solid #1D3560',
+        background: 'var(--sm-card)',
+        border: '1px solid var(--sm-border)',
         borderRadius: 16,
         padding: 48,
         textAlign: 'center'
       }}>
         <div style={{ fontSize: 56, marginBottom: 20 }}><Emoji e="🔒" /></div>
-        <h2 style={{ fontSize: 28, fontWeight: 800, color: '#F2F7FF', marginBottom: 12 }}>
+        <h2 style={{ fontSize: 28, fontWeight: 800, color: 'var(--sm-text)', marginBottom: 12 }}>
           Examens type BAC/BEPC
         </h2>
-        <p style={{ color: '#9DB2D3', marginBottom: 28, fontSize: 15, maxWidth: 480, margin: '0 auto 28px' }}>
+        <p style={{ color: 'var(--sm-text-2)', marginBottom: 28, fontSize: 15, maxWidth: 480, margin: '0 auto 28px' }}>
           Les examens complets sont une fonctionnalité exclusive à l'abonnement Premium.
           Passez à Premium pour générer des examens illimités dans toutes les matières.
         </p>
@@ -987,15 +990,15 @@ function ExamScreen() {
 
   return (
     <div style={{
-      background: '#0F2444',
-      border: '1px solid #1D3560',
+      background: 'var(--sm-card)',
+      border: '1px solid var(--sm-border)',
       borderRadius: 16,
       padding: 32
     }}>
-      <h2 style={{ fontSize: 28, fontWeight: 800, color: '#F2F7FF', marginBottom: 8 }}>
+      <h2 style={{ fontSize: 28, fontWeight: 800, color: 'var(--sm-text)', marginBottom: 8 }}>
         <Emoji e="📝" /> Examens Type BAC/BEPC
       </h2>
-      <p style={{ color: '#9DB2D3', marginBottom: 24, fontSize: 15 }}>
+      <p style={{ color: 'var(--sm-text-2)', marginBottom: 24, fontSize: 15 }}>
         Entraînez-vous avec des épreuves réalistes
       </p>
 
@@ -1013,10 +1016,10 @@ function ExamScreen() {
                 onClick={() => setSelectedSubject(subject.id)}
                 style={{
                   padding: 20,
-                  background: selectedSubject === subject.id ? 'rgba(16,185,129,0.18)' : '#10264A',
-                  border: selectedSubject === subject.id ? '2px solid #34D399' : '1px solid #1D3560',
+                  background: selectedSubject === subject.id ? 'rgba(16,185,129,0.18)' : 'var(--sm-inner)',
+                  border: selectedSubject === subject.id ? '2px solid var(--sm-accent)' : '1px solid var(--sm-border)',
                   borderRadius: 12,
-                  color: selectedSubject === subject.id ? '#34D399' : '#F2F7FF',
+                  color: selectedSubject === subject.id ? 'var(--sm-accent)' : 'var(--sm-text)',
                   fontSize: 16,
                   fontWeight: 700,
                   cursor: 'pointer',
@@ -1034,7 +1037,7 @@ function ExamScreen() {
             style={{
               width: '100%',
               padding: 16,
-              background: (loading || !selectedSubject) ? '#444' : 'linear-gradient(135deg, #0B8F63, #0D9488)',
+              background: (loading || !selectedSubject) ? 'var(--sm-disabled)' : 'linear-gradient(135deg, #0B8F63, #0D9488)',
               border: 'none',
               borderRadius: 12,
               color: '#fff',
@@ -1050,15 +1053,15 @@ function ExamScreen() {
         <>
           <div style={{
             padding: 20,
-            background: '#10264A',
-            border: '1px solid #34D399',
+            background: 'var(--sm-inner)',
+            border: '1px solid var(--sm-accent)',
             borderRadius: 12,
             marginBottom: 24
           }}>
-            <h3 style={{ fontSize: 20, fontWeight: 700, color: '#34D399', marginBottom: 8 }}>
+            <h3 style={{ fontSize: 20, fontWeight: 700, color: 'var(--sm-accent)', marginBottom: 8 }}>
               {exam.title}
             </h3>
-            <p style={{ color: '#9DB2D3', fontSize: 14 }}>
+            <p style={{ color: 'var(--sm-text-2)', fontSize: 14 }}>
               Durée: {exam.duration} • {exam.questions.length} questions
             </p>
           </div>
@@ -1066,20 +1069,20 @@ function ExamScreen() {
           {exam.questions.map((q: any, i: number) => (
             <div key={i} style={{
               padding: 24,
-              background: '#10264A',
-              border: '1px solid #1D3560',
+              background: 'var(--sm-inner)',
+              border: '1px solid var(--sm-border)',
               borderRadius: 12,
               marginBottom: 16
             }}>
               <div style={{
                 fontSize: 16,
                 fontWeight: 700,
-                color: '#F2F7FF',
+                color: 'var(--sm-text)',
                 marginBottom: 16
               }}>
                 Question {i + 1} ({q.points || 1} point{(q.points || 1) > 1 ? 's' : ''})
               </div>
-              <div style={{ color: '#F2F7FF', marginBottom: 16, fontSize: 15 }}>
+              <div style={{ color: 'var(--sm-text)', marginBottom: 16, fontSize: 15 }}>
                 {q.question}
               </div>
 
@@ -1092,8 +1095,8 @@ function ExamScreen() {
                       alignItems: 'center',
                       gap: 12,
                       padding: 14,
-                      background: userAnswers[i] === key ? 'rgba(16,185,129,0.18)' : '#0F2444',
-                      border: userAnswers[i] === key ? '2px solid #34D399' : '1px solid #1D3560',
+                      background: userAnswers[i] === key ? 'rgba(16,185,129,0.18)' : 'var(--sm-card)',
+                      border: userAnswers[i] === key ? '2px solid var(--sm-accent)' : '1px solid var(--sm-border)',
                       borderRadius: 8,
                       cursor: 'pointer'
                     }}
@@ -1108,8 +1111,8 @@ function ExamScreen() {
                       style={{ cursor: 'pointer' }}
                     />
                     <span style={{
-                      color: showResults && key === q.correct ? '#10B981' : 
-                             showResults && userAnswers[i] === key && key !== q.correct ? '#ff6b6b' : '#F2F7FF',
+                      color: showResults && key === q.correct ? 'var(--sm-accent)' : 
+                             showResults && userAnswers[i] === key && key !== q.correct ? 'var(--sm-danger)' : 'var(--sm-text)',
                       fontSize: 15
                     }}>
                       {key}. {value}
@@ -1129,7 +1132,7 @@ function ExamScreen() {
               style={{
                 width: '100%',
                 padding: 16,
-                background: Object.keys(userAnswers).length !== exam.questions.length ? '#444' : 'linear-gradient(135deg, #0B8F63, #0D9488)',
+                background: Object.keys(userAnswers).length !== exam.questions.length ? 'var(--sm-disabled)' : 'linear-gradient(135deg, #0B8F63, #0D9488)',
                 border: 'none',
                 borderRadius: 12,
                 color: '#fff',
@@ -1144,7 +1147,7 @@ function ExamScreen() {
             <div style={{
               padding: 32,
               background: 'linear-gradient(135deg, rgba(16,185,129,0.12), rgba(16,185,129,0.1))',
-              border: '2px solid #34D399',
+              border: '2px solid var(--sm-accent)',
               borderRadius: 12,
               textAlign: 'center'
             }}>
@@ -1152,10 +1155,10 @@ function ExamScreen() {
                 {(calculateScore().earnedPoints / calculateScore().totalPoints) * 20 >= 14 ? <Emoji e="🎉" /> : 
                  (calculateScore().earnedPoints / calculateScore().totalPoints) * 20 >= 10 ? <Emoji e="👍" /> : <Emoji e="📚" />}
               </div>
-              <div style={{ fontSize: 42, fontWeight: 900, color: '#34D399', marginBottom: 8 }}>
+              <div style={{ fontSize: 42, fontWeight: 900, color: 'var(--sm-accent)', marginBottom: 8 }}>
                 {((calculateScore().earnedPoints / calculateScore().totalPoints) * 20).toFixed(1)}/20
               </div>
-              <div style={{ fontSize: 18, color: '#F2F7FF', marginBottom: 24 }}>
+              <div style={{ fontSize: 18, color: 'var(--sm-text)', marginBottom: 24 }}>
                 {calculateScore().earnedPoints}/{calculateScore().totalPoints} points
               </div>
               <button
@@ -1166,10 +1169,10 @@ function ExamScreen() {
                 }}
                 style={{
                   padding: '12px 24px',
-                  background: '#10264A',
-                  border: '1px solid #1D3560',
+                  background: 'var(--sm-inner)',
+                  border: '1px solid var(--sm-border)',
                   borderRadius: 8,
-                  color: '#9DB2D3',
+                  color: 'var(--sm-text-2)',
                   fontSize: 15,
                   fontWeight: 600,
                   cursor: 'pointer'
@@ -1268,15 +1271,15 @@ Sois clair et concis, va droit au but sans te répéter. ${courseContent ? `Voic
 
   return (
     <div style={{
-      background: '#0F2444',
-      border: '1px solid #1D3560',
+      background: 'var(--sm-card)',
+      border: '1px solid var(--sm-border)',
       borderRadius: 16,
       padding: 32
     }}>
-      <h2 style={{ fontSize: 28, fontWeight: 800, color: '#F2F7FF', marginBottom: 8 }}>
+      <h2 style={{ fontSize: 28, fontWeight: 800, color: 'var(--sm-text)', marginBottom: 8 }}>
         <Emoji e="💬" /> Chat avec l'IA
       </h2>
-      <p style={{ color: '#9DB2D3', marginBottom: 24, fontSize: 15 }}>
+      <p style={{ color: 'var(--sm-text-2)', marginBottom: 24, fontSize: 15 }}>
         Posez vos questions, l'IA vous aide à comprendre
       </p>
 
@@ -1286,18 +1289,18 @@ Sois clair et concis, va droit au but sans te répéter. ${courseContent ? `Voic
           marginBottom: 20,
           padding: 16,
           background: canUse ? 'rgba(16,185,129,0.1)' : 'rgba(59,130,246,0.1)',
-          border: `1px solid ${canUse ? '#10B981' : '#34D399'}`,
+          border: `1px solid ${canUse ? '#10B981' : 'var(--sm-accent)'}`,
           borderRadius: 12,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between'
         }}>
           <div>
-            <div style={{ fontSize: 14, color: canUse ? '#10B981' : '#34D399', fontWeight: 700 }}>
+            <div style={{ fontSize: 14, color: canUse ? 'var(--sm-accent)' : 'var(--sm-accent)', fontWeight: 700 }}>
               {canUse ? `${usageCount}/${maxUsage} messages envoyés aujourd'hui` : <><Emoji e="⚠" />{' Limite gratuite atteinte'}</>}
             </div>
             {!canUse && (
-              <div style={{ fontSize: 13, color: '#9DB2D3', marginTop: 4 }}>
+              <div style={{ fontSize: 13, color: 'var(--sm-text-2)', marginTop: 4 }}>
                 Réinitialisation à {resetTime}
               </div>
             )}
@@ -1328,11 +1331,11 @@ Sois clair et concis, va droit au but sans te répéter. ${courseContent ? `Voic
         overflowY: 'auto',
         marginBottom: 20,
         padding: 16,
-        background: '#10264A',
+        background: 'var(--sm-inner)',
         borderRadius: 12
       }}>
         {messages.length === 0 ? (
-          <div style={{ textAlign: 'center', color: '#9DB2D3', padding: 40 }}>
+          <div style={{ textAlign: 'center', color: 'var(--sm-text-2)', padding: 40 }}>
             <Emoji e="💬" /> Posez votre première question...
           </div>
         ) : (
@@ -1340,14 +1343,14 @@ Sois clair et concis, va droit au but sans te répéter. ${courseContent ? `Voic
             <div key={i} style={{
               marginBottom: 16,
               padding: 16,
-              background: msg.role === 'user' ? 'rgba(16,185,129,0.18)' : '#0F2444',
-              border: msg.role === 'user' ? '1px solid #34D399' : '1px solid #1D3560',
+              background: msg.role === 'user' ? 'rgba(16,185,129,0.18)' : 'var(--sm-card)',
+              border: msg.role === 'user' ? '1px solid var(--sm-accent)' : '1px solid var(--sm-border)',
               borderRadius: 12,
-              color: '#F2F7FF',
+              color: 'var(--sm-text)',
               fontSize: 15,
               whiteSpace: msg.role === 'user' ? 'pre-wrap' : 'normal'
             }}>
-              <strong style={{ color: msg.role === 'user' ? '#34D399' : '#10B981', marginBottom: 8, display: 'block' }}>
+              <strong style={{ color: msg.role === 'user' ? 'var(--sm-accent)' : '#10B981', marginBottom: 8, display: 'block' }}>
                 {msg.role === 'user' ? <><Emoji e="👤" />{' Vous'}</> : <><Emoji e="🤖" />{' IA'}</>}
               </strong>
               {msg.role === 'assistant' ? renderMarkdown(msg.content) : msg.content}
@@ -1355,7 +1358,7 @@ Sois clair et concis, va droit au but sans te répéter. ${courseContent ? `Voic
           ))
         )}
         {loading && (
-          <div style={{ textAlign: 'center', color: '#9DB2D3' }}>
+          <div style={{ textAlign: 'center', color: 'var(--sm-text-2)' }}>
             <Emoji e="⏳" /> L'IA réfléchit...
           </div>
         )}
@@ -1365,16 +1368,16 @@ Sois clair et concis, va droit au but sans te répéter. ${courseContent ? `Voic
         /* Zone de saisie verrouillée : limite gratuite atteinte */
         <div style={{
           padding: 32,
-          background: '#10264A',
-          border: '2px dashed #34D399',
+          background: 'var(--sm-inner)',
+          border: '2px dashed var(--sm-accent)',
           borderRadius: 12,
           textAlign: 'center'
         }}>
           <div style={{ fontSize: 36, marginBottom: 12 }}><Emoji e="🔒" /></div>
-          <div style={{ fontSize: 16, fontWeight: 700, color: '#34D399', marginBottom: 6 }}>
+          <div style={{ fontSize: 16, fontWeight: 700, color: 'var(--sm-accent)', marginBottom: 6 }}>
             Limite gratuite atteinte ({maxUsage}/{maxUsage} messages aujourd'hui)
           </div>
-          <div style={{ fontSize: 14, color: '#9DB2D3', marginBottom: 18 }}>
+          <div style={{ fontSize: 14, color: 'var(--sm-text-2)', marginBottom: 18 }}>
             Réinitialisation à {resetTime}, ou passez à Premium pour continuer maintenant.
           </div>
           <RewardedUnlock label="message" feature="chat" mode={mode} bonusLeft={bonusLeft} onGrant={grantBonus} onRefresh={refreshUsage} />
@@ -1404,11 +1407,12 @@ Sois clair et concis, va droit au but sans te répéter. ${courseContent ? `Voic
           placeholder="Posez votre question..."
           style={{
             flex: 1,
+            minWidth: 0,
             padding: 16,
-            background: '#10264A',
-            border: '1px solid #1D3560',
+            background: 'var(--sm-inner)',
+            border: '1px solid var(--sm-border)',
             borderRadius: 12,
-            color: '#fff',
+            color: 'var(--sm-text)',
             fontSize: 15,
             outline: 'none'
           }}
@@ -1418,7 +1422,7 @@ Sois clair et concis, va droit au but sans te répéter. ${courseContent ? `Voic
           disabled={loading || !input.trim()}
           style={{
             padding: '16px 32px',
-            background: (loading || !input.trim()) ? '#444' : 'linear-gradient(135deg, #0B8F63, #0D9488)',
+            background: (loading || !input.trim()) ? 'var(--sm-disabled)' : 'linear-gradient(135deg, #0B8F63, #0D9488)',
             border: 'none',
             borderRadius: 12,
             color: '#fff',
@@ -1441,12 +1445,12 @@ Sois clair et concis, va droit au but sans te répéter. ${courseContent ? `Voic
 
 function FichesScreen() {
   return (
-    <div style={{ background: '#0F2444', border: '1px solid #1D3560', borderRadius: 16, padding: 32, textAlign: 'center' }}>
+    <div style={{ background: 'var(--sm-card)', border: '1px solid var(--sm-border)', borderRadius: 16, padding: 32, textAlign: 'center' }}>
       <div style={{ fontSize: 64, marginBottom: 16 }}><Emoji e="📋" /></div>
-      <h2 style={{ fontSize: 28, fontWeight: 800, color: '#F2F7FF', marginBottom: 8 }}>
+      <h2 style={{ fontSize: 28, fontWeight: 800, color: 'var(--sm-text)', marginBottom: 8 }}>
         Fiches de Révision
       </h2>
-      <p style={{ color: '#9DB2D3', fontSize: 15 }}>
+      <p style={{ color: 'var(--sm-text-2)', fontSize: 15 }}>
         Fonctionnalité en cours de développement
       </p>
     </div>
@@ -1455,12 +1459,12 @@ function FichesScreen() {
 
 function PlanningScreen() {
   return (
-    <div style={{ background: '#0F2444', border: '1px solid #1D3560', borderRadius: 16, padding: 32, textAlign: 'center' }}>
+    <div style={{ background: 'var(--sm-card)', border: '1px solid var(--sm-border)', borderRadius: 16, padding: 32, textAlign: 'center' }}>
       <div style={{ fontSize: 64, marginBottom: 16 }}><Emoji e="📅" /></div>
-      <h2 style={{ fontSize: 28, fontWeight: 800, color: '#F2F7FF', marginBottom: 8 }}>
+      <h2 style={{ fontSize: 28, fontWeight: 800, color: 'var(--sm-text)', marginBottom: 8 }}>
         Planning de Révision
       </h2>
-      <p style={{ color: '#9DB2D3', fontSize: 15 }}>
+      <p style={{ color: 'var(--sm-text-2)', fontSize: 15 }}>
         Fonctionnalité en cours de développement
       </p>
     </div>

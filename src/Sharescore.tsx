@@ -43,14 +43,14 @@ export default function ShareScore({ score, total, subject, type }: ShareScorePr
     <div style={{
       marginTop: 24,
       padding: 24,
-      background: '#0F2444',
-      border: '1px solid #1D3560',
+      background: 'var(--sm-card)',
+      border: '1px solid var(--sm-border)',
       borderRadius: 12
     }}>
       <h3 style={{
         fontSize: 18,
         fontWeight: 700,
-        color: '#F2F7FF',
+        color: 'var(--sm-text)',
         marginBottom: 16,
         textAlign: 'center'
       }}>
@@ -145,7 +145,7 @@ export default function ShareScore({ score, total, subject, type }: ShareScorePr
       <p style={{
         marginTop: 16,
         fontSize: 12,
-        color: '#9DB2D3',
+        color: 'var(--sm-text-2)',
         textAlign: 'center'
       }}>
         Aide tes amis à réussir en partageant StudyMind AI ! <Emoji e="💪" />

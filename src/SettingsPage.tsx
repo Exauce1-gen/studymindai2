@@ -2,6 +2,8 @@ import { useState, useEffect } from 'react';
 import { useAuth } from './AuthContext';
 import { supabase } from './AuthContext';
 import { Emoji, Rich } from './Emoji'
+import { Sun, Moon } from 'lucide-react';
+import { useTheme } from './theme';
 
 const grades = [
   { id: '6eme', name: '6ème' },
@@ -30,6 +32,7 @@ const availableSubjects = [
 ];
 
 export default function SettingsPage() {
+  const { theme, setTheme } = useTheme();
   const { user, userProfile, refreshUserProfile } = useAuth();
 
   const [firstName, setFirstName] = useState(userProfile?.first_name || '');
@@ -114,21 +117,21 @@ export default function SettingsPage() {
   return (
     <div style={{
       minHeight: '100vh',
-      background: '#0A1A33',
-      color: '#F2F7FF',
+      background: 'var(--sm-bg)',
+      color: 'var(--sm-text)',
       fontFamily: 'system-ui',
       padding: '80px 20px 60px'
     }}>
       <div style={{
         maxWidth: 600,
         margin: '0 auto',
-        background: '#0F2444',
-        border: '1px solid #1D3560',
+        background: 'var(--sm-card)',
+        border: '1px solid var(--sm-border)',
         borderRadius: 20,
         padding: 40
       }}>
         <div style={{ textAlign: 'center', marginBottom: 32 }}>
-          <div style={{
+          <div style={{ color: '#fff',
             width: 70,
             height: 70,
             background: 'linear-gradient(135deg, #10B981, #3B82F6)',
@@ -141,10 +144,10 @@ export default function SettingsPage() {
           }}>
             <Emoji e="⚙" />
           </div>
-          <h1 style={{ fontSize: 26, fontWeight: 800, color: '#F2F7FF', marginBottom: 6 }}>
+          <h1 style={{ fontSize: 26, fontWeight: 800, color: 'var(--sm-text)', marginBottom: 6 }}>
             Paramètres du compte
           </h1>
-          <p style={{ color: '#9DB2D3', fontSize: 14 }}>
+          <p style={{ color: 'var(--sm-text-2)', fontSize: 14 }}>
             Modifiez vos informations personnelles
           </p>
         </div>
@@ -155,26 +158,26 @@ export default function SettingsPage() {
             padding: 20,
             borderRadius: 14,
             background: 'linear-gradient(135deg, rgba(16,185,129,0.14), rgba(59,130,246,0.12))',
-            border: '1px solid rgba(52,211,153,0.3)',
+            border: '1px solid rgba(var(--sm-accent-rgb), 0.3)',
             marginBottom: 24
           }}>
-            <div style={{ fontSize: 16, fontWeight: 800, color: '#fff', marginBottom: 4 }}>
+            <div style={{ fontSize: 16, fontWeight: 800, color: 'var(--sm-text)', marginBottom: 4 }}>
               <Emoji e="🎁" /> Invite tes amis
             </div>
-            <div style={{ fontSize: 13, color: '#9DB2D3', marginBottom: 14 }}>
+            <div style={{ fontSize: 13, color: 'var(--sm-text-2)', marginBottom: 14 }}>
               7 jours de Premium offerts pour toi et ton ami dès qu'il termine son inscription.
               {referralCount !== null && referralCount > 0 && (
-                <> &nbsp;Déjà <strong style={{ color: '#10B981' }}>{referralCount}</strong> ami{referralCount > 1 ? 's' : ''} parrainé{referralCount > 1 ? 's' : ''} !</>
+                <> &nbsp;Déjà <strong style={{ color: 'var(--sm-accent)' }}>{referralCount}</strong> ami{referralCount > 1 ? 's' : ''} parrainé{referralCount > 1 ? 's' : ''} !</>
               )}
             </div>
             <div style={{ display: 'flex', gap: 8 }}>
               <div style={{
                 flex: 1,
                 padding: '12px 14px',
-                background: '#0F2444',
-                border: '1px solid #1D3560',
+                background: 'var(--sm-card)',
+                border: '1px solid var(--sm-border)',
                 borderRadius: 10,
-                color: '#F2F7FF',
+                color: 'var(--sm-text)',
                 fontSize: 13,
                 overflow: 'hidden',
                 textOverflow: 'ellipsis',
@@ -203,16 +206,16 @@ export default function SettingsPage() {
         )}
 
         {/* Email (lecture seule) */}
-        <label style={{ display: 'block', color: '#9DB2D3', fontSize: 14, marginBottom: 8 }}>
+        <label style={{ display: 'block', color: 'var(--sm-text-2)', fontSize: 14, marginBottom: 8 }}>
           Email
         </label>
         <div style={{
           width: '100%',
           padding: 16,
           borderRadius: 12,
-          border: '1px solid #1D3560',
-          background: '#10264A',
-          color: '#8AA0C4',
+          border: '1px solid var(--sm-border)',
+          background: 'var(--sm-inner)',
+          color: 'var(--sm-text-3)',
           fontSize: 15,
           marginBottom: 20
         }}>
@@ -220,7 +223,7 @@ export default function SettingsPage() {
         </div>
 
         {/* Prénom */}
-        <label style={{ display: 'block', color: '#9DB2D3', fontSize: 14, marginBottom: 8 }}>
+        <label style={{ display: 'block', color: 'var(--sm-text-2)', fontSize: 14, marginBottom: 8 }}>
           Prénom
         </label>
         <input
@@ -232,9 +235,9 @@ export default function SettingsPage() {
             width: '100%',
             padding: 16,
             borderRadius: 12,
-            border: '1px solid #1D3560',
-            background: '#10264A',
-            color: '#fff',
+            border: '1px solid var(--sm-border)',
+            background: 'var(--sm-inner)',
+            color: 'var(--sm-text)',
             fontSize: 15,
             outline: 'none',
             marginBottom: 20,
@@ -243,7 +246,7 @@ export default function SettingsPage() {
         />
 
         {/* Date de naissance */}
-        <label style={{ display: 'block', color: '#9DB2D3', fontSize: 14, marginBottom: 8 }}>
+        <label style={{ display: 'block', color: 'var(--sm-text-2)', fontSize: 14, marginBottom: 8 }}>
           Date de naissance
         </label>
         <input
@@ -254,9 +257,9 @@ export default function SettingsPage() {
             width: '100%',
             padding: 16,
             borderRadius: 12,
-            border: '1px solid #1D3560',
-            background: '#10264A',
-            color: '#fff',
+            border: '1px solid var(--sm-border)',
+            background: 'var(--sm-inner)',
+            color: 'var(--sm-text)',
             fontSize: 15,
             outline: 'none',
             marginBottom: 24,
@@ -264,8 +267,41 @@ export default function SettingsPage() {
           }}
         />
 
+        {/* Apparence */}
+        <label style={{ display: 'block', color: 'var(--sm-text-2)', fontSize: 14, marginBottom: 8 }}>
+          Apparence
+        </label>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 10, marginBottom: 24 }}>
+          {([
+            { id: 'dark', name: 'Sombre', Icon: Moon },
+            { id: 'light', name: 'Clair', Icon: Sun }
+          ] as const).map(({ id, name, Icon }) => (
+            <button
+              key={id}
+              type="button"
+              onClick={() => setTheme(id)}
+              style={{
+                padding: 14,
+                borderRadius: 12,
+                border: theme === id ? '2px solid var(--sm-accent)' : '1px solid var(--sm-border)',
+                background: theme === id ? 'rgba(16,185,129,0.18)' : 'var(--sm-inner)',
+                color: theme === id ? 'var(--sm-accent)' : 'var(--sm-text-2)',
+                fontSize: 14,
+                fontWeight: theme === id ? 700 : 500,
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: 8
+              }}
+            >
+              <Icon size={18} /> {name}
+            </button>
+          ))}
+        </div>
+
         {/* Classe */}
-        <label style={{ display: 'block', color: '#9DB2D3', fontSize: 14, marginBottom: 8 }}>
+        <label style={{ display: 'block', color: 'var(--sm-text-2)', fontSize: 14, marginBottom: 8 }}>
           Classe
         </label>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 10, marginBottom: 24 }}>
@@ -276,9 +312,9 @@ export default function SettingsPage() {
               style={{
                 padding: 14,
                 borderRadius: 12,
-                border: grade === g.id ? '2px solid #34D399' : '1px solid #1D3560',
-                background: grade === g.id ? 'rgba(16,185,129,0.18)' : '#10264A',
-                color: grade === g.id ? '#34D399' : '#9DB2D3',
+                border: grade === g.id ? '2px solid var(--sm-accent)' : '1px solid var(--sm-border)',
+                background: grade === g.id ? 'rgba(16,185,129,0.18)' : 'var(--sm-inner)',
+                color: grade === g.id ? 'var(--sm-accent)' : 'var(--sm-text-2)',
                 fontSize: 14,
                 fontWeight: grade === g.id ? 700 : 500,
                 cursor: 'pointer',
@@ -291,7 +327,7 @@ export default function SettingsPage() {
         </div>
 
         {/* Matières */}
-        <label style={{ display: 'block', color: '#9DB2D3', fontSize: 14, marginBottom: 8 }}>
+        <label style={{ display: 'block', color: 'var(--sm-text-2)', fontSize: 14, marginBottom: 8 }}>
           Matières préférées (minimum 3)
         </label>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 10, marginBottom: 8 }}>
@@ -302,9 +338,9 @@ export default function SettingsPage() {
               style={{
                 padding: 14,
                 borderRadius: 12,
-                border: subjects.includes(subject) ? '2px solid #34D399' : '1px solid #1D3560',
-                background: subjects.includes(subject) ? 'rgba(16,185,129,0.18)' : '#10264A',
-                color: subjects.includes(subject) ? '#34D399' : '#9DB2D3',
+                border: subjects.includes(subject) ? '2px solid var(--sm-accent)' : '1px solid var(--sm-border)',
+                background: subjects.includes(subject) ? 'rgba(16,185,129,0.18)' : 'var(--sm-inner)',
+                color: subjects.includes(subject) ? 'var(--sm-accent)' : 'var(--sm-text-2)',
                 fontSize: 14,
                 fontWeight: subjects.includes(subject) ? 700 : 500,
                 cursor: 'pointer',
@@ -318,7 +354,7 @@ export default function SettingsPage() {
         </div>
         <div style={{
           fontSize: 13,
-          color: subjects.length >= 3 ? '#10B981' : '#34D399',
+          color: subjects.length >= 3 ? 'var(--sm-accent)' : 'var(--sm-accent)',
           marginBottom: 24
         }}>
           {subjects.length} / 3 matières minimum
@@ -328,9 +364,9 @@ export default function SettingsPage() {
           <div style={{
             padding: 12,
             background: 'rgba(59,130,246,0.1)',
-            border: '1px solid #34D399',
+            border: '1px solid var(--sm-accent)',
             borderRadius: 8,
-            color: '#34D399',
+            color: 'var(--sm-accent)',
             fontSize: 14,
             marginBottom: 20
           }}>
@@ -344,7 +380,7 @@ export default function SettingsPage() {
             background: 'rgba(16,185,129,0.1)',
             border: '1px solid #10B981',
             borderRadius: 8,
-            color: '#10B981',
+            color: 'var(--sm-accent)',
             fontSize: 14,
             marginBottom: 20,
             textAlign: 'center'
@@ -361,7 +397,7 @@ export default function SettingsPage() {
             padding: 16,
             borderRadius: 12,
             border: 'none',
-            background: saving ? '#444' : 'linear-gradient(135deg, #0B8F63, #0D9488)',
+            background: saving ? 'var(--sm-disabled)' : 'linear-gradient(135deg, #0B8F63, #0D9488)',
             color: '#fff',
             fontSize: 16,
             fontWeight: 700,

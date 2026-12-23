@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useAuth } from './AuthContext';
 import { friendlyAuthError } from './authErrors';
 import { Emoji } from './Emoji';
+import ThemeToggle from './ThemeToggle';
 
 export default function ResetPasswordPage() {
   const { updatePassword, finishPasswordRecovery, signOut } = useAuth();
@@ -42,9 +43,9 @@ export default function ResetPasswordPage() {
     width: '100%',
     padding: 16,
     borderRadius: 12,
-    border: '1px solid #1D3560',
-    background: '#10264A',
-    color: '#fff',
+    border: '1px solid var(--sm-border)',
+    background: 'var(--sm-inner)',
+    color: 'var(--sm-text)',
     fontSize: 15,
     outline: 'none',
     marginBottom: 16
@@ -53,22 +54,23 @@ export default function ResetPasswordPage() {
   return (
     <div style={{
       minHeight: '100vh',
-      background: '#0A1A33',
+      background: 'var(--sm-bg)',
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
       padding: 20
     }}>
+      <ThemeToggle style={{ position: 'fixed', top: 14, right: 14, zIndex: 50 }} />
       <div style={{
         width: '100%',
         maxWidth: 450,
-        background: '#0F2444',
-        border: '1px solid #1D3560',
+        background: 'var(--sm-card)',
+        border: '1px solid var(--sm-border)',
         borderRadius: 20,
         padding: 40
       }}>
         <div style={{ textAlign: 'center', marginBottom: 28 }}>
-          <div style={{
+          <div style={{ color: '#fff',
             width: 80,
             height: 80,
             background: 'linear-gradient(135deg, #10B981, #3B82F6)',
@@ -81,10 +83,10 @@ export default function ResetPasswordPage() {
           }}>
             <Emoji e="🔐" />
           </div>
-          <h1 style={{ fontSize: 26, fontWeight: 800, color: '#F2F7FF', marginBottom: 8 }}>
+          <h1 style={{ fontSize: 26, fontWeight: 800, color: 'var(--sm-text)', marginBottom: 8 }}>
             Nouveau mot de passe
           </h1>
-          <p style={{ color: '#9DB2D3', fontSize: 14 }}>
+          <p style={{ color: 'var(--sm-text-2)', fontSize: 14 }}>
             Choisis un mot de passe d'au moins 6 caractères.
           </p>
         </div>
@@ -93,9 +95,9 @@ export default function ResetPasswordPage() {
           <div style={{
             padding: 16,
             background: 'rgba(16,185,129,0.12)',
-            border: '1px solid rgba(52,211,153,0.4)',
+            border: '1px solid rgba(var(--sm-accent-rgb), 0.4)',
             borderRadius: 12,
-            color: '#34D399',
+            color: 'var(--sm-accent)',
             fontSize: 15,
             fontWeight: 600,
             textAlign: 'center'
@@ -129,9 +131,9 @@ export default function ResetPasswordPage() {
               <div style={{
                 padding: 12,
                 background: 'rgba(255,107,107,0.1)',
-                border: '1px solid #ff6b6b',
+                border: '1px solid var(--sm-danger)',
                 borderRadius: 8,
-                color: '#ff6b6b',
+                color: 'var(--sm-danger)',
                 fontSize: 14,
                 marginBottom: 16
               }}>
@@ -147,7 +149,7 @@ export default function ResetPasswordPage() {
                 padding: 16,
                 borderRadius: 12,
                 border: 'none',
-                background: loading ? '#444' : 'linear-gradient(135deg, #0B8F63, #0D9488)',
+                background: loading ? 'var(--sm-disabled)' : 'linear-gradient(135deg, #0B8F63, #0D9488)',
                 color: '#fff',
                 fontSize: 16,
                 fontWeight: 700,
@@ -165,7 +167,7 @@ export default function ResetPasswordPage() {
                 style={{
                   background: 'none',
                   border: 'none',
-                  color: '#9DB2D3',
+                  color: 'var(--sm-text-2)',
                   cursor: 'pointer',
                   textDecoration: 'underline',
                   fontSize: 14

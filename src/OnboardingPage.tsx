@@ -171,7 +171,7 @@ export default function OnboardingPage() {
   return (
     <div style={{
       minHeight: '100vh',
-      background: '#0A1A33',
+      background: 'var(--sm-bg)',
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
@@ -180,14 +180,14 @@ export default function OnboardingPage() {
       <div style={{
         width: '100%',
         maxWidth: 600,
-        background: '#0F2444',
-        border: '1px solid #1D3560',
+        background: 'var(--sm-card)',
+        border: '1px solid var(--sm-border)',
         borderRadius: 20,
         padding: 40
       }}>
         {/* Header */}
         <div style={{textAlign: 'center', marginBottom: 32}}>
-          <div style={{
+          <div style={{ color: '#fff',
             width: 80,
             height: 80,
             background: 'linear-gradient(135deg, #10B981, #3B82F6)',
@@ -200,10 +200,10 @@ export default function OnboardingPage() {
           }}>
             <Emoji e="🧠" />
           </div>
-          <h1 style={{fontSize: 28, fontWeight: 800, color: '#F2F7FF', marginBottom: 8}}>
-            Bienvenue sur Study<span style={{color: '#34D399'}}>Mind</span> AI
+          <h1 style={{fontSize: 28, fontWeight: 800, color: 'var(--sm-text)', marginBottom: 8}}>
+            Bienvenue sur Study<span style={{color: 'var(--sm-accent)'}}>Mind</span> AI
           </h1>
-          <p style={{color: '#9DB2D3', fontSize: 14}}>
+          <p style={{color: 'var(--sm-text-2)', fontSize: 14}}>
             Personnalisons votre expérience
           </p>
         </div>
@@ -214,7 +214,7 @@ export default function OnboardingPage() {
             <div key={i} style={{
               flex: 1,
               height: 4,
-              background: i <= step ? '#0B8F63' : '#333',
+              background: i <= step ? '#0B8F63' : 'var(--sm-border)',
               borderRadius: 2,
               transition: 'all 0.3s'
             }} />
@@ -224,11 +224,11 @@ export default function OnboardingPage() {
         {/* Step 1: Infos personnelles */}
         {step === 1 && (
           <div>
-            <h2 style={{fontSize: 22, fontWeight: 700, color: '#F2F7FF', marginBottom: 24}}>
+            <h2 style={{fontSize: 22, fontWeight: 700, color: 'var(--sm-text)', marginBottom: 24}}>
               <Emoji e="📝" /> Vos informations
             </h2>
             
-            <label style={{display: 'block', color: '#9DB2D3', fontSize: 14, marginBottom: 8}}>
+            <label style={{display: 'block', color: 'var(--sm-text-2)', fontSize: 14, marginBottom: 8}}>
               Prénom
             </label>
             <input
@@ -240,16 +240,16 @@ export default function OnboardingPage() {
                 width: '100%',
                 padding: 16,
                 borderRadius: 12,
-                border: '1px solid #1D3560',
-                background: '#10264A',
-                color: '#fff',
+                border: '1px solid var(--sm-border)',
+                background: 'var(--sm-inner)',
+                color: 'var(--sm-text)',
                 fontSize: 15,
                 outline: 'none',
                 marginBottom: 20
               }}
             />
 
-            <label style={{display: 'block', color: '#9DB2D3', fontSize: 14, marginBottom: 8}}>
+            <label style={{display: 'block', color: 'var(--sm-text-2)', fontSize: 14, marginBottom: 8}}>
               Date de naissance
             </label>
             <input
@@ -260,9 +260,9 @@ export default function OnboardingPage() {
                 width: '100%',
                 padding: 16,
                 borderRadius: 12,
-                border: '1px solid #1D3560',
-                background: '#10264A',
-                color: '#fff',
+                border: '1px solid var(--sm-border)',
+                background: 'var(--sm-inner)',
+                color: 'var(--sm-text)',
                 fontSize: 15,
                 outline: 'none',
                 marginBottom: 24
@@ -277,7 +277,7 @@ export default function OnboardingPage() {
                 padding: 16,
                 borderRadius: 12,
                 border: 'none',
-                background: canProceedStep1 ? 'linear-gradient(135deg, #0B8F63, #0D9488)' : '#444',
+                background: canProceedStep1 ? 'linear-gradient(135deg, #0B8F63, #0D9488)' : 'var(--sm-disabled)',
                 color: '#fff',
                 fontSize: 16,
                 fontWeight: 700,
@@ -292,7 +292,7 @@ export default function OnboardingPage() {
         {/* Step 2: Niveau scolaire */}
         {step === 2 && (
           <div>
-            <h2 style={{fontSize: 22, fontWeight: 700, color: '#F2F7FF', marginBottom: 24}}>
+            <h2 style={{fontSize: 22, fontWeight: 700, color: 'var(--sm-text)', marginBottom: 24}}>
               <Emoji e="🎓" /> Votre niveau scolaire
             </h2>
 
@@ -304,9 +304,9 @@ export default function OnboardingPage() {
                   style={{
                     padding: 16,
                     borderRadius: 12,
-                    border: grade === g.id ? '2px solid #34D399' : '1px solid #1D3560',
-                    background: grade === g.id ? 'rgba(16,185,129,0.18)' : '#10264A',
-                    color: grade === g.id ? '#34D399' : '#9DB2D3',
+                    border: grade === g.id ? '2px solid var(--sm-accent)' : '1px solid var(--sm-border)',
+                    background: grade === g.id ? 'rgba(16,185,129,0.18)' : 'var(--sm-inner)',
+                    color: grade === g.id ? 'var(--sm-accent)' : 'var(--sm-text-2)',
                     fontSize: 15,
                     fontWeight: grade === g.id ? 700 : 500,
                     cursor: 'pointer',
@@ -325,9 +325,9 @@ export default function OnboardingPage() {
                   flex: 1,
                   padding: 16,
                   borderRadius: 12,
-                  border: '1px solid #1D3560',
-                  background: '#10264A',
-                  color: '#9DB2D3',
+                  border: '1px solid var(--sm-border)',
+                  background: 'var(--sm-inner)',
+                  color: 'var(--sm-text-2)',
                   fontSize: 16,
                   fontWeight: 700,
                   cursor: 'pointer'
@@ -343,7 +343,7 @@ export default function OnboardingPage() {
                   padding: 16,
                   borderRadius: 12,
                   border: 'none',
-                  background: canProceedStep2 ? 'linear-gradient(135deg, #0B8F63, #0D9488)' : '#444',
+                  background: canProceedStep2 ? 'linear-gradient(135deg, #0B8F63, #0D9488)' : 'var(--sm-disabled)',
                   color: '#fff',
                   fontSize: 16,
                   fontWeight: 700,
@@ -359,10 +359,10 @@ export default function OnboardingPage() {
         {/* Step 3: Matières */}
         {step === 3 && (
           <div>
-            <h2 style={{fontSize: 22, fontWeight: 700, color: '#F2F7FF', marginBottom: 8}}>
+            <h2 style={{fontSize: 22, fontWeight: 700, color: 'var(--sm-text)', marginBottom: 8}}>
               <Emoji e="📚" /> Vos matières
             </h2>
-            <p style={{color: '#9DB2D3', fontSize: 14, marginBottom: 24}}>
+            <p style={{color: 'var(--sm-text-2)', fontSize: 14, marginBottom: 24}}>
               Sélectionnez au moins 3 matières
             </p>
 
@@ -374,9 +374,9 @@ export default function OnboardingPage() {
                   style={{
                     padding: 16,
                     borderRadius: 12,
-                    border: subjects.includes(subject) ? '2px solid #34D399' : '1px solid #1D3560',
-                    background: subjects.includes(subject) ? 'rgba(16,185,129,0.18)' : '#10264A',
-                    color: subjects.includes(subject) ? '#34D399' : '#9DB2D3',
+                    border: subjects.includes(subject) ? '2px solid var(--sm-accent)' : '1px solid var(--sm-border)',
+                    background: subjects.includes(subject) ? 'rgba(16,185,129,0.18)' : 'var(--sm-inner)',
+                    color: subjects.includes(subject) ? 'var(--sm-accent)' : 'var(--sm-text-2)',
                     fontSize: 15,
                     fontWeight: subjects.includes(subject) ? 700 : 500,
                     cursor: 'pointer',
@@ -392,9 +392,9 @@ export default function OnboardingPage() {
             <div style={{
               padding: 12,
               background: canFinish ? 'rgba(16,185,129,0.1)' : 'rgba(59,130,246,0.1)',
-              border: `1px solid ${canFinish ? '#10B981' : '#34D399'}`,
+              border: `1px solid ${canFinish ? '#10B981' : 'var(--sm-accent)'}`,
               borderRadius: 8,
-              color: canFinish ? '#10B981' : '#34D399',
+              color: canFinish ? 'var(--sm-accent)' : 'var(--sm-accent)',
               fontSize: 14,
               marginBottom: 24,
               textAlign: 'center'
@@ -409,9 +409,9 @@ export default function OnboardingPage() {
                   flex: 1,
                   padding: 16,
                   borderRadius: 12,
-                  border: '1px solid #1D3560',
-                  background: '#10264A',
-                  color: '#9DB2D3',
+                  border: '1px solid var(--sm-border)',
+                  background: 'var(--sm-inner)',
+                  color: 'var(--sm-text-2)',
                   fontSize: 16,
                   fontWeight: 700,
                   cursor: 'pointer'
@@ -427,7 +427,7 @@ export default function OnboardingPage() {
                   padding: 16,
                   borderRadius: 12,
                   border: 'none',
-                  background: (canFinish && !loading) ? 'linear-gradient(135deg, #0B8F63, #0D9488)' : '#444',
+                  background: (canFinish && !loading) ? 'linear-gradient(135deg, #0B8F63, #0D9488)' : 'var(--sm-disabled)',
                   color: '#fff',
                   fontSize: 16,
                   fontWeight: 700,

@@ -11,6 +11,7 @@ import SettingsPage from './SettingsPage';
 import NotificationBell from './NotificationBell';
 import InstallBanner from './InstallBanner';
 import { Emoji, Rich } from './Emoji'
+import ThemeToggle from './ThemeToggle';
 
 interface DashboardPageProps {
   onStartLearning: () => void;
@@ -48,8 +49,8 @@ export default function DashboardPage({ onStartLearning }: DashboardPageProps) {
   return (
     <div style={{
       minHeight: '100vh',
-      background: '#0A1A33',
-      color: '#F2F7FF',
+      background: 'var(--sm-bg)',
+      color: 'var(--sm-text)',
       fontFamily: 'system-ui',
       overflowX: 'hidden'
     }}>
@@ -63,16 +64,16 @@ export default function DashboardPage({ onStartLearning }: DashboardPageProps) {
       {/* Header */}
       <div style={{
         padding: '18px 20px',
-        borderBottom: '1px solid rgba(52,211,153,0.15)',
+        borderBottom: '1px solid rgba(var(--sm-accent-rgb), 0.15)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
-        background: 'rgba(7,7,15,0.95)',
+        background: 'var(--sm-header-bg)',
         backdropFilter: 'blur(12px)',
         gap: 8
       }}>
         <div style={{display: 'flex', alignItems: 'center', gap: 12, minWidth: 0}}>
-          <div style={{
+          <div style={{ color: '#fff',
             width: 40,
             height: 40,
             background: 'linear-gradient(135deg, #10B981, #3B82F6)',
@@ -86,23 +87,25 @@ export default function DashboardPage({ onStartLearning }: DashboardPageProps) {
             <Emoji e="🧠" />
           </div>
           <div style={{fontWeight: 800, fontSize: 19, letterSpacing: '-0.4px', whiteSpace: 'nowrap'}}>
-            Study<span style={{color: '#34D399'}}>Mind</span> AI
+            Study<span style={{color: 'var(--sm-accent)'}}>Mind</span> AI
           </div>
         </div>
 
         <div style={{display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0}}>
           <div className="dash-grade-badge" style={{
             background: 'rgba(16,185,129,0.14)',
-            border: '1px solid rgba(52,211,153,0.3)',
+            border: '1px solid rgba(var(--sm-accent-rgb), 0.3)',
             padding: '6px 14px',
             borderRadius: 20,
             fontSize: 11,
             fontWeight: 700,
-            color: '#34D399',
+            color: 'var(--sm-accent)',
             whiteSpace: 'nowrap'
           }}>
             {userProfile.grade}
           </div>
+
+          <ThemeToggle />
 
           <NotificationBell />
 
@@ -113,12 +116,12 @@ export default function DashboardPage({ onStartLearning }: DashboardPageProps) {
               title="Menu"
               style={{
                 background: 'rgba(16,185,129,0.14)',
-                border: '1px solid rgba(52,211,153,0.3)',
+                border: '1px solid rgba(var(--sm-accent-rgb), 0.3)',
                 width: 36,
                 height: 36,
                 borderRadius: '50%',
                 fontSize: 16,
-                color: '#F2F7FF',
+                color: 'var(--sm-text)',
                 cursor: 'pointer',
                 display: 'flex',
                 alignItems: 'center',
@@ -135,8 +138,8 @@ export default function DashboardPage({ onStartLearning }: DashboardPageProps) {
                 position: 'absolute',
                 top: 46,
                 right: 0,
-                background: '#0E2142',
-                border: '1px solid #1D3560',
+                background: 'var(--sm-inner-2)',
+                border: '1px solid var(--sm-border)',
                 borderRadius: 14,
                 overflow: 'hidden',
                 minWidth: 190,
@@ -150,7 +153,7 @@ export default function DashboardPage({ onStartLearning }: DashboardPageProps) {
                     padding: '14px 18px',
                     background: 'linear-gradient(135deg, rgba(16,185,129,0.22), rgba(59,130,246,0.18))',
                     border: 'none',
-                    borderBottom: '1px solid #1D3560',
+                    borderBottom: '1px solid var(--sm-border)',
                     color: '#fff',
                     fontSize: 14,
                     fontWeight: 800,
@@ -170,8 +173,8 @@ export default function DashboardPage({ onStartLearning }: DashboardPageProps) {
                     padding: '14px 18px',
                     background: 'transparent',
                     border: 'none',
-                    borderBottom: '1px solid #1D3560',
-                    color: '#F2F7FF',
+                    borderBottom: '1px solid var(--sm-border)',
+                    color: 'var(--sm-text)',
                     fontSize: 14,
                     fontWeight: 600,
                     textAlign: 'left',
@@ -190,7 +193,7 @@ export default function DashboardPage({ onStartLearning }: DashboardPageProps) {
                     padding: '14px 18px',
                     background: 'transparent',
                     border: 'none',
-                    color: '#34D399',
+                    color: 'var(--sm-accent)',
                     fontSize: 14,
                     fontWeight: 600,
                     textAlign: 'left',
@@ -220,14 +223,14 @@ export default function DashboardPage({ onStartLearning }: DashboardPageProps) {
             fontSize: 36,
             fontWeight: 800,
             marginBottom: 8,
-            background: 'linear-gradient(135deg, #fff, #34D399)',
+            background: 'linear-gradient(135deg, var(--sm-text), var(--sm-accent))',
             WebkitBackgroundClip: 'text',
             WebkitTextFillColor: 'transparent',
             backgroundClip: 'text'
           }}>
             {getGreeting()}, {userProfile.first_name} ! <Emoji e="👋" />
           </h1>
-          <p style={{color: '#9DB2D3', fontSize: 16}}>
+          <p style={{color: 'var(--sm-text-2)', fontSize: 16}}>
             Prêt à apprendre quelque chose de nouveau aujourd'hui ?
           </p>
         </div>
@@ -241,28 +244,28 @@ export default function DashboardPage({ onStartLearning }: DashboardPageProps) {
         }}>
           <div style={{
             background: 'linear-gradient(135deg, rgba(16,185,129,0.18), rgba(16,185,129,0.06))',
-            border: '1px solid rgba(52,211,153,0.3)',
+            border: '1px solid rgba(var(--sm-accent-rgb), 0.3)',
             borderRadius: 16,
             padding: 20
           }}>
             <div style={{fontSize: 32, marginBottom: 8}}><Emoji e="📄" /></div>
-            <div style={{fontSize: 24, fontWeight: 800, color: '#34D399', marginBottom: 4}}>
+            <div style={{fontSize: 24, fontWeight: 800, color: 'var(--sm-accent)', marginBottom: 4}}>
               {stats?.summaries_count || 0}
             </div>
-            <div style={{fontSize: 13, color: '#9DB2D3'}}>Résumés créés</div>
+            <div style={{fontSize: 13, color: 'var(--sm-text-2)'}}>Résumés créés</div>
           </div>
 
           <div style={{
             background: 'linear-gradient(135deg, rgba(59,130,246,0.15), rgba(59,130,246,0.05))',
-            border: '1px solid rgba(52,211,153,0.3)',
+            border: '1px solid rgba(var(--sm-accent-rgb), 0.3)',
             borderRadius: 16,
             padding: 20
           }}>
             <div style={{fontSize: 32, marginBottom: 8}}><Emoji e="🧩" /></div>
-            <div style={{fontSize: 24, fontWeight: 800, color: '#34D399', marginBottom: 4}}>
+            <div style={{fontSize: 24, fontWeight: 800, color: 'var(--sm-accent)', marginBottom: 4}}>
               {stats?.quizzes_completed || 0}
             </div>
-            <div style={{fontSize: 13, color: '#9DB2D3'}}>Quiz complétés</div>
+            <div style={{fontSize: 13, color: 'var(--sm-text-2)'}}>Quiz complétés</div>
           </div>
 
           <div style={{
@@ -272,10 +275,10 @@ export default function DashboardPage({ onStartLearning }: DashboardPageProps) {
             padding: 20
           }}>
             <div style={{fontSize: 32, marginBottom: 8}}><Emoji e="🔥" /></div>
-            <div style={{fontSize: 24, fontWeight: 800, color: '#14B8A6', marginBottom: 4}}>
+            <div style={{fontSize: 24, fontWeight: 800, color: 'var(--sm-accent)', marginBottom: 4}}>
               {stats?.streak_days || 0}j
             </div>
-            <div style={{fontSize: 13, color: '#9DB2D3'}}>Série active</div>
+            <div style={{fontSize: 13, color: 'var(--sm-text-2)'}}>Série active</div>
           </div>
         </div>
 
@@ -283,13 +286,13 @@ export default function DashboardPage({ onStartLearning }: DashboardPageProps) {
         <AdBanner300x250 />
 
         {/* Main CTA */}
-        <div style={{
+        <div style={{ color: '#fff',
           background: 'linear-gradient(135deg, #0B8F63, #0D9488)',
           borderRadius: 20,
           padding: 40,
           textAlign: 'center',
           marginBottom: 32,
-          boxShadow: '0 20px 60px rgba(52,211,153,0.3)'
+          boxShadow: '0 20px 60px rgba(var(--sm-accent-rgb), 0.3)'
         }}>
           <h2 style={{fontSize: 28, fontWeight: 800, marginBottom: 12}}>
             <Emoji e="🚀" /> Commence à apprendre
@@ -320,7 +323,7 @@ export default function DashboardPage({ onStartLearning }: DashboardPageProps) {
 
         {/* Subjects */}
         <div>
-          <h3 style={{fontSize: 18, fontWeight: 800, marginBottom: 16, color: '#F2F7FF'}}>
+          <h3 style={{fontSize: 18, fontWeight: 800, marginBottom: 16, color: 'var(--sm-text)'}}>
             <Emoji e="📚" /> Tes matières
           </h3>
           <div style={{
@@ -334,11 +337,11 @@ export default function DashboardPage({ onStartLearning }: DashboardPageProps) {
                 style={{
                   padding: '10px 16px',
                   background: 'rgba(16,185,129,0.14)',
-                  border: '1px solid rgba(52,211,153,0.3)',
+                  border: '1px solid rgba(var(--sm-accent-rgb), 0.3)',
                   borderRadius: 20,
                   fontSize: 14,
                   fontWeight: 600,
-                  color: '#34D399'
+                  color: 'var(--sm-accent)'
                 }}
               >
                 <Rich>{subject}</Rich>
@@ -353,8 +356,8 @@ export default function DashboardPage({ onStartLearning }: DashboardPageProps) {
         {/* Statistiques détaillées */}
         {stats && (
           <div style={{
-            background: '#0F2444',
-            border: '1px solid #1D3560',
+            background: 'var(--sm-card)',
+            border: '1px solid var(--sm-border)',
             borderRadius: 16,
             padding: 24,
             marginTop: 32
@@ -362,7 +365,7 @@ export default function DashboardPage({ onStartLearning }: DashboardPageProps) {
             <h3 style={{
               fontSize: 18,
               fontWeight: 800,
-              color: '#F2F7FF',
+              color: 'var(--sm-text)',
               marginBottom: 20,
               display: 'flex',
               alignItems: 'center',
@@ -377,18 +380,18 @@ export default function DashboardPage({ onStartLearning }: DashboardPageProps) {
               gap: 16
             }}>
               {[
-                { icon: '📄', label: 'Résumés', value: stats.summaries_count, color: '#34D399' },
-                { icon: '🧩', label: 'Quiz', value: stats.quizzes_completed, color: '#34D399' },
-                { icon: '📝', label: 'Examens', value: stats.exams_taken, color: '#14B8A6' },
-                { icon: '📊', label: 'Moyenne', value: `${getAverageScore()}/20`, color: '#34D399' },
-                { icon: '🔥', label: 'Série', value: `${stats.streak_days} jours`, color: '#ff6b6b' },
-                { icon: '⏱️', label: 'Temps', value: `${Math.floor(stats.study_time_minutes / 60)}h ${stats.study_time_minutes % 60}m`, color: '#14B8A6' },
+                { icon: '📄', label: 'Résumés', value: stats.summaries_count, color: 'var(--sm-accent)' },
+                { icon: '🧩', label: 'Quiz', value: stats.quizzes_completed, color: 'var(--sm-accent)' },
+                { icon: '📝', label: 'Examens', value: stats.exams_taken, color: 'var(--sm-accent)' },
+                { icon: '📊', label: 'Moyenne', value: `${getAverageScore()}/20`, color: 'var(--sm-accent)' },
+                { icon: '🔥', label: 'Série', value: `${stats.streak_days} jours`, color: 'var(--sm-danger)' },
+                { icon: '⏱️', label: 'Temps', value: `${Math.floor(stats.study_time_minutes / 60)}h ${stats.study_time_minutes % 60}m`, color: 'var(--sm-accent)' },
               ].map((stat, i) => (
                 <div
                   key={i}
                   style={{
-                    background: '#10264A',
-                    border: '1px solid #1D3560',
+                    background: 'var(--sm-inner)',
+                    border: '1px solid var(--sm-border)',
                     borderRadius: 12,
                     padding: 16,
                     textAlign: 'center',
@@ -400,7 +403,7 @@ export default function DashboardPage({ onStartLearning }: DashboardPageProps) {
                   }}
                   onMouseOut={e => {
                     e.currentTarget.style.transform = 'translateY(0)';
-                    e.currentTarget.style.borderColor = '#333';
+                    e.currentTarget.style.borderColor = 'var(--sm-border)';
                   }}
                 >
                   <div style={{ fontSize: 28, marginBottom: 8 }}><Emoji e={stat.icon} /></div>
@@ -412,7 +415,7 @@ export default function DashboardPage({ onStartLearning }: DashboardPageProps) {
                   }}>
                     {stat.value}
                   </div>
-                  <div style={{ fontSize: 11, color: '#9DB2D3', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+                  <div style={{ fontSize: 11, color: 'var(--sm-text-2)', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                     {stat.label}
                   </div>
                 </div>
@@ -453,9 +456,9 @@ export default function DashboardPage({ onStartLearning }: DashboardPageProps) {
               width: 40,
               height: 40,
               borderRadius: '50%',
-              border: '1px solid #1D3560',
-              background: '#10264A',
-              color: '#F2F7FF',
+              border: '1px solid var(--sm-border)',
+              background: 'var(--sm-inner)',
+              color: 'var(--sm-text)',
               fontSize: 20,
               cursor: 'pointer',
               zIndex: 1001,
@@ -491,9 +494,9 @@ export default function DashboardPage({ onStartLearning }: DashboardPageProps) {
               width: 40,
               height: 40,
               borderRadius: '50%',
-              border: '1px solid #1D3560',
-              background: '#10264A',
-              color: '#F2F7FF',
+              border: '1px solid var(--sm-border)',
+              background: 'var(--sm-inner)',
+              color: 'var(--sm-text)',
               fontSize: 20,
               cursor: 'pointer',
               zIndex: 1001,

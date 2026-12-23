@@ -43,12 +43,12 @@ export default function NotificationBell() {
         title="Notifications"
         style={{
           background: 'rgba(16,185,129,0.14)',
-          border: '1px solid rgba(52,211,153,0.3)',
+          border: '1px solid rgba(var(--sm-accent-rgb), 0.3)',
           width: 36,
           height: 36,
           borderRadius: '50%',
           fontSize: 16,
-          color: '#F2F7FF',
+          color: 'var(--sm-text)',
           cursor: 'pointer',
           display: 'flex',
           alignItems: 'center',
@@ -73,7 +73,7 @@ export default function NotificationBell() {
             alignItems: 'center',
             justifyContent: 'center',
             padding: '0 4px',
-            border: '2px solid #0A1A33'
+            border: '2px solid var(--sm-bg)'
           }}>
             {unreadCount > 9 ? '9+' : unreadCount}
           </span>
@@ -89,30 +89,30 @@ export default function NotificationBell() {
           maxWidth: '85vw',
           maxHeight: 420,
           overflowY: 'auto',
-          background: '#0E2142',
-          border: '1px solid #1D3560',
+          background: 'var(--sm-inner-2)',
+          border: '1px solid var(--sm-border)',
           borderRadius: 14,
           boxShadow: '0 8px 24px rgba(0,0,0,0.4)',
           zIndex: 999
         }}>
           <div style={{
             padding: '14px 16px',
-            borderBottom: '1px solid #1D3560',
+            borderBottom: '1px solid var(--sm-border)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
             position: 'sticky',
             top: 0,
-            background: '#0E2142'
+            background: 'var(--sm-inner-2)'
           }}>
-            <span style={{ fontWeight: 800, color: '#F2F7FF', fontSize: 15 }}>Notifications</span>
+            <span style={{ fontWeight: 800, color: 'var(--sm-text)', fontSize: 15 }}>Notifications</span>
             {unreadCount > 0 && (
               <button
                 onClick={markAllAsRead}
                 style={{
                   background: 'none',
                   border: 'none',
-                  color: '#34D399',
+                  color: 'var(--sm-accent)',
                   fontSize: 12,
                   fontWeight: 700,
                   cursor: 'pointer'
@@ -124,11 +124,11 @@ export default function NotificationBell() {
           </div>
 
           {loading ? (
-            <div style={{ padding: 24, textAlign: 'center', color: '#9DB2D3', fontSize: 14 }}>
+            <div style={{ padding: 24, textAlign: 'center', color: 'var(--sm-text-2)', fontSize: 14 }}>
               Chargement...
             </div>
           ) : notifications.length === 0 ? (
-            <div style={{ padding: 28, textAlign: 'center', color: '#8AA0C4', fontSize: 14 }}>
+            <div style={{ padding: 28, textAlign: 'center', color: 'var(--sm-text-3)', fontSize: 14 }}>
               <Emoji e="🔕" /> Aucune notification pour l'instant
             </div>
           ) : (
@@ -138,7 +138,7 @@ export default function NotificationBell() {
                 onClick={() => handleNotifClick(n)}
                 style={{
                   padding: '14px 16px',
-                  borderBottom: '1px solid #1D3560',
+                  borderBottom: '1px solid var(--sm-border)',
                   cursor: 'pointer',
                   background: n.read ? 'transparent' : 'rgba(16,185,129,0.1)',
                   display: 'flex',
@@ -149,16 +149,16 @@ export default function NotificationBell() {
                 <div style={{ minWidth: 0 }}>
                   <div style={{
                     fontWeight: n.read ? 600 : 800,
-                    color: '#F2F7FF',
+                    color: 'var(--sm-text)',
                     fontSize: 14,
                     marginBottom: 2
                   }}>
                     <Rich>{n.title}</Rich>
                   </div>
-                  <div style={{ color: '#9DB2D3', fontSize: 13, marginBottom: 4, lineHeight: 1.4 }}>
+                  <div style={{ color: 'var(--sm-text-2)', fontSize: 13, marginBottom: 4, lineHeight: 1.4 }}>
                     <Rich>{n.message}</Rich>
                   </div>
-                  <div style={{ color: '#7F95B8', fontSize: 11 }}>
+                  <div style={{ color: 'var(--sm-text-3)', fontSize: 11 }}>
                     {timeAgo(n.created_at)}
                   </div>
                 </div>

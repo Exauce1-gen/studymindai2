@@ -288,7 +288,7 @@ export default function RewardedUnlock({ label, feature, mode, bonusLeft, onGran
       <div style={{ marginBottom: 14 }}>
         {remaining > 0 ? (
           <>
-            <div style={{ fontSize: 13, color: '#9DB2D3', marginBottom: 10, lineHeight: 1.5 }}>
+            <div style={{ fontSize: 13, color: 'var(--sm-text-2)', marginBottom: 10, lineHeight: 1.5 }}>
               Clique sur le bouton, regarde la pub et reviens 30s après pour gagner ton bonus.
             </div>
             <button
@@ -298,7 +298,7 @@ export default function RewardedUnlock({ label, feature, mode, bonusLeft, onGran
                 background: 'rgba(16,185,129,0.15)',
                 border: '1px solid #10B981',
                 borderRadius: 10,
-                color: '#10B981',
+                color: 'var(--sm-accent)',
                 fontSize: 14,
                 fontWeight: 700,
                 cursor: 'pointer'
@@ -306,15 +306,15 @@ export default function RewardedUnlock({ label, feature, mode, bonusLeft, onGran
             >
               <Emoji e="🎁" /> Gagner +1 {label}
             </button>
-            <div style={{ fontSize: 11, color: '#8AA0C4', marginTop: 6 }}>
+            <div style={{ fontSize: 11, color: 'var(--sm-text-3)', marginTop: 6 }}>
               {remaining} bonus restant{remaining > 1 ? 's' : ''} aujourd'hui
             </div>
             {error && !open && (
-              <div style={{ fontSize: 12, color: '#ff6b6b', marginTop: 8 }}>{error}</div>
+              <div style={{ fontSize: 12, color: 'var(--sm-danger)', marginTop: 8 }}>{error}</div>
             )}
           </>
         ) : (
-          <div style={{ fontSize: 13, color: '#9DB2D3' }}>
+          <div style={{ fontSize: 13, color: 'var(--sm-text-2)' }}>
             Tu as utilisé tes {MAX_BONUS_PER_DAY} bonus {label === 'quiz' ? 'quiz' : label + 's'} du jour. Reviens demain ou passe à Premium.
           </div>
         )}
@@ -337,8 +337,8 @@ export default function RewardedUnlock({ label, feature, mode, bonusLeft, onGran
             maxWidth: 380,
             maxHeight: '92vh',
             overflowY: 'auto',
-            background: '#0E2142',
-            border: '1px solid #1D3560',
+            background: 'var(--sm-inner-2)',
+            border: '1px solid var(--sm-border)',
             borderRadius: 18,
             padding: '28px 20px 22px',
             textAlign: 'center'
@@ -352,7 +352,7 @@ export default function RewardedUnlock({ label, feature, mode, bonusLeft, onGran
                 right: 12,
                 background: 'none',
                 border: 'none',
-                color: '#9DB2D3',
+                color: 'var(--sm-text-2)',
                 fontSize: 26,
                 cursor: 'pointer',
                 lineHeight: 1
@@ -363,24 +363,24 @@ export default function RewardedUnlock({ label, feature, mode, bonusLeft, onGran
 
             {phase === 'waiting' ? (
               <>
-                <div style={{ fontSize: 17, fontWeight: 800, color: '#fff', marginBottom: 8 }}>
+                <div style={{ fontSize: 17, fontWeight: 800, color: 'var(--sm-text)', marginBottom: 8 }}>
                   Bonus dans {secondsLeft}s
                 </div>
                 <div style={{
                   height: 6,
-                  background: '#1D3560',
+                  background: 'var(--sm-border)',
                   borderRadius: 3,
                   overflow: 'hidden',
                   marginBottom: 14
                 }}>
-                  <div style={{
+                  <div style={{ color: '#fff',
                     width: `${((WAIT_SECONDS - secondsLeft) / WAIT_SECONDS) * 100}%`,
                     height: '100%',
                     background: 'linear-gradient(90deg, #10B981, #3B82F6)',
                     transition: 'width 0.5s linear'
                   }} />
                 </div>
-                <div style={{ fontSize: 14, color: '#9DB2D3', lineHeight: 1.5 }}>
+                <div style={{ fontSize: 14, color: 'var(--sm-text-2)', lineHeight: 1.5 }}>
                   Une page de pub s'est ouverte dans un nouvel onglet. Regarde-la, puis reviens ici :
                   ton bonus s'active automatiquement.
                 </div>
@@ -388,7 +388,7 @@ export default function RewardedUnlock({ label, feature, mode, bonusLeft, onGran
                   href={DIRECT_LINK}
                   target="_blank"
                   rel="noopener noreferrer sponsored nofollow"
-                  style={{ display: 'inline-block', marginTop: 12, fontSize: 12, color: '#34D399' }}
+                  style={{ display: 'inline-block', marginTop: 12, fontSize: 12, color: 'var(--sm-accent)' }}
                 >
                   La pub ne s'est pas ouverte ? Touche ici
                 </a>
@@ -396,10 +396,10 @@ export default function RewardedUnlock({ label, feature, mode, bonusLeft, onGran
             ) : (
               <>
                 <div style={{ fontSize: 40, marginBottom: 8 }}><Emoji e="🎉" /></div>
-                <div style={{ fontSize: 18, fontWeight: 800, color: '#fff', marginBottom: 6 }}>
+                <div style={{ fontSize: 18, fontWeight: 800, color: 'var(--sm-text)', marginBottom: 6 }}>
                   Bonus gagné !
                 </div>
-                <div style={{ fontSize: 14, color: error ? '#ff6b6b' : '#9DB2D3', marginBottom: 18 }}>
+                <div style={{ fontSize: 14, color: error ? 'var(--sm-danger)' : 'var(--sm-text-2)', marginBottom: 18 }}>
                   {error || `+1 ${label} offert. Touche la croix ou le bouton pour l'activer.`}
                 </div>
                 <button

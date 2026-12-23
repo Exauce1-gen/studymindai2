@@ -24,19 +24,19 @@ export default function SponsoredLink() {
         margin: '32px auto 0',
         maxWidth: 480,
         padding: '14px 16px',
-        background: '#0F2444',
-        border: '1px solid #1D3560',
+        background: 'var(--sm-card)',
+        border: '1px solid var(--sm-border)',
         borderRadius: 14,
         textDecoration: 'none'
       }}
     >
-      <div style={{ fontSize: 11, color: '#8AA0C4', letterSpacing: 1, marginBottom: 4 }}>
+      <div style={{ fontSize: 11, color: 'var(--sm-text-3)', letterSpacing: 1, marginBottom: 4 }}>
         SPONSORISÉ
       </div>
-      <div style={{ fontSize: 14, color: '#F2F7FF', fontWeight: 600 }}>
+      <div style={{ fontSize: 14, color: 'var(--sm-text)', fontWeight: 600 }}>
         Découvrir un contenu sponsorisé
       </div>
-      <div style={{ fontSize: 12, color: '#9DB2D3', marginTop: 2 }}>
+      <div style={{ fontSize: 12, color: 'var(--sm-text-2)', marginTop: 2 }}>
         S'ouvre dans un nouvel onglet
       </div>
     </a>

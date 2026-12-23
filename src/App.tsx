@@ -46,13 +46,13 @@ function AppContent() {
     return (
       <div style={{
         minHeight: '100vh',
-        background: '#0A1A33',
+        background: 'var(--sm-bg)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center'
       }}>
         <div style={{ textAlign: 'center' }}>
-          <div style={{
+          <div style={{ color: '#fff',
             width: 80,
             height: 80,
             background: 'linear-gradient(135deg, #10B981, #3B82F6)',
@@ -66,7 +66,7 @@ function AppContent() {
           }}>
             <Emoji e="🧠" />
           </div>
-          <p style={{ color: '#34D399', fontSize: 16, fontWeight: 600 }}>
+          <p style={{ color: 'var(--sm-accent)', fontSize: 16, fontWeight: 600 }}>
             Chargement de StudyMind AI...
           </p>
         </div>

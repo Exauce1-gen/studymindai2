@@ -94,7 +94,7 @@ export default function PremiumPage() {
     return (
       <div style={{
         minHeight: '100vh',
-        background: '#0A1A33',
+        background: 'var(--sm-bg)',
         padding: 20
       }}>
         {/* Header avec bouton retour */}
@@ -109,17 +109,17 @@ export default function PremiumPage() {
             onClick={() => window.location.href = '/'}
             style={{
               padding: '12px 24px',
-              background: '#10264A',
-              border: '1px solid #1D3560',
+              background: 'var(--sm-inner)',
+              border: '1px solid var(--sm-border)',
               borderRadius: 12,
-              color: '#9DB2D3',
+              color: 'var(--sm-text-2)',
               fontSize: 15,
               fontWeight: 600,
               cursor: 'pointer',
               transition: 'all 0.2s'
             }}
-            onMouseOver={(e) => e.currentTarget.style.background = '#1D3560'}
-            onMouseOut={(e) => e.currentTarget.style.background = '#10264A'}
+            onMouseOver={(e) => e.currentTarget.style.background = 'var(--sm-border)'}
+            onMouseOut={(e) => e.currentTarget.style.background = 'var(--sm-inner)'}
           >
             ← Tableau de bord
           </button>
@@ -132,7 +132,7 @@ export default function PremiumPage() {
           textAlign: 'center',
           padding: 60
         }}>
-          <div style={{
+          <div style={{ color: '#fff',
             width: 140,
             height: 140,
             background: 'linear-gradient(135deg, #10B981, #3B82F6)',
@@ -142,7 +142,7 @@ export default function PremiumPage() {
             justifyContent: 'center',
             fontSize: 70,
             margin: '0 auto 32px',
-            boxShadow: '0 20px 60px rgba(52,211,153,0.4)',
+            boxShadow: '0 20px 60px rgba(var(--sm-accent-rgb), 0.4)',
             animation: 'float 3s ease-in-out infinite'
           }}>
             <Emoji e="💎" />
@@ -151,9 +151,9 @@ export default function PremiumPage() {
           <h1 style={{
             fontSize: 48,
             fontWeight: 900,
-            color: '#F2F7FF',
+            color: 'var(--sm-text)',
             marginBottom: 16,
-            background: 'linear-gradient(135deg, #fff, #34D399)',
+            background: 'linear-gradient(135deg, var(--sm-text), var(--sm-accent))',
             WebkitBackgroundClip: 'text',
             WebkitTextFillColor: 'transparent'
           }}>
@@ -162,7 +162,7 @@ export default function PremiumPage() {
 
           <p style={{
             fontSize: 20,
-            color: '#9DB2D3',
+            color: 'var(--sm-text-2)',
             marginBottom: 40,
             maxWidth: 500,
             margin: '0 auto 40px'
@@ -174,19 +174,19 @@ export default function PremiumPage() {
             display: 'inline-block',
             padding: '12px 28px',
             background: 'rgba(16,185,129,0.18)',
-            border: '1px solid #34D399',
+            border: '1px solid var(--sm-accent)',
             borderRadius: 30,
             fontSize: 15,
             fontWeight: 700,
-            color: '#34D399',
+            color: 'var(--sm-accent)',
             marginBottom: 48
           }}>
             <Emoji e="✨" /> Membre Premium Actif
           </div>
 
           <div style={{
-            background: '#0F2444',
-            border: '1px solid #1D3560',
+            background: 'var(--sm-card)',
+            border: '1px solid var(--sm-border)',
             borderRadius: 20,
             padding: 40,
             textAlign: 'left'
@@ -194,7 +194,7 @@ export default function PremiumPage() {
             <h3 style={{
               fontSize: 24,
               fontWeight: 800,
-              color: '#34D399',
+              color: 'var(--sm-accent)',
               marginBottom: 24,
               textAlign: 'center'
             }}>
@@ -209,12 +209,12 @@ export default function PremiumPage() {
               {plans.monthly.features.map((feature, i) => (
                 <div key={i} style={{
                   padding: 16,
-                  background: '#10264A',
+                  background: 'var(--sm-inner)',
                   borderRadius: 12,
-                  color: '#F2F7FF',
+                  color: 'var(--sm-text)',
                   fontSize: 15,
                   fontWeight: 600,
-                  border: '1px solid #1D3560'
+                  border: '1px solid var(--sm-border)'
                 }}>
                   <Rich>{feature}</Rich>
                 </div>
@@ -226,7 +226,7 @@ export default function PremiumPage() {
             marginTop: 40,
             padding: 24,
             background: 'linear-gradient(135deg, rgba(16,185,129,0.12), rgba(59,130,246,0.05))',
-            border: '1px solid rgba(52,211,153,0.3)',
+            border: '1px solid rgba(var(--sm-accent-rgb), 0.3)',
             borderRadius: 16,
             textAlign: 'center'
           }}>
@@ -234,12 +234,12 @@ export default function PremiumPage() {
             <h3 style={{
               fontSize: 20,
               fontWeight: 700,
-              color: '#F2F7FF',
+              color: 'var(--sm-text)',
               marginBottom: 8
             }}>
               Prêt à réviser ?
             </h3>
-            <p style={{ color: '#9DB2D3', fontSize: 15, marginBottom: 20 }}>
+            <p style={{ color: 'var(--sm-text-2)', fontSize: 15, marginBottom: 20 }}>
               Toutes les fonctionnalités sont débloquées pour vous !
             </p>
             <button
@@ -253,7 +253,7 @@ export default function PremiumPage() {
                 fontSize: 16,
                 fontWeight: 800,
                 cursor: 'pointer',
-                boxShadow: '0 8px 24px rgba(52,211,153,0.4)',
+                boxShadow: '0 8px 24px rgba(var(--sm-accent-rgb), 0.4)',
                 transition: 'all 0.3s'
               }}
               onMouseOver={(e) => e.currentTarget.style.transform = 'scale(1.05)'}
@@ -279,7 +279,7 @@ export default function PremiumPage() {
   return (
     <div style={{
       minHeight: '100vh',
-      background: '#0A1A33',
+      background: 'var(--sm-bg)',
       padding: 20
     }}>
       {/* Header avec bouton retour */}
@@ -294,17 +294,17 @@ export default function PremiumPage() {
           onClick={() => window.location.href = '/'}
           style={{
             padding: '12px 24px',
-            background: '#10264A',
-            border: '1px solid #1D3560',
+            background: 'var(--sm-inner)',
+            border: '1px solid var(--sm-border)',
             borderRadius: 12,
-            color: '#9DB2D3',
+            color: 'var(--sm-text-2)',
             fontSize: 15,
             fontWeight: 600,
             cursor: 'pointer',
             transition: 'all 0.2s'
           }}
-          onMouseOver={(e) => e.currentTarget.style.background = '#1D3560'}
-          onMouseOut={(e) => e.currentTarget.style.background = '#10264A'}
+          onMouseOver={(e) => e.currentTarget.style.background = 'var(--sm-border)'}
+          onMouseOut={(e) => e.currentTarget.style.background = 'var(--sm-inner)'}
         >
           ← Tableau de bord
         </button>
@@ -321,11 +321,11 @@ export default function PremiumPage() {
           display: 'inline-block',
           padding: '10px 24px',
           background: 'rgba(16,185,129,0.18)',
-          border: '1px solid rgba(52,211,153,0.3)',
+          border: '1px solid rgba(var(--sm-accent-rgb), 0.3)',
           borderRadius: 30,
           fontSize: 14,
           fontWeight: 700,
-          color: '#34D399',
+          color: 'var(--sm-accent)',
           marginBottom: 28
         }}>
           <Emoji e="💎" /> Passez à la vitesse supérieure
@@ -334,12 +334,12 @@ export default function PremiumPage() {
         <h1 className="premium-hero-title" style={{
           fontSize: 64,
           fontWeight: 900,
-          color: '#F2F7FF',
+          color: 'var(--sm-text)',
           marginBottom: 24,
           lineHeight: 1.1
         }}>
           Devenez{' '}
-          <span style={{
+          <span style={{ color: '#fff',
             background: 'linear-gradient(135deg, #10B981, #3B82F6)',
             WebkitBackgroundClip: 'text',
             WebkitTextFillColor: 'transparent'
@@ -350,7 +350,7 @@ export default function PremiumPage() {
 
         <p className="premium-hero-subtitle" style={{
           fontSize: 22,
-          color: '#9DB2D3',
+          color: 'var(--sm-text-2)',
           maxWidth: 650,
           margin: '0 auto 48px',
           lineHeight: 1.6
@@ -364,8 +364,8 @@ export default function PremiumPage() {
           display: 'inline-flex',
           gap: 8,
           padding: 6,
-          background: '#0F2444',
-          border: '1px solid #1D3560',
+          background: 'var(--sm-card)',
+          border: '1px solid var(--sm-border)',
           borderRadius: 14,
           marginBottom: 8
         }}>
@@ -382,7 +382,7 @@ export default function PremiumPage() {
                 fontSize: 14,
                 letterSpacing: '0.5px',
                 background: currency === cur ? 'linear-gradient(135deg, #0B8F63, #0D9488)' : 'transparent',
-                color: currency === cur ? '#fff' : '#888',
+                color: currency === cur ? '#fff' : 'var(--sm-text-3)',
                 transition: 'all 0.2s'
               }}
             >
@@ -392,7 +392,7 @@ export default function PremiumPage() {
         </div>
 
         {currency !== 'FCFA' && (
-          <p style={{ fontSize: 13, color: '#9DB2D3', marginTop: 12 }}>
+          <p style={{ fontSize: 13, color: 'var(--sm-text-2)', marginTop: 12 }}>
             <Emoji e="💡" /> Les prix en {currency} sont indicatifs. Le paiement est toujours effectué en FCFA via FedaPay.
           </p>
         )}
@@ -410,21 +410,21 @@ export default function PremiumPage() {
         <div
           onClick={() => setSelectedPlan('weekly')}
           style={{
-            background: selectedPlan === 'weekly' ? 'rgba(16,185,129,0.12)' : '#0F2444',
-            border: selectedPlan === 'weekly' ? '2px solid #34D399' : '2px solid #1D3560',
+            background: selectedPlan === 'weekly' ? 'rgba(16,185,129,0.12)' : 'var(--sm-card)',
+            border: selectedPlan === 'weekly' ? '2px solid var(--sm-accent)' : '2px solid var(--sm-border)',
             borderRadius: 24,
             padding: 36,
             cursor: 'pointer',
             transition: 'all 0.3s',
             position: 'relative',
             transform: selectedPlan === 'weekly' ? 'scale(1.02)' : 'scale(1)',
-            boxShadow: selectedPlan === 'weekly' ? '0 12px 40px rgba(52,211,153,0.3)' : 'none'
+            boxShadow: selectedPlan === 'weekly' ? '0 12px 40px rgba(var(--sm-accent-rgb), 0.3)' : 'none'
           }}
         >
           <h3 style={{
             fontSize: 26,
             fontWeight: 800,
-            color: '#F2F7FF',
+            color: 'var(--sm-text)',
             marginBottom: 12
           }}>
             Premium Hebdomadaire
@@ -433,12 +433,12 @@ export default function PremiumPage() {
           <div style={{
             fontSize: 56,
             fontWeight: 900,
-            color: '#34D399',
+            color: 'var(--sm-accent)',
             marginBottom: 8,
             lineHeight: 1
           }}>
             {currency === 'FCFA' ? (
-              <>500 <span style={{fontSize: 26, color: '#9DB2D3'}}>FCFA</span></>
+              <>500 <span style={{fontSize: 26, color: 'var(--sm-text-2)'}}>FCFA</span></>
             ) : (
               formatPrice(plans.weekly.price, currency)
             )}
@@ -446,7 +446,7 @@ export default function PremiumPage() {
 
           <div style={{
             fontSize: 15,
-            color: '#9DB2D3',
+            color: 'var(--sm-text-2)',
             marginBottom: 28
           }}>
             {currency === 'FCFA'
@@ -455,16 +455,16 @@ export default function PremiumPage() {
           </div>
 
           <div style={{
-            borderTop: '1px solid #1D3560',
+            borderTop: '1px solid var(--sm-border)',
             paddingTop: 24,
             marginBottom: 8
           }}>
             {plans.weekly.features.map((feature, i) => (
               <div key={i} style={{
                 padding: '12px 0',
-                color: '#F2F7FF',
+                color: 'var(--sm-text)',
                 fontSize: 15,
-                borderBottom: i < plans.weekly.features.length - 1 ? '1px solid #1D3560' : 'none'
+                borderBottom: i < plans.weekly.features.length - 1 ? '1px solid var(--sm-border)' : 'none'
               }}>
                 <Rich>{feature}</Rich>
               </div>
@@ -485,7 +485,7 @@ export default function PremiumPage() {
               justifyContent: 'center',
               fontSize: 18,
               color: '#fff',
-              boxShadow: '0 4px 12px rgba(52,211,153,0.4)'
+              boxShadow: '0 4px 12px rgba(var(--sm-accent-rgb), 0.4)'
             }}>
               <Emoji e="✓" />
             </div>
@@ -496,15 +496,15 @@ export default function PremiumPage() {
         <div
           onClick={() => setSelectedPlan('monthly')}
           style={{
-            background: selectedPlan === 'monthly' ? 'rgba(16,185,129,0.12)' : '#0F2444',
-            border: selectedPlan === 'monthly' ? '2px solid #34D399' : '2px solid #1D3560',
+            background: selectedPlan === 'monthly' ? 'rgba(16,185,129,0.12)' : 'var(--sm-card)',
+            border: selectedPlan === 'monthly' ? '2px solid var(--sm-accent)' : '2px solid var(--sm-border)',
             borderRadius: 24,
             padding: 36,
             cursor: 'pointer',
             transition: 'all 0.3s',
             position: 'relative',
             transform: selectedPlan === 'monthly' ? 'scale(1.02)' : 'scale(1)',
-            boxShadow: selectedPlan === 'monthly' ? '0 12px 40px rgba(52,211,153,0.3)' : 'none'
+            boxShadow: selectedPlan === 'monthly' ? '0 12px 40px rgba(var(--sm-accent-rgb), 0.3)' : 'none'
           }}
         >
           {plans.monthly.popular && (
@@ -519,7 +519,7 @@ export default function PremiumPage() {
               fontSize: 13,
               fontWeight: 800,
               color: '#fff',
-              boxShadow: '0 8px 24px rgba(52,211,153,0.4)'
+              boxShadow: '0 8px 24px rgba(var(--sm-accent-rgb), 0.4)'
             }}>
               <Emoji e="⭐" /> PLUS POPULAIRE
             </div>
@@ -528,7 +528,7 @@ export default function PremiumPage() {
           <h3 style={{
             fontSize: 26,
             fontWeight: 800,
-            color: '#F2F7FF',
+            color: 'var(--sm-text)',
             marginBottom: 12
           }}>
             Premium Mensuel
@@ -537,12 +537,12 @@ export default function PremiumPage() {
           <div style={{
             fontSize: 56,
             fontWeight: 900,
-            color: '#34D399',
+            color: 'var(--sm-accent)',
             marginBottom: 8,
             lineHeight: 1
           }}>
             {currency === 'FCFA' ? (
-              <>2000 <span style={{fontSize: 26, color: '#9DB2D3'}}>FCFA</span></>
+              <>2000 <span style={{fontSize: 26, color: 'var(--sm-text-2)'}}>FCFA</span></>
             ) : (
               formatPrice(plans.monthly.price, currency)
             )}
@@ -550,7 +550,7 @@ export default function PremiumPage() {
 
           <div style={{
             fontSize: 15,
-            color: '#9DB2D3',
+            color: 'var(--sm-text-2)',
             marginBottom: 8
           }}>
             {currency === 'FCFA'
@@ -560,7 +560,7 @@ export default function PremiumPage() {
 
           <div style={{
             fontSize: 15,
-            color: '#10B981',
+            color: 'var(--sm-accent)',
             fontWeight: 700,
             marginBottom: 28
           }}>
@@ -568,16 +568,16 @@ export default function PremiumPage() {
           </div>
 
           <div style={{
-            borderTop: '1px solid #1D3560',
+            borderTop: '1px solid var(--sm-border)',
             paddingTop: 24,
             marginBottom: 8
           }}>
             {plans.monthly.features.map((feature, i) => (
               <div key={i} style={{
                 padding: '12px 0',
-                color: '#F2F7FF',
+                color: 'var(--sm-text)',
                 fontSize: 15,
-                borderBottom: i < plans.monthly.features.length - 1 ? '1px solid #1D3560' : 'none'
+                borderBottom: i < plans.monthly.features.length - 1 ? '1px solid var(--sm-border)' : 'none'
               }}>
                 <Rich>{feature}</Rich>
               </div>
@@ -598,7 +598,7 @@ export default function PremiumPage() {
               justifyContent: 'center',
               fontSize: 18,
               color: '#fff',
-              boxShadow: '0 4px 12px rgba(52,211,153,0.4)'
+              boxShadow: '0 4px 12px rgba(var(--sm-accent-rgb), 0.4)'
             }}>
               <Emoji e="✓" />
             </div>
@@ -624,7 +624,7 @@ export default function PremiumPage() {
             fontSize: 19,
             fontWeight: 900,
             cursor: 'pointer',
-            boxShadow: '0 16px 48px rgba(52,211,153,0.5)',
+            boxShadow: '0 16px 48px rgba(var(--sm-accent-rgb), 0.5)',
             transition: 'all 0.3s',
             textTransform: 'uppercase',
             letterSpacing: '0.5px'
@@ -643,7 +643,7 @@ export default function PremiumPage() {
 
         <p style={{
           fontSize: 14,
-          color: '#9DB2D3',
+          color: 'var(--sm-text-2)',
           marginTop: 20,
           lineHeight: 1.6
         }}>
@@ -660,10 +660,10 @@ export default function PremiumPage() {
           borderRadius: 12
         }}>
           <div style={{ fontSize: 32, marginBottom: 8 }}><Emoji e="⚡" /></div>
-          <div style={{ fontSize: 15, color: '#10B981', fontWeight: 700 }}>
+          <div style={{ fontSize: 15, color: 'var(--sm-accent)', fontWeight: 700 }}>
             Activation en quelques secondes !
           </div>
-          <div style={{ fontSize: 13, color: '#9DB2D3', marginTop: 8 }}>
+          <div style={{ fontSize: 13, color: 'var(--sm-text-2)', marginTop: 8 }}>
             Votre compte sera automatiquement mis à jour après le paiement
           </div>
         </div>
@@ -690,14 +690,14 @@ export default function PremiumPage() {
       <div className="premium-compare-card" style={{
         maxWidth: 900,
         margin: '0 auto 60px',
-        background: '#0F2444',
-        border: '2px solid #1D3560',
+        background: 'var(--sm-card)',
+        border: '2px solid var(--sm-border)',
         borderRadius: 24,
         padding: 48,
         overflow: 'hidden',
         position: 'relative'
       }}>
-        <div style={{
+        <div style={{ color: '#fff',
           position: 'absolute',
           top: 0,
           left: 0,
@@ -711,7 +711,7 @@ export default function PremiumPage() {
         <h2 style={{
           fontSize: 32,
           fontWeight: 900,
-          color: '#F2F7FF',
+          color: 'var(--sm-text)',
           marginBottom: 40,
           textAlign: 'center'
         }}>
@@ -728,9 +728,9 @@ export default function PremiumPage() {
             textAlign: 'center',
             fontSize: 20,
             fontWeight: 800,
-            color: '#9DB2D3',
+            color: 'var(--sm-text-2)',
             paddingBottom: 16,
-            borderBottom: '2px solid #1D3560'
+            borderBottom: '2px solid var(--sm-border)'
           }}>
             Version Gratuite
           </div>
@@ -738,9 +738,9 @@ export default function PremiumPage() {
             textAlign: 'center',
             fontSize: 20,
             fontWeight: 800,
-            color: '#34D399',
+            color: 'var(--sm-accent)',
             paddingBottom: 16,
-            borderBottom: '2px solid #34D399',
+            borderBottom: '2px solid var(--sm-accent)',
             background: 'linear-gradient(135deg, rgba(16,185,129,0.12), transparent)',
             borderRadius: '12px 12px 0 0',
             marginLeft: -16,
@@ -754,16 +754,16 @@ export default function PremiumPage() {
           {/* Résumés */}
           <div style={{
             padding: 20,
-            background: '#10264A',
+            background: 'var(--sm-inner)',
             borderRadius: 12,
             textAlign: 'center',
-            border: '1px solid #1D3560'
+            border: '1px solid var(--sm-border)'
           }}>
             <div style={{ fontSize: 28, marginBottom: 8 }}><Emoji e="📄" /></div>
-            <div style={{ fontSize: 16, fontWeight: 700, color: '#F2F7FF', marginBottom: 4 }}>
+            <div style={{ fontSize: 16, fontWeight: 700, color: 'var(--sm-text)', marginBottom: 4 }}>
               3 résumés/jour
             </div>
-            <div style={{ fontSize: 13, color: '#9DB2D3' }}>
+            <div style={{ fontSize: 13, color: 'var(--sm-text-2)' }}>
               Limite quotidienne
             </div>
           </div>
@@ -772,13 +772,13 @@ export default function PremiumPage() {
             background: 'rgba(16,185,129,0.18)',
             borderRadius: 12,
             textAlign: 'center',
-            border: '1px solid #34D399'
+            border: '1px solid var(--sm-accent)'
           }}>
             <div style={{ fontSize: 28, marginBottom: 8 }}><Emoji e="✨" /></div>
-            <div style={{ fontSize: 16, fontWeight: 700, color: '#34D399', marginBottom: 4 }}>
+            <div style={{ fontSize: 16, fontWeight: 700, color: 'var(--sm-accent)', marginBottom: 4 }}>
               Résumés ILLIMITÉS
             </div>
-            <div style={{ fontSize: 13, color: '#9DB2D3' }}>
+            <div style={{ fontSize: 13, color: 'var(--sm-text-2)' }}>
               Aucune limite !
             </div>
           </div>
@@ -786,16 +786,16 @@ export default function PremiumPage() {
           {/* Quiz */}
           <div style={{
             padding: 20,
-            background: '#10264A',
+            background: 'var(--sm-inner)',
             borderRadius: 12,
             textAlign: 'center',
-            border: '1px solid #1D3560'
+            border: '1px solid var(--sm-border)'
           }}>
             <div style={{ fontSize: 28, marginBottom: 8 }}><Emoji e="🎯" /></div>
-            <div style={{ fontSize: 16, fontWeight: 700, color: '#F2F7FF', marginBottom: 4 }}>
+            <div style={{ fontSize: 16, fontWeight: 700, color: 'var(--sm-text)', marginBottom: 4 }}>
               Quiz basiques
             </div>
-            <div style={{ fontSize: 13, color: '#9DB2D3' }}>
+            <div style={{ fontSize: 13, color: 'var(--sm-text-2)' }}>
               Fonctionnalités limitées
             </div>
           </div>
@@ -804,13 +804,13 @@ export default function PremiumPage() {
             background: 'rgba(16,185,129,0.18)',
             borderRadius: 12,
             textAlign: 'center',
-            border: '1px solid #34D399'
+            border: '1px solid var(--sm-accent)'
           }}>
             <div style={{ fontSize: 28, marginBottom: 8 }}><Emoji e="🎯" /></div>
-            <div style={{ fontSize: 16, fontWeight: 700, color: '#34D399', marginBottom: 4 }}>
+            <div style={{ fontSize: 16, fontWeight: 700, color: 'var(--sm-accent)', marginBottom: 4 }}>
               Quiz ILLIMITÉS
             </div>
-            <div style={{ fontSize: 13, color: '#9DB2D3' }}>
+            <div style={{ fontSize: 13, color: 'var(--sm-text-2)' }}>
               Toutes fonctionnalités
             </div>
           </div>
@@ -818,16 +818,16 @@ export default function PremiumPage() {
           {/* Examens */}
           <div style={{
             padding: 20,
-            background: '#10264A',
+            background: 'var(--sm-inner)',
             borderRadius: 12,
             textAlign: 'center',
-            border: '1px solid #1D3560'
+            border: '1px solid var(--sm-border)'
           }}>
             <div style={{ fontSize: 28, marginBottom: 8 }}><Emoji e="📝" /></div>
-            <div style={{ fontSize: 16, fontWeight: 700, color: '#F2F7FF', marginBottom: 4 }}>
+            <div style={{ fontSize: 16, fontWeight: 700, color: 'var(--sm-text)', marginBottom: 4 }}>
               1 examen basic
             </div>
-            <div style={{ fontSize: 13, color: '#9DB2D3' }}>
+            <div style={{ fontSize: 13, color: 'var(--sm-text-2)' }}>
               Format simplifié
             </div>
           </div>
@@ -836,13 +836,13 @@ export default function PremiumPage() {
             background: 'rgba(16,185,129,0.18)',
             borderRadius: 12,
             textAlign: 'center',
-            border: '1px solid #34D399'
+            border: '1px solid var(--sm-accent)'
           }}>
             <div style={{ fontSize: 28, marginBottom: 8 }}><Emoji e="📝" /></div>
-            <div style={{ fontSize: 16, fontWeight: 700, color: '#34D399', marginBottom: 4 }}>
+            <div style={{ fontSize: 16, fontWeight: 700, color: 'var(--sm-accent)', marginBottom: 4 }}>
               Examens complets BAC/BEPC
             </div>
-            <div style={{ fontSize: 13, color: '#9DB2D3' }}>
+            <div style={{ fontSize: 13, color: 'var(--sm-text-2)' }}>
               Format officiel
             </div>
           </div>
@@ -850,16 +850,16 @@ export default function PremiumPage() {
           {/* Chat IA */}
           <div style={{
             padding: 20,
-            background: '#10264A',
+            background: 'var(--sm-inner)',
             borderRadius: 12,
             textAlign: 'center',
-            border: '1px solid #1D3560'
+            border: '1px solid var(--sm-border)'
           }}>
             <div style={{ fontSize: 28, marginBottom: 8 }}><Emoji e="💬" /></div>
-            <div style={{ fontSize: 16, fontWeight: 700, color: '#F2F7FF', marginBottom: 4 }}>
+            <div style={{ fontSize: 16, fontWeight: 700, color: 'var(--sm-text)', marginBottom: 4 }}>
               Chat limité
             </div>
-            <div style={{ fontSize: 13, color: '#9DB2D3' }}>
+            <div style={{ fontSize: 13, color: 'var(--sm-text-2)' }}>
               Quelques messages/jour
             </div>
           </div>
@@ -868,13 +868,13 @@ export default function PremiumPage() {
             background: 'rgba(16,185,129,0.18)',
             borderRadius: 12,
             textAlign: 'center',
-            border: '1px solid #34D399'
+            border: '1px solid var(--sm-accent)'
           }}>
             <div style={{ fontSize: 28, marginBottom: 8 }}><Emoji e="💬" /></div>
-            <div style={{ fontSize: 16, fontWeight: 700, color: '#34D399', marginBottom: 4 }}>
+            <div style={{ fontSize: 16, fontWeight: 700, color: 'var(--sm-accent)', marginBottom: 4 }}>
               Chat ILLIMITÉ
             </div>
-            <div style={{ fontSize: 13, color: '#9DB2D3' }}>
+            <div style={{ fontSize: 13, color: 'var(--sm-text-2)' }}>
               Discutez sans limite
             </div>
           </div>
@@ -882,16 +882,16 @@ export default function PremiumPage() {
           {/* Publicités */}
           <div style={{
             padding: 20,
-            background: '#10264A',
+            background: 'var(--sm-inner)',
             borderRadius: 12,
             textAlign: 'center',
-            border: '1px solid #1D3560'
+            border: '1px solid var(--sm-border)'
           }}>
             <div style={{ fontSize: 28, marginBottom: 8 }}><Emoji e="📺" /></div>
-            <div style={{ fontSize: 16, fontWeight: 700, color: '#F2F7FF', marginBottom: 4 }}>
+            <div style={{ fontSize: 16, fontWeight: 700, color: 'var(--sm-text)', marginBottom: 4 }}>
               Avec publicités
             </div>
-            <div style={{ fontSize: 13, color: '#9DB2D3' }}>
+            <div style={{ fontSize: 13, color: 'var(--sm-text-2)' }}>
               Pubs affichées
             </div>
           </div>
@@ -900,13 +900,13 @@ export default function PremiumPage() {
             background: 'rgba(16,185,129,0.18)',
             borderRadius: 12,
             textAlign: 'center',
-            border: '1px solid #34D399'
+            border: '1px solid var(--sm-accent)'
           }}>
             <div style={{ fontSize: 28, marginBottom: 8 }}><Emoji e="🚫" /></div>
-            <div style={{ fontSize: 16, fontWeight: 700, color: '#34D399', marginBottom: 4 }}>
+            <div style={{ fontSize: 16, fontWeight: 700, color: 'var(--sm-accent)', marginBottom: 4 }}>
               SANS publicités
             </div>
-            <div style={{ fontSize: 13, color: '#9DB2D3' }}>
+            <div style={{ fontSize: 13, color: 'var(--sm-text-2)' }}>
               Zéro distraction
             </div>
           </div>
@@ -914,16 +914,16 @@ export default function PremiumPage() {
           {/* Support */}
           <div style={{
             padding: 20,
-            background: '#10264A',
+            background: 'var(--sm-inner)',
             borderRadius: 12,
             textAlign: 'center',
-            border: '1px solid #1D3560'
+            border: '1px solid var(--sm-border)'
           }}>
             <div style={{ fontSize: 28, marginBottom: 8 }}><Emoji e="📧" /></div>
-            <div style={{ fontSize: 16, fontWeight: 700, color: '#F2F7FF', marginBottom: 4 }}>
+            <div style={{ fontSize: 16, fontWeight: 700, color: 'var(--sm-text)', marginBottom: 4 }}>
               Support standard
             </div>
-            <div style={{ fontSize: 13, color: '#9DB2D3' }}>
+            <div style={{ fontSize: 13, color: 'var(--sm-text-2)' }}>
               Réponse sous 48h
             </div>
           </div>
@@ -932,13 +932,13 @@ export default function PremiumPage() {
             background: 'rgba(16,185,129,0.18)',
             borderRadius: 12,
             textAlign: 'center',
-            border: '1px solid #34D399'
+            border: '1px solid var(--sm-accent)'
           }}>
             <div style={{ fontSize: 28, marginBottom: 8 }}><Emoji e="⚡" /></div>
-            <div style={{ fontSize: 16, fontWeight: 700, color: '#34D399', marginBottom: 4 }}>
+            <div style={{ fontSize: 16, fontWeight: 700, color: 'var(--sm-accent)', marginBottom: 4 }}>
               Support PRIORITAIRE
             </div>
-            <div style={{ fontSize: 13, color: '#9DB2D3' }}>
+            <div style={{ fontSize: 13, color: 'var(--sm-text-2)' }}>
               Réponse sous 24h
             </div>
           </div>
@@ -951,10 +951,10 @@ export default function PremiumPage() {
           background: 'linear-gradient(135deg, rgba(16,185,129,0.12), rgba(59,130,246,0.05))',
           borderRadius: 16
         }}>
-          <div style={{ fontSize: 18, fontWeight: 700, color: '#34D399', marginBottom: 12 }}>
+          <div style={{ fontSize: 18, fontWeight: 700, color: 'var(--sm-accent)', marginBottom: 12 }}>
             <Emoji e="🎯" /> Verdict : Premium change TOUT !
           </div>
-          <div style={{ fontSize: 15, color: '#9DB2D3' }}>
+          <div style={{ fontSize: 15, color: 'var(--sm-text-2)' }}>
             Révisez 3x plus vite, sans limites, sans publicités.<br/>
             Rejoignez les milliers d'étudiants qui cartonnent avec Premium !
           </div>
@@ -962,7 +962,7 @@ export default function PremiumPage() {
       </div>
 
       {/* CTA Final */}
-      <div style={{
+      <div style={{ color: '#fff',
         maxWidth: 700,
         margin: '80px auto 60px',
         padding: 60,
@@ -971,7 +971,7 @@ export default function PremiumPage() {
         textAlign: 'center',
         position: 'relative',
         overflow: 'hidden',
-        boxShadow: '0 24px 80px rgba(52,211,153,0.5)'
+        boxShadow: '0 24px 80px rgba(var(--sm-accent-rgb), 0.5)'
       }}
       className="premium-cta-card"
       >

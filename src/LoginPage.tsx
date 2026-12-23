@@ -3,6 +3,7 @@ import { useAuth } from './AuthContext';
 import { Emoji } from './Emoji'
 import { friendlyAuthError } from './authErrors'
 import { SharedQuiz, fetchChallenge, getPendingChallenge, formatScore } from './challenge'
+import ThemeToggle from './ThemeToggle';
 
 export default function LoginPage() {
   const { signInWithEmail, signUpWithEmail, resetPassword } = useAuth();
@@ -62,23 +63,24 @@ export default function LoginPage() {
   return (
     <div style={{
       minHeight: '100vh',
-      background: '#0A1A33',
+      background: 'var(--sm-bg)',
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
       padding: 20
     }}>
+      <ThemeToggle style={{ position: 'fixed', top: 14, right: 14, zIndex: 50 }} />
       <div style={{
         width: '100%',
         maxWidth: 450,
-        background: '#0F2444',
-        border: '1px solid #1D3560',
+        background: 'var(--sm-card)',
+        border: '1px solid var(--sm-border)',
         borderRadius: 20,
         padding: 40
       }}>
         {/* Logo */}
         <div style={{textAlign: 'center', marginBottom: 32}}>
-          <div style={{
+          <div style={{ color: '#fff',
             width: 80,
             height: 80,
             background: 'linear-gradient(135deg, #10B981, #3B82F6)',
@@ -91,10 +93,10 @@ export default function LoginPage() {
           }}>
             <Emoji e="🧠" />
           </div>
-          <h1 style={{fontSize: 28, fontWeight: 800, color: '#F2F7FF', marginBottom: 8}}>
-            Study<span style={{color: '#34D399'}}>Mind</span> AI
+          <h1 style={{fontSize: 28, fontWeight: 800, color: 'var(--sm-text)', marginBottom: 8}}>
+            Study<span style={{color: 'var(--sm-accent)'}}>Mind</span> AI
           </h1>
-          <p style={{color: '#9DB2D3', fontSize: 14}}>
+          <p style={{color: 'var(--sm-text-2)', fontSize: 14}}>
             {forgot ? 'Réinitialiser votre mot de passe' : isSignUp ? 'Créer votre compte' : 'Connectez-vous pour continuer'}
           </p>
         </div>
@@ -108,16 +110,16 @@ export default function LoginPage() {
             borderRadius: 12,
             textAlign: 'center'
           }}>
-            <div style={{ fontSize: 16, fontWeight: 800, color: '#F2F7FF', marginBottom: 4 }}>
+            <div style={{ fontSize: 16, fontWeight: 800, color: 'var(--sm-text)', marginBottom: 4 }}>
               <Emoji e="🎯" /> {pendingChallenge.creator_name} te défie !
             </div>
-            <div style={{ fontSize: 14, color: '#9DB2D3' }}>
+            <div style={{ fontSize: 14, color: 'var(--sm-text-2)' }}>
               {pendingChallenge.title || 'Un quiz'}{pendingChallenge.subject ? ` · ${pendingChallenge.subject}` : ''}
               {pendingChallenge.creator_score !== null && (
-                <> {'— score à battre : '}<strong style={{ color: '#F6C945' }}>{formatScore(pendingChallenge.creator_score)}/20</strong></>
+                <> {'— score à battre : '}<strong style={{ color: 'var(--sm-yellow-text)' }}>{formatScore(pendingChallenge.creator_score)}/20</strong></>
               )}
             </div>
-            <div style={{ fontSize: 13, color: '#34D399', marginTop: 6 }}>
+            <div style={{ fontSize: 13, color: 'var(--sm-accent)', marginTop: 6 }}>
               Crée ton compte gratuit ou connecte-toi pour relever le défi.
             </div>
           </div>
@@ -135,9 +137,9 @@ export default function LoginPage() {
               width: '100%',
               padding: 16,
               borderRadius: 12,
-              border: '1px solid #1D3560',
-              background: '#10264A',
-              color: '#fff',
+              border: '1px solid var(--sm-border)',
+              background: 'var(--sm-inner)',
+              color: 'var(--sm-text)',
               fontSize: 15,
               outline: 'none',
               marginBottom: 16
@@ -156,9 +158,9 @@ export default function LoginPage() {
               width: '100%',
               padding: 16,
               borderRadius: 12,
-              border: '1px solid #1D3560',
-              background: '#10264A',
-              color: '#fff',
+              border: '1px solid var(--sm-border)',
+              background: 'var(--sm-inner)',
+              color: 'var(--sm-text)',
               fontSize: 15,
               outline: 'none',
               marginBottom: 16
@@ -174,7 +176,7 @@ export default function LoginPage() {
                 style={{
                   background: 'none',
                   border: 'none',
-                  color: '#34D399',
+                  color: 'var(--sm-accent)',
                   cursor: 'pointer',
                   fontSize: 14,
                   textDecoration: 'underline'
@@ -189,9 +191,9 @@ export default function LoginPage() {
             <div style={{
               padding: 12,
               background: 'rgba(16,185,129,0.12)',
-              border: '1px solid rgba(52,211,153,0.4)',
+              border: '1px solid rgba(var(--sm-accent-rgb), 0.4)',
               borderRadius: 8,
-              color: '#34D399',
+              color: 'var(--sm-accent)',
               fontSize: 14,
               marginBottom: 16
             }}>
@@ -203,9 +205,9 @@ export default function LoginPage() {
             <div style={{
               padding: 12,
               background: 'rgba(255,107,107,0.1)',
-              border: '1px solid #ff6b6b',
+              border: '1px solid var(--sm-danger)',
               borderRadius: 8,
-              color: '#ff6b6b',
+              color: 'var(--sm-danger)',
               fontSize: 14,
               marginBottom: 16
             }}>
@@ -221,7 +223,7 @@ export default function LoginPage() {
               padding: 16,
               borderRadius: 12,
               border: 'none',
-              background: loading ? '#444' : 'linear-gradient(135deg, #0B8F63, #0D9488)',
+              background: loading ? 'var(--sm-disabled)' : 'linear-gradient(135deg, #0B8F63, #0D9488)',
               color: '#fff',
               fontSize: 16,
               fontWeight: 700,
@@ -236,7 +238,7 @@ export default function LoginPage() {
         </form>
 
         {/* Toggle Sign In / Sign Up */}
-        <div style={{textAlign: 'center', fontSize: 14, color: '#9DB2D3'}}>
+        <div style={{textAlign: 'center', fontSize: 14, color: 'var(--sm-text-2)'}}>
           {forgot ? 'Tu te souviens de ton mot de passe ?' : isSignUp ? 'Vous avez déjà un compte ?' : 'Pas encore de compte ?'}
           {' '}
           <button
@@ -249,7 +251,7 @@ export default function LoginPage() {
             style={{
               background: 'none',
               border: 'none',
-              color: '#34D399',
+              color: 'var(--sm-accent)',
               fontWeight: 700,
               cursor: 'pointer',
               textDecoration: 'underline',
@@ -265,13 +267,13 @@ export default function LoginPage() {
           marginTop: 24,
           padding: 16,
           background: 'rgba(16,185,129,0.12)',
-          border: '1px solid rgba(52,211,153,0.3)',
+          border: '1px solid rgba(var(--sm-accent-rgb), 0.3)',
           borderRadius: 12,
           fontSize: 13,
-          color: '#9DB2D3',
+          color: 'var(--sm-text-2)',
           textAlign: 'center'
         }}>
-          <Emoji e="✨" /> <strong style={{color: '#34D399'}}>100% Gratuit</strong> • Pas de carte bancaire requise
+          <Emoji e="✨" /> <strong style={{color: 'var(--sm-accent)'}}>100% Gratuit</strong> • Pas de carte bancaire requise
         </div>
       </div>
     </div>

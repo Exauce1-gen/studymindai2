@@ -39,12 +39,12 @@ function renderInline(text: string): React.ReactNode[] {
     }
     const token = match[0];
     if (token.startsWith('**')) {
-      parts.push(<strong key={key++} style={{ color: '#fff' }}>{token.slice(2, -2)}</strong>);
+      parts.push(<strong key={key++} style={{ color: 'var(--sm-text)' }}>{token.slice(2, -2)}</strong>);
     } else if (token.startsWith('`')) {
       parts.push(
         <code
           key={key++}
-          style={{ background: '#2a2a3e', padding: '2px 6px', borderRadius: 4, fontSize: '0.9em', fontFamily: 'monospace' }}
+          style={{ background: 'var(--sm-border)', padding: '2px 6px', borderRadius: 4, fontSize: '0.9em', fontFamily: 'monospace' }}
         >
           {token.slice(1, -1)}
         </code>
@@ -117,7 +117,7 @@ export function renderMarkdown(text: string): React.ReactNode {
           style={{
             fontSize: headingSizes[level] || 16,
             fontWeight: 800,
-            color: '#F2F7FF',
+            color: 'var(--sm-text)',
             marginTop: elements.length === 0 ? 0 : 18,
             marginBottom: 8
           }}
