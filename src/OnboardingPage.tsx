@@ -145,7 +145,7 @@ export default function OnboardingPage() {
         await supabase.from('notifications').insert({
           user_id: referrer.id,
           type: 'info',
-          title: `🎉 Un ami a rejoint StudyMind AI grâce à toi !`,
+          title: `🎉 Un ami a rejoint Cerveo grâce à toi !`,
           message: `Tu as gagné ${REFERRAL_BONUS_DAYS} jours de Premium offerts.`,
         });
 
@@ -201,7 +201,7 @@ export default function OnboardingPage() {
             <Emoji e="🧠" />
           </div>
           <h1 style={{fontSize: 28, fontWeight: 800, color: 'var(--sm-text)', marginBottom: 8}}>
-            Bienvenue sur Study<span style={{color: 'var(--sm-accent)'}}>Mind</span> AI
+            Bienvenue sur Cerv<span style={{color: 'var(--sm-accent)'}}>eo</span>
           </h1>
           <p style={{color: 'var(--sm-text-2)', fontSize: 14}}>
             Personnalisons votre expérience

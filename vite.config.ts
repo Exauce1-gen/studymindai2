@@ -16,8 +16,8 @@ export default defineConfig({
       },
       includeAssets: ['favicon.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'],
       manifest: {
-        name: 'StudyMind AI',
-        short_name: 'StudyMind',
+        name: 'Cerveo',
+        short_name: 'Cerveo',
         description: "Révise 2x plus vite avec l'IA : résumés, quiz, chat et examens type BAC/BEPC.",
         theme_color: '#0A1A33',
         background_color: '#0A1A33',

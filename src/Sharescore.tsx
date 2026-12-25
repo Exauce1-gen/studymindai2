@@ -18,7 +18,7 @@ export default function ShareScore({ score, total, subject, type }: ShareScorePr
     const typeText = type === 'exam' ? 'un examen' : 'un quiz';
     const subjectText = subject ? ` en ${subject}` : '';
     
-    return `${emoji} J'ai eu ${note20}/20 à ${typeText}${subjectText} sur StudyMind AI !\n\n🧠 Révise plus vite avec l'IA : https://studymindai-gamma.vercel.app`;
+    return `${emoji} J'ai eu ${note20}/20 à ${typeText}${subjectText} sur Cerveo !\n\n🧠 Révise plus vite avec l'IA : https://studymindai-gamma.vercel.app`;
   };
 
   const shareOnWhatsApp = () => {
@@ -148,7 +148,7 @@ export default function ShareScore({ score, total, subject, type }: ShareScorePr
         color: 'var(--sm-text-2)',
         textAlign: 'center'
       }}>
-        Aide tes amis à réussir en partageant StudyMind AI ! <Emoji e="💪" />
+        Aide tes amis à réussir en partageant Cerveo ! <Emoji e="💪" />
       </p>
     </div>
   );

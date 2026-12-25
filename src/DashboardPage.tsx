@@ -87,7 +87,7 @@ export default function DashboardPage({ onStartLearning }: DashboardPageProps) {
             <Emoji e="🧠" />
           </div>
           <div style={{fontWeight: 800, fontSize: 19, letterSpacing: '-0.4px', whiteSpace: 'nowrap'}}>
-            Study<span style={{color: 'var(--sm-accent)'}}>Mind</span> AI
+            Cerv<span style={{color: 'var(--sm-accent)'}}>eo</span>
           </div>
         </div>
 

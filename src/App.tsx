@@ -67,7 +67,7 @@ function AppContent() {
             <Emoji e="🧠" />
           </div>
           <p style={{ color: 'var(--sm-accent)', fontSize: 16, fontWeight: 600 }}>
-            Chargement de StudyMind AI...
+            Chargement de Cerveo...
           </p>
         </div>
 

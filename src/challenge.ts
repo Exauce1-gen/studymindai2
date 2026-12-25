@@ -182,7 +182,7 @@ export function challengeMessage(p: { score: number; title?: string; subject?: s
   const subj = p.subject ? ` ${deSubject(p.subject)}` : '';
   const ending = p.hasQuizLink
     ? `Essaie de battre mon score ici : ${p.link}`
-    : `Essaie de battre mon score sur StudyMind AI : ${p.link}`;
+    : `Essaie de battre mon score sur Cerveo : ${p.link}`;
   return `J'ai eu ${formatScore(p.score)}/20 ${what}${subj} ! ${ending}`;
 }
 

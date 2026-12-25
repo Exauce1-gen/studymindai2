@@ -108,7 +108,7 @@ export default function InstallBanner() {
 
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{ fontWeight: 800, color: 'var(--sm-text)', fontSize: 14, marginBottom: 2 }}>
-          Installer StudyMind AI
+          Installer Cerveo
         </div>
         <div style={{ color: 'var(--sm-text-2)', fontSize: 12.5, lineHeight: 1.4 }}>
           {platform === 'ios'

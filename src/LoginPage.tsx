@@ -94,7 +94,7 @@ export default function LoginPage() {
             <Emoji e="🧠" />
           </div>
           <h1 style={{fontSize: 28, fontWeight: 800, color: 'var(--sm-text)', marginBottom: 8}}>
-            Study<span style={{color: 'var(--sm-accent)'}}>Mind</span> AI
+            Cerv<span style={{color: 'var(--sm-accent)'}}>eo</span>
           </h1>
           <p style={{color: 'var(--sm-text-2)', fontSize: 14}}>
             {forgot ? 'Réinitialiser votre mot de passe' : isSignUp ? 'Créer votre compte' : 'Connectez-vous pour continuer'}

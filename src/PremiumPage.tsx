@@ -167,7 +167,7 @@ export default function PremiumPage() {
             maxWidth: 500,
             margin: '0 auto 40px'
           }}>
-            Profitez de toutes les fonctionnalités illimitées de StudyMind AI
+            Profitez de toutes les fonctionnalités illimitées de Cerveo
           </p>
 
           <div style={{
@@ -1007,7 +1007,7 @@ export default function PremiumPage() {
           lineHeight: 1.6
         }}>
           Rejoins les milliers d'étudiants qui réussissent<br/>
-          avec StudyMind AI Premium !
+          avec Cerveo Premium !
         </p>
 
         <button

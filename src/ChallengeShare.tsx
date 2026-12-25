@@ -162,7 +162,7 @@ export default function ChallengeShare({
 
       {state === 'failed' && (
         <p style={{ fontSize: 12, color: 'var(--sm-text-2)', textAlign: 'center', marginTop: 10 }}>
-          Le lien direct vers ce quiz n'a pas pu être créé : le message invite ton ami à essayer StudyMind AI.
+          Le lien direct vers ce quiz n'a pas pu être créé : le message invite ton ami à essayer Cerveo.
         </p>
       )}
 

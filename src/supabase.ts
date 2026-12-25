@@ -1,4 +1,4 @@
-// Configuration Supabase pour StudyMind AI
+// Configuration Supabase pour Cerveo
 import { createClient } from '@supabase/supabase-js';
 
 // Vos clés Supabase
