@@ -100,21 +100,21 @@ export default async function handler(
 
     // Déterminer le type de plan selon le montant
     let planType: 'weekly' | 'monthly';
-    let premiumUntil: Date;
+    let durationMs: number;
     const now = new Date();
 
     if (amount === 500) {
       planType = 'weekly';
-      premiumUntil = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000); // +7 jours
+      durationMs = 7 * 24 * 60 * 60 * 1000; // +7 jours
     } else if (amount === 2000) {
       planType = 'monthly';
-      premiumUntil = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000); // +30 jours
+      durationMs = 30 * 24 * 60 * 60 * 1000; // +30 jours
     } else {
       console.log('⚠️ Montant inconnu:', amount);
       return res.status(400).json({ error: 'Unknown amount', amount });
     }
 
-    console.log('💎 Plan détecté:', planType, '- Valide jusqu\'au:', premiumUntil);
+    console.log('💎 Plan détecté:', planType);
 
     // 0. Vérifier qu'on n'a pas déjà traité cette transaction (FedaPay peut renvoyer le même webhook plusieurs fois)
     const { data: existingTx } = await supabase
@@ -131,7 +131,7 @@ export default async function handler(
     // 1. Trouver l'utilisateur par email
     const { data: users, error: findError } = await supabase
       .from('users')
-      .select('id, email, first_name')
+      .select('id, email, first_name, premium_until')
       .eq('email', customerEmail)
       .limit(1);
 
@@ -146,6 +146,11 @@ export default async function handler(
     }
 
     const user = users[0];
+
+    // Les jours déjà acquis (parrainage, abonnement en cours) sont conservés : on AJOUTE la durée payée
+    const currentUntil = user.premium_until ? new Date(user.premium_until) : null;
+    const base = currentUntil && currentUntil > now ? currentUntil : now;
+    const premiumUntil = new Date(base.getTime() + durationMs);
     console.log('✅ Utilisateur trouvé:', user.email, '- ID:', user.id);
 
     // 2. Sauvegarder la transaction dans la base

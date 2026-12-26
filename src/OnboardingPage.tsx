@@ -13,7 +13,6 @@ function generateReferralCode(): string {
   return code;
 }
 
-const REFERRAL_BONUS_DAYS = 7;
 
 export default function OnboardingPage() {
   const { user } = useAuth();
@@ -73,25 +72,13 @@ export default function OnboardingPage() {
     setLoading(true);
 
     try {
-      // Vérifier si un code de parrainage est en attente (venant d'un lien ?ref=XXXXXX)
+      // Code de parrainage en attente (venant d'un lien ?ref=XXXXXX)
       const pendingCode = localStorage.getItem('pending_referral_code');
-      let referrer: { id: string; premium_until: string | null } | null = null;
-
-      if (pendingCode) {
-        const { data: referrerData } = await supabase
-          .from('users')
-          .select('id, premium_until')
-          .eq('referral_code', pendingCode)
-          .maybeSingle();
-
-        if (referrerData && referrerData.id !== user.id) {
-          referrer = referrerData;
-        }
-      }
 
       const myReferralCode = generateReferralCode();
       const now = new Date();
 
+      // Le navigateur n'écrit JAMAIS le statut Premium : c'est le serveur qui l'accorde (voir claim_referral)
       const dataToUpdate: any = {
         id: user.id,
         email: user.email,
@@ -103,16 +90,6 @@ export default function OnboardingPage() {
         referral_code: myReferralCode,
         created_at: now.toISOString()
       };
-
-      if (referrer) {
-        // Bonus de bienvenue pour le filleul : Premium offert
-        const myPremiumUntil = new Date(now.getTime() + REFERRAL_BONUS_DAYS * 24 * 60 * 60 * 1000);
-        dataToUpdate.referred_by = referrer.id;
-        dataToUpdate.is_premium = true;
-        dataToUpdate.premium_until = myPremiumUntil.toISOString();
-      } else {
-        dataToUpdate.is_premium = false;
-      }
 
       // Utiliser upsert au lieu de vérifier puis insérer/mettre à jour
       const { error } = await supabase
@@ -128,28 +105,22 @@ export default function OnboardingPage() {
         return;
       }
 
-      // Récompenser le parrain + le notifier (une fois l'inscription du filleul confirmée)
-      if (referrer) {
-        const currentUntil = referrer.premium_until ? new Date(referrer.premium_until) : now;
-        const base = currentUntil > now ? currentUntil : now;
-        const referrerPremiumUntil = new Date(base.getTime() + REFERRAL_BONUS_DAYS * 24 * 60 * 60 * 1000);
-
-        await supabase
-          .from('users')
-          .update({
-            is_premium: true,
-            premium_until: referrerPremiumUntil.toISOString()
-          })
-          .eq('id', referrer.id);
-
-        await supabase.from('notifications').insert({
-          user_id: referrer.id,
-          type: 'info',
-          title: `🎉 Un ami a rejoint StudyMind AI grâce à toi !`,
-          message: `Tu as gagné ${REFERRAL_BONUS_DAYS} jours de Premium offerts.`,
-        });
-
-        localStorage.removeItem('pending_referral_code');
+      // Parrainage : le serveur vérifie le code, offre 7 jours de Premium au filleul ET au parrain,
+      // et prévient le parrain. Une erreur ici ne doit jamais bloquer l'inscription.
+      if (pendingCode) {
+        try {
+          const { data: result, error: referralError } = await supabase.rpc('claim_referral', {
+            p_code: pendingCode
+          });
+          if (referralError) {
+            console.error('Parrainage:', referralError.message);
+          } else if (result) {
+            // Accepté ou refusé définitivement (code invalide, déjà parrainé...) : on ne le rejoue pas
+            localStorage.removeItem('pending_referral_code');
+          }
+        } catch (e) {
+          console.error('Parrainage:', e);
+        }
       }
 
       // Attendre un peu avant de recharger
