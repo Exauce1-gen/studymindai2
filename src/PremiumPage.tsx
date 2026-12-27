@@ -85,7 +85,7 @@ export default function PremiumPage() {
     
     // Afficher un message à l'utilisateur
     setTimeout(() => {
-      alert('✅ Une page de paiement FedaPay s\'est ouverte.\n\n📱 Complétez votre paiement et votre compte sera automatiquement activé Premium !\n\n⏱️ Activation en quelques secondes après paiement.');
+      alert('✅ Une page de paiement FedaPay s\'est ouverte.\n\n📱 Complétez votre paiement et votre compte sera automatiquement activé Premium !\n\n⏱️ L\'activation est automatique : elle peut prendre quelques minutes après le paiement.');
     }, 500);
   };
 
@@ -647,9 +647,9 @@ export default function PremiumPage() {
           marginTop: 20,
           lineHeight: 1.6
         }}>
-          <Emoji e="🔒" /> Paiement 100% sécurisé par FedaPay<br/>
+          <Emoji e="🔒" /> Paiement sécurisé par FedaPay<br/>
           <Emoji e="💳" /> Mobile Money (MTN, Moov) & Carte bancaire acceptés<br/>
-          <Emoji e="✅" /> Activation instantanée après paiement
+          <Emoji e="✅" /> Activation automatique après paiement
         </p>
 
         <div style={{
@@ -661,7 +661,7 @@ export default function PremiumPage() {
         }}>
           <div style={{ fontSize: 32, marginBottom: 8 }}><Emoji e="⚡" /></div>
           <div style={{ fontSize: 15, color: 'var(--sm-accent)', fontWeight: 700 }}>
-            Activation en quelques secondes !
+            Activation automatique !
           </div>
           <div style={{ fontSize: 13, color: 'var(--sm-text-2)', marginTop: 8 }}>
             Votre compte sera automatiquement mis à jour après le paiement
@@ -955,8 +955,8 @@ export default function PremiumPage() {
             <Emoji e="🎯" /> Verdict : Premium change TOUT !
           </div>
           <div style={{ fontSize: 15, color: 'var(--sm-text-2)' }}>
-            Révisez 3x plus vite, sans limites, sans publicités.<br/>
-            Rejoignez les milliers d'étudiants qui cartonnent avec Premium !
+            Révisez sans limites et sans publicités.<br/>
+            Rejoignez les élèves qui préparent leurs examens avec Premium !
           </div>
         </div>
       </div>
@@ -1006,7 +1006,7 @@ export default function PremiumPage() {
           zIndex: 1,
           lineHeight: 1.6
         }}>
-          Rejoins les milliers d'étudiants qui réussissent<br/>
+          Rejoins les élèves qui préparent leurs examens<br/>
           avec StudyMind AI Premium !
         </p>
 
@@ -1048,7 +1048,7 @@ export default function PremiumPage() {
           position: 'relative',
           zIndex: 1
         }}>
-          Paiement sécurisé • Activation instantanée • Résiliable à tout moment
+          Paiement sécurisé • Activation automatique • Sans abonnement automatique
         </p>
       </div>
 

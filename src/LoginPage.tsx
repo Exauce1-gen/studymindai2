@@ -273,7 +273,7 @@ export default function LoginPage() {
           color: 'var(--sm-text-2)',
           textAlign: 'center'
         }}>
-          <Emoji e="✨" /> <strong style={{color: 'var(--sm-accent)'}}>100% Gratuit</strong> • Pas de carte bancaire requise
+          <Emoji e="✨" /> <strong style={{color: 'var(--sm-accent)'}}>Gratuit pour commencer</strong> • Pas de carte bancaire requise
         </div>
       </div>
     </div>
