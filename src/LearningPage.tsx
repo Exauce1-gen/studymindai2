@@ -130,6 +130,7 @@ function SummaryScreen() {
   const [courseContent, setCourseContent] = useState('');
   const [summary, setSummary] = useState('');
   const [loading, setLoading] = useState(false);
+  const [summaryLength, setSummaryLength] = useState<'short' | 'detailed'>('short');
   
   const { canUse, usageCount, maxUsage, resetTime, incrementUsage, grantBonus, mode, bonusLeft, refreshUsage } = useUsageLimit('summary');
   const { incrementStat } = useStats();
@@ -163,7 +164,9 @@ function SummaryScreen() {
               content: `Tu es un assistant pédagogique expert pour des élèves de BAC/BEPC.
 
 Règles impératives :
-1. CONCISION STRICTE : un résumé doit pouvoir se lire et se retenir en 1 minute. Vise 100 à 150 mots MAXIMUM (jamais plus de 180, même si le cours est dense — dans ce cas, sélectionne uniquement les points les plus importants plutôt que tout inclure). Va droit à l'essentiel : seulement les notions clés, pas d'explications longues ni de phrases de remplissage. Préfère des listes à puces courtes (5-8 mots par puce) à des paragraphes.
+${summaryLength === 'short'
+  ? "1. CONCISION EXTRÊME : le résumé doit se lire en 20 secondes. 50 à 80 mots au total, jamais plus de 100, même si le cours est long : ne garde que l'essentiel absolu. Pas de titre : seulement 5 puces maximum, chaque puce = une seule idée en 10 mots maximum. Termine par une ligne « **À retenir :** » avec une seule phrase de 15 mots maximum. Aucune introduction, aucune phrase de remplissage."
+  : "1. RÉSUMÉ STRUCTURÉ : 150 à 220 mots (jamais plus de 260). Regroupe les idées sous 2 à 4 titres courts avec des puces, ajoute les définitions et formules importantes et un exemple si utile. Pas de remplissage, pas de répétition."}
 2. ADAPTATION À LA MATIÈRE : identifie d'abord la matière du cours.
    - Mathématiques, Physique-Chimie, SVT : utilise les formules et notations précises quand elles sont pertinentes.
    - Français, Histoire-Géographie, Philosophie, Anglais, et autres matières littéraires : N'utilise PAS de formules. Explique avec du texte clair, des définitions précises et des exemples concrets.
@@ -173,10 +176,10 @@ Règles impératives :
             },
             {
               role: 'user',
-              content: `Fais un résumé TRÈS court (100-150 mots max) de ce cours, uniquement les points essentiels, adapté à sa matière (formules si scientifique, explications textuelles claires sinon).\n\nCours:\n${courseContent}`
+              content: `${summaryLength === 'short' ? 'Fais un résumé EXTRÊMEMENT court (50-80 mots, 5 puces maximum, puis « À retenir : » en une phrase)' : 'Fais un résumé structuré (150-220 mots)'} de ce cours, adapté à sa matière (formules si scientifique, explications textuelles claires sinon).\n\nCours:\n${courseContent}`
             }
           ],
-          temperature: 0.7,
+          temperature: summaryLength === 'short' ? 0.4 : 0.7,
           max_completion_tokens: 600,
           reasoning_effort: 'low'
       });
@@ -317,6 +320,33 @@ Règles impératives :
               marginBottom: 20
             }}
           />
+
+          {/* Longueur du résumé */}
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 10, marginBottom: 16 }}>
+            {([
+              { id: 'short', name: 'Court', hint: '≈ 60 mots' },
+              { id: 'detailed', name: 'Détaillé', hint: '≈ 200 mots' }
+            ] as const).map((opt) => (
+              <button
+                key={opt.id}
+                type="button"
+                onClick={() => setSummaryLength(opt.id)}
+                style={{
+                  padding: '10px 12px',
+                  borderRadius: 10,
+                  border: summaryLength === opt.id ? '2px solid var(--sm-accent)' : '1px solid var(--sm-border)',
+                  background: summaryLength === opt.id ? 'rgba(16,185,129,0.18)' : 'var(--sm-inner)',
+                  color: summaryLength === opt.id ? 'var(--sm-accent)' : 'var(--sm-text-2)',
+                  fontSize: 14,
+                  fontWeight: summaryLength === opt.id ? 700 : 500,
+                  cursor: 'pointer'
+                }}
+              >
+                <div>{opt.name}</div>
+                <div style={{ fontSize: 12, fontWeight: 400, opacity: 0.8 }}>{opt.hint}</div>
+              </button>
+            ))}
+          </div>
 
           {/* Generate Button */}
           <button
